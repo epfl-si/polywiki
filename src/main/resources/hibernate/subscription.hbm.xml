@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="ch.epfl.kis.polywiki.model.Subscription" table="subscription" polymorphism="explicit">
+    <id name="id" column="id">
+      <generator class="native"/>
+    </id>
+    <property name="created"/>
+    <property name="footprint"/>
+    <property name="wikiId" index="wikiIdIndex"/>
+    <property name="pageId" index="pageIdIndex"/>
+    <property name="email"/>
+    <property name="code" length="8"/>
+    <property name="confirmed"/>
+    <property name="comments"/>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app
+        xmlns="http://java.sun.com/xml/ns/javaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+        version="3.0">
+
+    <!-- ApplicationListener that will initialize the application -->
+    <listener>
+        <listener-class>com.appilis.core.system.ApplicationListener</listener-class>
+    </listener>
+
+    <!-- SecurityContextFilter -->
+    <filter>
+        <filter-name>SecurityContextFilter</filter-name>
+        <filter-class>com.appilis.core.security.SecurityContextFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>SecurityContextFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- TequilaFilter -->
+    <filter>
+        <filter-name>TequilaFilter</filter-name>
+        <!--
+        <filter-class>ch.epfl.tequila.client.system.TequilaFilter</filter-class>
+        -->
+        <filter-class>ch.epfl.kis.polywiki.system.TequilaFilter</filter-class>
+        <init-param>
+            <param-name>host</param-name>
+            <param-value>tequila.epfl.ch</param-value>
+        </init-param>
+        <init-param>
+            <param-name>service</param-name>
+            <param-value>wiki.epfl.ch</param-value>
+        </init-param>
+        <init-param>
+            <param-name>request</param-name>
+            <param-value>uniqueid</param-value>
+        </init-param>
+        <init-param>
+            <param-name>allows</param-name>
+            <param-value>categorie=epfl-guests|categorie=epfl-old</param-value>
+        </init-param>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>TequilaFilter</filter-name>
+        <url-pattern>/private/*</url-pattern>
+    </filter-mapping>
+
+    <!-- MvcFilter -->
+    <filter>
+        <filter-name>MvcFilter</filter-name>
+        <filter-class>com.appilis.core.mvc.MvcFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>MvcFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- taglibs-->
+    <jsp-config>
+
+        <taglib>
+            <taglib-uri>/tags/appilis</taglib-uri>
+            <taglib-location>/WEB-INF/tld/appilis.tld</taglib-location>
+        </taglib>
+
+        <taglib>
+            <taglib-uri>/tags/c</taglib-uri>
+            <taglib-location>/WEB-INF/tld/c.tld</taglib-location>
+        </taglib>
+
+    </jsp-config>
+
+</web-app>

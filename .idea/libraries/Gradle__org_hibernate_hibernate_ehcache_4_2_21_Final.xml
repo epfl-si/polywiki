@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: org.hibernate:hibernate-ehcache:4.2.21.Final">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hibernate/hibernate-ehcache/4.2.21.Final/89b276ca542a5c1ee28e0e9a14a2d8fe6114a54e/hibernate-ehcache-4.2.21.Final.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hibernate/hibernate-ehcache/4.2.21.Final/fd23288c8283e78e107a5499b30ae72eb6f92ddd/hibernate-ehcache-4.2.21.Final-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

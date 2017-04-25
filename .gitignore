@@ -1,0 +1,13 @@
+*~
+*.class
+*.war
+*.pyc
+.gradle
+.idea/workspace.xml
+build/
+/keyrings/live/pubring.gpg~
+/keyrings/live/pubring.kbx~
+/keyrings/live/secring.gpg
+/install/workstation/db/users.sql
+/src/main/resources/appilis.application.properties
+/src/main/resources/hibernate.cfg.xml

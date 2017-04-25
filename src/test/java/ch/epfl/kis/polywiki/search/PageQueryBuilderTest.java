@@ -1,0 +1,49 @@
+/*
+ * (c) All rights reserved. ECOLE POLYTECHNIQUE FEDERALE DE LAUSANNE, Switzerland, VPSI, 2017
+ */
+
+package ch.epfl.kis.polywiki.search;
+
+import ch.epfl.kis.polywiki.model.*;
+import ch.epfl.kis.polywiki.service.*;
+import ch.epfl.kis.polywiki.util.*;
+import com.appilis.core.system.*;
+import org.junit.*;
+
+import java.util.*;
+
+/**
+ * PageQueryBuilderTestCase
+ */
+public class PageQueryBuilderTest extends BaseWikiTest
+{
+  private WikiService _wikiService;
+
+  @Before
+  public void setUp() throws Exception
+  {
+    super.setUp();
+
+    _wikiService = Factory.get(WikiService.class);
+  }
+
+  /**
+   * testBuildFullTextQuery
+   *
+   * @throws Exception on error.
+   */
+  @Test
+  public void buildFullTextQuery() throws Exception
+  {
+    User user = getUser();
+
+    Collection<Wiki> wikis = _wikiService.byUser(user, false);
+
+    Map parameters = new HashMap();
+    parameters.put(SearchService.PARAMETER_WORDS, "des");
+
+    String query = SearchService.fullTextQuery(parameters, wikis, false);
+
+    debug(query);
+  }
+}

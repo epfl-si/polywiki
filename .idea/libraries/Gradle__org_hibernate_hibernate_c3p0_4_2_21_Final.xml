@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: org.hibernate:hibernate-c3p0:4.2.21.Final">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hibernate/hibernate-c3p0/4.2.21.Final/838aaf84a93af3930c1e30d314a242f34aeee57a/hibernate-c3p0-4.2.21.Final.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hibernate/hibernate-c3p0/4.2.21.Final/434037dd065be3b2495a1e5f98aa6d5ed5e5eddd/hibernate-c3p0-4.2.21.Final-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

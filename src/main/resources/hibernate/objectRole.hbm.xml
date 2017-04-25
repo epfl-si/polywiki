@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="com.appilis.core.role.ObjectRole" table="objectRole" polymorphism="explicit">
+    <id name="id">
+      <generator class="native"/>
+    </id>
+    <property name="principalName" index="principalNameIndex"/>
+    <property name="principalClassName" index="principalClassNameIndex"/>
+    <property name="principalLabel"/>
+    <property name="businessObjectId" index="businessObjectIdIndex"/>
+    <property name="businessObjectClassName" index="businessObjectClassNameIndex"/>
+    <property name="role"/>
+  </class>
+</hibernate-mapping>

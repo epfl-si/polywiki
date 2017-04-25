@@ -1,0 +1,67 @@
+########################################################
+## Note : this file contains URLs that should returns
+## a 403 error for the kermit user. It's used by
+## SecurityWebTest.
+##
+########################################################
+
+# page
+https://wiki.epfl.ch/veryprivate
+https://wiki.epfl.ch/veryprivate/sitemap
+https://wiki.epfl.ch/veryprivate/security
+https://wiki.epfl.ch/private/page/delete.go?id=1
+https://wiki.epfl.ch/private/page/delete.go?id=2
+https://wiki.epfl.ch/private/page/insert.go?wikiId=1
+https://wiki.epfl.ch/public/page/print.go?id=1
+https://wiki.epfl.ch/public/search.go?wikiId=1&q=epfl
+https://wiki.epfl.ch/private/page/clean.go?id=1
+https://wiki.epfl.ch/private/page/update.go?id=1
+https://wiki.epfl.ch/private/page/sitemap.go?wikiId=1
+
+# pageArchive
+https://wiki.epfl.ch/private/pageArchive/byWiki.go?id=1
+https://wiki.epfl.ch/private/pageArchive/diff.go?ids=2&ids=3&id=2
+https://wiki.epfl.ch/private/pageArchive/list.go?id=1
+https://wiki.epfl.ch/private/pageArchive/view.go?id=1
+https://wiki.epfl.ch/private/pageArchive/revert.go?id=1
+
+# comment
+https://wiki.epfl.ch/private/comment/delete.go?id=2
+https://wiki.epfl.ch/private/comment/insert.go?pageId=1
+https://wiki.epfl.ch/public/comment/list.go?pageId=1
+
+# deletePages
+https://wiki.epfl.ch/private/deletedPage/list.go?wikiId=1
+https://wiki.epfl.ch/private/deletedPage/restore.go?ids=2&wikiId=1
+https://wiki.epfl.ch/private/deletedPage/view.go?id=2
+
+# subscription
+https://wiki.epfl.ch/public/subscription/submit.go?wikiId=1&pageId=1
+
+# wiki
+https://wiki.epfl.ch/private/wiki/update.go?id=1
+https://wiki.epfl.ch/private/wiki/delete.go?id=1
+https://wiki.epfl.ch/private/wiki/manage.go?id=1
+https://wiki.epfl.ch/private/wiki/advanced.go?id=1
+
+# objectRole
+https://wiki.epfl.ch/private/objectRole/delete.go?id=2&objectId=1
+https://wiki.epfl.ch/private/objectRole/insert.go?objectId=1
+https://wiki.epfl.ch/private/objectRole/list.go?objectId=1
+https://wiki.epfl.ch/private/objectRole/update.go?id=2&objectId=1
+https://wiki.epfl.ch/private/objectRole/group/select.go?objectId=1
+https://wiki.epfl.ch/private/objectRole/group/search.go?objectId=1&q=epfl
+https://wiki.epfl.ch/private/objectRole/insert.go?objectId=1&groupId=U10000
+
+# file
+https://wiki.epfl.ch/private/file/copy.go?fp=%2Ftest.txt&id=1
+https://wiki.epfl.ch/private/file/createDirectory.go?name=test&id=1
+https://wiki.epfl.ch/private/file/delete.go?fp=%2Ftest.txt&id=1
+https://wiki.epfl.ch/private/file/dispatcher.go?fp=%2Ftest&rename=Rename&id=1&path=%2F
+https://wiki.epfl.ch/private/file/dispatcher.go?fp=%2Ftest&kopy=Copy&id=1&path=%2F
+https://wiki.epfl.ch/private/file/dispatcher.go?fp=%2Ftest&move=Move&id=1&path=%2F
+https://wiki.epfl.ch/private/file/list.go?id=1
+https://wiki.epfl.ch/private/file/move.go?fp=%2Ftest.txt&move=Move&id=1&path=%2F
+https://wiki.epfl.ch/private/file/rename.go?fp=%2Ftest.txt&id=1
+https://wiki.epfl.ch/veryprivate/documents
+https://wiki.epfl.ch/veryprivate/documents/test.txt

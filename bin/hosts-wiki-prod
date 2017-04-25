@@ -1,0 +1,4 @@
+#!/usr/bin/augtool -f
+
+rm etc/hosts/*[canonical="wiki.epfl.ch"]
+save

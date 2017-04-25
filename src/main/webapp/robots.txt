@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /public/
+Disallow: /private/
+Disallow: /noindex/
+Disallow: /static/

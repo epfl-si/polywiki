@@ -1,0 +1,1 @@
+<%@page contentType="text/xml"%><jsp:include page="${a6Content}"/>

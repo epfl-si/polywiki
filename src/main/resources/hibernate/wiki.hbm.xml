@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+  <class name="ch.epfl.kis.polywiki.model.Wiki" table="wiki" polymorphism="explicit">
+    <cache usage="read-write"/>
+    <id name="id" column="id">
+      <generator class="native"/>
+    </id>
+    <property name="created"/>
+    <property name="userId"/>
+    <property name="userLabel"/>
+    <property name="footprint"/>
+    <property name="templateId"/>
+    <property name="themeId"/>
+    <property name="name" index="nameIndex"/>
+    <property name="baseUrl"/>
+    <property name="label"/>
+    <property name="description" type="text"/>
+    <property name="isPublic"/>
+    <property name="cssUrl"/>
+    <property name="languages"/>
+    <property name="head" type="text"/>
+    <property name="footer" type="text"/>
+    <property name="contactEmail"/>
+  </class>
+
+</hibernate-mapping>

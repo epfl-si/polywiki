@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="ch.epfl.kis.polywiki.model.PageArchive" table="pageArchive" polymorphism="explicit">
+    <id name="id" column="id">
+      <generator class="native"/>
+    </id>
+    <property name="created"/>
+    <property name="userId"/>
+    <property name="userLabel"/>
+    <property name="footprint"/>
+    <property name="wikiId" index="wikiIdIndex"/>
+    <property name="pageId" index="pageIdIndex"/>
+    <property name="version"/>
+    <property name="action"/>
+    <property name="previousId"/>
+    <property name="name"/>
+    <property name="title"/>
+    <property name="content" type="text"/>
+  </class>
+</hibernate-mapping>

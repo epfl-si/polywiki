@@ -1,0 +1,1 @@
+<jsp:include page="/WEB-INF/jsp/locale/${a6Locale}/public/index.jsp"/>
