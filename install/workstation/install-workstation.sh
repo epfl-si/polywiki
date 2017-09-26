@@ -47,8 +47,8 @@ sudo make manual-install
 ### apache
 
 # copy the config
-sudo cp /opt/projects/polywiki/install/workstation/apache/apache-selfsigned.key /etc/ssl/private/apache-selfsigned.key
-sudo cp /opt/projects/polywiki/install/workstation/apache/apache-selfsigned.crt /etc/ssl/certs/apache-selfsigned.crt
+sudo cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch-selfsigned.key /etc/ssl/private/wiki.epfl.ch-selfsigned.key
+sudo cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch-selfsigned.crt /etc/ssl/certs/wiki.epfl.ch-selfsigned.crt
 sudo cp /opt/projects/polywiki/install/workstation/apache/ssl-params.conf /etc/apache2/conf-available/ssl-params.conf
 sudo cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch.conf /etc/apache2/sites-enabled/wiki.epfl.ch.conf
 
