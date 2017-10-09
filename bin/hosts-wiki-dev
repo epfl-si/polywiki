@@ -1,6 +1,0 @@
-#!/usr/bin/augtool -f
-
-rm etc/hosts/*[canonical="wiki.epfl.ch"]
-set /files/etc/hosts/01/ipaddr 127.0.0.1
-set /files/etc/hosts/01/canonical wiki.epfl.ch
-save
