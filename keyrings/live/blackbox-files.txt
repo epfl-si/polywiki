@@ -1,3 +1,2 @@
-install/workstation/db/users.sql
 src/main/resources/appilis.application.properties
 src/main/resources/hibernate.cfg.xml
