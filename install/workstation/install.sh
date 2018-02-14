@@ -1,0 +1,94 @@
+#!/bin/bash
+
+# This will install the app in /opt/projects
+
+# test if user is root
+if [ `id -u` != 0 ]
+then
+  echo "Please execute this script as root"
+  exit
+fi
+
+# directories
+mkdir /opt/apps
+mkdir /opt/projects
+
+# clone the repository in /opt
+cd /opt/projects
+git clone https://github.com/epfl-idevelop/polywiki.git
+
+### config
+
+GRADLE_VERSION=3.4.1
+GRADLE_DIR=/opt/apps/gradle
+PROJECT_DIR=/opt/projects/polywiki
+
+### gradle
+
+# install from the web so we have a more recent version
+cd /tmp
+wget -N https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-all.zip
+mkdir -p $GRADLE_DIR
+unzip ./gradle-${GRADLE_VERSION}-all.zip -d /opt/apps/gradle/
+ln -sfn /opt/apps/gradle/gradle-${GRADLE_VERSION} /opt/apps/gradle/current
+printf "export GRADLE_HOME=/opt/apps/gradle/current\nexport PATH=\$PATH:\$GRADLE_HOME/bin" > /etc/profile.d/gradle.sh
+. /etc/profile.d/gradle.sh
+rm gradle-${GRADLE_VERSION}-all.zip
+
+### system packages
+
+# this is needed for openjdk-7-jdk
+add-apt-repository -y ppa:openjdk-r/ppa
+apt update
+apt install -y git openjdk-7-jdk apache2 tomcat7 mysql-server augeas-tools fabric chromium-chromedriver make gnupg-agent meld
+
+### java
+
+# set the default version to java 7
+rm /etc/alternatives/java
+ln -s /usr/lib/jvm/java-7-openjdk-amd64/jre/bin/java /etc/alternatives/java
+
+### blackbox
+
+cd /opt/apps
+git clone https://github.com/StackExchange/blackbox.git
+cd blackbox
+make manual-install
+
+### apache
+
+# copy the config
+cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch-selfsigned.key /etc/ssl/private/wiki.epfl.ch-selfsigned.key
+cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch-selfsigned.crt /etc/ssl/certs/wiki.epfl.ch-selfsigned.crt
+cp /opt/projects/polywiki/install/workstation/apache/ssl-params.conf /etc/apache2/conf-available/ssl-params.conf
+cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch.conf /etc/apache2/sites-enabled/wiki.epfl.ch.conf
+
+# add the required modules and configurations
+a2enmod proxy proxy_http rewrite ssl headers
+a2enconf ssl-params
+
+### tomcat
+
+# logs directory
+mkdir -p /srv/tomcat/wiki/logs/
+chown -R me.tomcat7 /srv
+chmod 770 /srv/tomcat/wiki/logs/
+
+# link the webapps directory
+mkdir /opt/webapps
+ln -s /opt/projects/polywiki/build/classes/artifacts/polywiki/exploded/polywiki.war /opt/webapps/polywiki
+rm -rf /var/lib/tomcat7/webapps/ROOT
+ln -s /opt/webapps/polywiki /var/lib/tomcat7/webapps/ROOT
+
+### mysql
+
+# import the initial data
+mysql -u root -p < ${PROJECT_DIR}/install/workstation/db/tables.sql
+mysql -u root -p < ${PROJECT_DIR}/install/workstation/db/users.sql
+mysql polywiki -u root -p < ${PROJECT_DIR}/install/workstation/db/data.sql
+
+### misc
+
+# change the /etc/hosts file
+/opt/projects/polywiki/bin/hosts-wiki-dev
+

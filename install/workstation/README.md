@@ -1,6 +1,6 @@
 # Workstation installation
 
-The development is done in a VM, so you first need to install an Ubuntu 16.04 VM :
+The development is done in a VM, so you first need to install an Ubuntu 16.04 VM:
 
 https://www.ubuntu.com/download/desktop
 
@@ -8,11 +8,15 @@ Then launch these commands in a terminal:
 
 $ sudo apt install -y git
 $ git clone https://github.com/epfl-idevelop/polywiki.git
-$ ./polywiki/install/workstation/install-workstation.sh
+$ sudo ./polywiki/install/workstation/install.sh
+
+The application is now installed in /opt/projects/polywiki
 
 ## IntelliJ
 
+The editor used is Intellij, you can download it here :
 
+https://www.jetbrains.com/idea/download/#section=linux
 
 ## Gradle
 
