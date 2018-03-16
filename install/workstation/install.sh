@@ -23,6 +23,10 @@ GRADLE_VERSION=3.4.1
 GRADLE_DIR=/opt/apps/gradle
 PROJECT_DIR=/opt/projects/polywiki
 
+### security note: this is the password for the dev VM, not the production server
+sudo debconf-set-selections <<< 'mysql-server mysql-server/root_password password root'
+sudo debconf-set-selections <<< 'mysql-server mysql-server/root_password_again password root'
+
 ### gradle
 
 # install from the web so we have a more recent version
@@ -83,9 +87,9 @@ ln -s /opt/webapps/polywiki /var/lib/tomcat7/webapps/ROOT
 ### mysql
 
 # import the initial data
-mysql -u root -p < ${PROJECT_DIR}/install/workstation/db/tables.sql
-mysql -u root -p < ${PROJECT_DIR}/install/workstation/db/users.sql
-mysql polywiki -u root -p < ${PROJECT_DIR}/install/workstation/db/data.sql
+mysql -u root -proot < ${PROJECT_DIR}/install/workstation/db/tables.sql
+mysql -u root -prppt < ${PROJECT_DIR}/install/workstation/db/users.sql
+mysql polywiki -u root -proot < ${PROJECT_DIR}/install/workstation/db/data.sql
 
 ### misc
 
