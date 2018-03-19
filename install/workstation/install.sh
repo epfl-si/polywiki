@@ -64,6 +64,7 @@ make manual-install
 # copy the config
 cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch-selfsigned.key /etc/ssl/private/wiki.epfl.ch-selfsigned.key
 cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch-selfsigned.crt /etc/ssl/certs/wiki.epfl.ch-selfsigned.crt
+cp /opt/projects/polywiki/install/workstation/apache/dhparam.pem /etc/ssl/certs/dhparam.pem
 cp /opt/projects/polywiki/install/workstation/apache/ssl-params.conf /etc/apache2/conf-available/ssl-params.conf
 cp /opt/projects/polywiki/install/workstation/apache/wiki.epfl.ch.conf /etc/apache2/sites-enabled/wiki.epfl.ch.conf
 
