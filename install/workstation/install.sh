@@ -57,7 +57,7 @@ ln -s /usr/lib/jvm/java-7-openjdk-amd64/jre/bin/java /etc/alternatives/java
 cd /opt/apps
 git clone https://github.com/StackExchange/blackbox.git
 cd blackbox
-make manual-install
+make copy-install
 
 ### apache
 
