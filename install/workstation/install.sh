@@ -46,8 +46,8 @@ add-apt-repository -y ppa:openjdk-r/ppa
 apt update
 apt install -y git openjdk-7-jdk apache2 tomcat7 mysql-server augeas-tools fabric chromium-chromedriver make gnupg-agent meld
 # this is needed for Guest additions
-apt install -y build-essential linux-headers-`uname -r` dkms
-apt install -y virtualbox-guest-x11
+# apt install -y build-essential linux-headers-`uname -r` dkms
+apt install -y xserver-xorg-core virtualbox-guest-x11
 
 ### java
 
