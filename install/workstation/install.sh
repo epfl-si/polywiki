@@ -44,7 +44,7 @@ rm gradle-${GRADLE_VERSION}-all.zip
 # this is needed for openjdk-7-jdk
 add-apt-repository -y ppa:openjdk-r/ppa
 apt update
-apt install -y git openssh-server openjdk-7-jdk apache2 tomcat7 mysql-server augeas-tools fabric chromium-chromedriver make gnupg-agent meld
+apt install -y git openssh-server openjdk-7-jdk apache2 tomcat7 mysql-server augeas-tools fabric chromium-chromedriver make gnupg-agent meld vim
 
 ### java
 
@@ -95,5 +95,4 @@ mysql polywiki -u root -proot < ${PROJECT_DIR}/install/workstation/db/data.sql
 ### misc
 
 # change the /etc/hosts file
-/opt/projects/polywiki/bin/hosts-wiki-dev
-
+echo '127.0.0.1 wiki.epfl.ch' >> /etc/hosts
