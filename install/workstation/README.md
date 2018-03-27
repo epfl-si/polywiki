@@ -4,9 +4,9 @@ The development is done in a VM, so you first need to install an Ubuntu 16.04 VM
 
 https://www.ubuntu.com/download/desktop
 
-Next you need to import in your VM your GPG keys to be able to decrypt the files encrypted with [Blackbox](https://github.com/StackExchange/blackbox).
+Next you need to import your GPG keys to be able to decrypt the files encrypted with [Blackbox](https://github.com/StackExchange/blackbox).
 
-You can do this through a shared folder:
+You can do this by copying your "~/.gnupg" directory through a shared folder:
 
 https://help.ubuntu.com/community/VirtualBox/SharedFolders
 

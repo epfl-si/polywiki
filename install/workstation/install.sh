@@ -97,3 +97,11 @@ mysql polywiki -u root -proot < ${PROJECT_DIR}/install/workstation/db/data.sql
 
 # change the /etc/hosts file
 echo '127.0.0.1 wiki.epfl.ch' >> /etc/hosts
+
+### app
+
+# decrypt the encrypted files and build the app
+cd /opt/projects/polywiki
+blackbox_decrypt_all_files
+gradle war
+
