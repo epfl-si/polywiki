@@ -38,13 +38,14 @@ ln -sfn /opt/apps/gradle/gradle-${GRADLE_VERSION} /opt/apps/gradle/current
 printf "export GRADLE_HOME=/opt/apps/gradle/current\nexport PATH=\$PATH:\$GRADLE_HOME/bin" > /etc/profile.d/gradle.sh
 . /etc/profile.d/gradle.sh
 rm gradle-${GRADLE_VERSION}-all.zip
+ln -s /opt/apps/gradle/current/bin/gradle /usr/bin
 
 ### system packages
 
 # this is needed for openjdk-7-jdk
 add-apt-repository -y ppa:openjdk-r/ppa
 apt update
-apt install -y git openssh-server openjdk-7-jdk apache2 tomcat7 mysql-server augeas-tools fabric chromium-chromedriver make gnupg-agent meld vim
+apt install -y git openssh-server openjdk-7-jdk apache2 tomcat7 mysql-server fabric chromium-chromedriver make gnupg-agent vim
 
 ### java
 
