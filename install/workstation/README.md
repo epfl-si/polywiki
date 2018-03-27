@@ -20,11 +20,7 @@ sudo ./polywiki/install/workstation/install.sh
 
 The application is now installed in **/opt/projects/polywiki**
 
-## IntelliJ
-
-The editor used is Intellij, you can download it here :
-
-https://www.jetbrains.com/idea/download/#section=linux
+And available at [https://wiki.eplf.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM).
 
 ## Gradle
 
@@ -34,6 +30,3 @@ In IntelliJ, configure your gradle home in :
 File > Settings > Build, Execution, Deployment > Gradle
 ~~~
 
-## Blackbox
-
-blackbox_decrypt_all_files

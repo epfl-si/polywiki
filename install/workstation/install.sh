@@ -19,6 +19,7 @@ git clone https://github.com/epfl-idevelop/polywiki.git
 
 ### config
 
+INTELLIJ_VERSION=2017.3.5
 GRADLE_VERSION=3.4.1
 GRADLE_DIR=/opt/apps/gradle
 PROJECT_DIR=/opt/projects/polywiki
@@ -39,6 +40,15 @@ printf "export GRADLE_HOME=/opt/apps/gradle/current\nexport PATH=\$PATH:\$GRADLE
 . /etc/profile.d/gradle.sh
 rm gradle-${GRADLE_VERSION}-all.zip
 ln -s /opt/apps/gradle/current/bin/gradle /usr/bin
+
+### IntelliJ IDEA
+
+mkdir /opt/apps/idea
+cd /tmp
+wget -N https://download.jetbrains.com/idea/ideaIU-${INTELLIJ_VERSION}.tar.gz
+tar -zxf /tmp/ideaIU-${INTELLIJ_VERSION}.tar.gz
+mv idea-IU-* /opt/apps/idea
+ln -s /opt/apps/idea/idea-IU-* /opt/apps/idea/current
 
 ### system packages
 
