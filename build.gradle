@@ -7,8 +7,7 @@ repositories {
 
 war.doLast {
 
-    // explode the war at the end, we use the same output
-    // directory as IntelliJ
+    // explode the war at the end, we use the same output directory as IntelliJ
     ant.unzip(src: war.archivePath, dest: "$buildDir/classes/artifacts/polywiki/exploded/polywiki.war")
 }
 
