@@ -7,10 +7,27 @@
 
 ## Development
 
-Intellij IDEA is used for the development, you can launch it with:
+### IDE
+
+Intellij IDEA is the used IDE, you can launch it with:
 
 ~~~
 /opt/apps/idea/current/bin/idea.sh &
+~~~
+
+### Stopping and starting Tomcat
+
+~~~
+sudo service tomcat7 stop
+sudo service tomcat7 start
+~~~
+
+### Logs
+
+The app log file is at:
+
+~~~
+cat /srv/tomcat/wiki/logs/polywiki.log
 ~~~
 
 ## Deployment
