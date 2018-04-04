@@ -19,7 +19,7 @@ git clone https://github.com/epfl-idevelop/polywiki.git
 
 ### config
 
-INTELLIJ_VERSION=2017.3.5
+INTELLIJ_VERSION=2018.1
 GRADLE_VERSION=3.4.1
 GRADLE_DIR=/opt/apps/gradle
 PROJECT_DIR=/opt/projects/polywiki
@@ -52,10 +52,10 @@ ln -s /opt/apps/idea/idea-IU-* /opt/apps/idea/current
 
 ### system packages
 
-# this is needed for openjdk-7-jdk
+# this is needed for openjdk-7-jdk. The app use Java 7 but the IDE requires Java 8 so we install both versions
 add-apt-repository -y ppa:openjdk-r/ppa
 apt update
-apt install -y git openssh-server openjdk-7-jdk apache2 tomcat7 mysql-server fabric chromium-chromedriver make gnupg-agent vim
+apt install -y git openssh-server openjdk-7-jdk openjdk-8-jdk apache2 tomcat7 mysql-server fabric chromium-chromedriver make gnupg-agent vim
 
 ### java
 
