@@ -20,7 +20,7 @@ git clone https://github.com/epfl-idevelop/polywiki.git
 sudo ./polywiki/install/workstation/install.sh
 ~~~
 
-Then change the ownership of the /opt directory with your user, e.g.:
+Then change the ownership of the **/opt** directory with your user, e.g.:
 ~~~
 sudo chown -R myuser:myuser /opt
 ~~~
@@ -28,3 +28,9 @@ sudo chown -R myuser:myuser /opt
 The application is now installed in **/opt/projects/polywiki**
 
 And available at [https://wiki.eplf.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM).
+
+You can launch the IDE (Intellij IDEA) with:
+
+~~~
+/opt/apps/idea/current/bin/idea.sh &
+~~~
