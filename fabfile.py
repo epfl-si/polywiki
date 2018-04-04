@@ -1,11 +1,15 @@
 from fabric.api import *
 from fabric.operations import *
 
-def test():
+def failover():
 
     env.hosts = ['kis@kissrv124.epfl.ch']
     env.war = "./build/libs/polywiki.war"
 
+def test():
+
+    env.hosts = ['kis@exopgesrv101.epfl.ch']
+    env.war = "./build/libs/polywiki.war"
 
 def prod():
 

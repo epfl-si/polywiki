@@ -21,12 +21,3 @@ sudo ./polywiki/install/workstation/install.sh
 The application is now installed in **/opt/projects/polywiki**
 
 And available at [https://wiki.eplf.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM).
-
-## Gradle
-
-In IntelliJ, configure your gradle home in :
-
-~~~
-File > Settings > Build, Execution, Deployment > Gradle
-~~~
-
