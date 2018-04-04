@@ -115,3 +115,7 @@ cd /opt/projects/polywiki
 blackbox_decrypt_all_files
 gradle war
 
+# restart apache at the end
+service apache2 restart
+
+
