@@ -27,7 +27,8 @@ sudo chown -R myuser:myuser /opt
 
 The application is now installed in **/opt/projects/polywiki**
 
-And available at [https://wiki.eplf.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM).
+And available at [https://wiki.eplf.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM). Because it's
+a self-signed certificate, you must add the security exception in your browser.
 
 You can launch the IDE (Intellij IDEA) with:
 
