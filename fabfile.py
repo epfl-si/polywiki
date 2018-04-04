@@ -16,7 +16,6 @@ def prod():
     env.hosts = ['kis@kissrv121.epfl.ch', 'kis@kissrv124.epfl.ch']
     env.war = "./build/libs/polywiki.war"
 
-
 def deploy(version):
 
     deploy_script = "/home/kis/bin/deploy-wiki.sh"
