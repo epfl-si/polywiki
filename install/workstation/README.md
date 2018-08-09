@@ -14,6 +14,7 @@ For example, if you have shared the directory "/opt/shared" on the host, launch 
 ~~~
 sudo mkdir /opt/shared
 sudo mount -t vboxsf -o uid=$UID,gid=$(id -g) shared /opt/shared
+cp -r /opt/shared/gnupg ~/.gnupg
 ~~~
 
 You will also need to import your SSH keys if you want to deploy the app to the test or production servers.
