@@ -13,14 +13,13 @@ fi
 mkdir /opt/apps
 mkdir /opt/projects
 
-# clone the repository in /opt
-cd /opt/projects
-git clone https://github.com/epfl-idevelop/polywiki.git
+# copy the repository in /opt/projects
+cp -r $PWD/polywiki /opt/projects
 
 ### config
 
-INTELLIJ_VERSION=2018.1
-GRADLE_VERSION=3.4.1
+INTELLIJ_VERSION=2018.2.1
+GRADLE_VERSION=4.9
 GRADLE_DIR=/opt/apps/gradle
 PROJECT_DIR=/opt/projects/polywiki
 
