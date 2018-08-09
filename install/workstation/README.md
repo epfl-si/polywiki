@@ -9,8 +9,12 @@ You can do this by copying your "~/.gnupg" directory through a shared folder:
 
 https://help.ubuntu.com/community/VirtualBox/SharedFolders
 
-For example, if you have shared the directory "/opt/shared" on the host, launch this command on the VM:
+For example, if you have shared the directory "/opt/shared", launch this command on the host:
 
+~~~
+cp -r ~/.gnupg /opt/shared/gnupg
+~~~
+And this command on the VM:
 ~~~
 sudo mkdir /opt/shared
 sudo mount -t vboxsf -o uid=$UID,gid=$(id -g) shared /opt/shared
