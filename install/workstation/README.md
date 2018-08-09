@@ -12,8 +12,10 @@ https://help.ubuntu.com/community/VirtualBox/SharedFolders
 
 For example, if you have shared the directory "/opt/shared" on the host, launch this command on the VM:
 
+~~~
 sudo mkdir /opt/shared
 sudo mount -t vboxsf -o uid=$UID,gid=$(id -g) shared /opt/shared
+~~~
 
 You will also need to import your SSH keys if you want to deploy the app to the test or production servers.
 
