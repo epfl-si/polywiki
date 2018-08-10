@@ -96,7 +96,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `wiki` WRITE;
 /*!40000 ALTER TABLE `wiki` DISABLE KEYS */;
-INSERT INTO `wiki` VALUES (1,'2018-08-10 10:24:03','157489','Boatto Laurent','127.0.0.1 (127.0.0.1)','test-selenium','Test selenium','Test selenium',1,NULL,NULL,NULL,NULL,NULL,2,5,NULL);
+INSERT INTO `wiki` VALUES (1,'2018-08-10 10:24:03','157489','Boatto Laurent','127.0.0.1 (127.0.0.1)','test-selenium','Test selenium','Test selenium',0,NULL,NULL,NULL,NULL,NULL,2,5,NULL);
 /*!40000 ALTER TABLE `wiki` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
