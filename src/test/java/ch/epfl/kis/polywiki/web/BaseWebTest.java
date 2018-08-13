@@ -50,6 +50,11 @@ public class BaseWebTest extends BaseTest
 
     _d.get(URL + "/");
     _d.get(URL + "/noindex/locale.go?locale=en");
+
+    // add a cookie to dismiss the privacy notification
+    Cookie cookie = new Cookie("petitpois", "dismiss");
+
+    _d.manage().addCookie(cookie);
   }
 
   @After

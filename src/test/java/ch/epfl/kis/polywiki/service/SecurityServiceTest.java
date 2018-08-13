@@ -83,20 +83,10 @@ public class SecurityServiceTest extends BaseWikiTest
     assertFalse(SecurityService.isRoot(user));
 
     Wiki wiki = DataGenerator.insertWiki();
-    Page page = DataGenerator.insertPage(wiki);
 
     User normal = _userService.get(Config.get("test.user.valid.1.id"));
 
     assertFalse(SecurityService.isRoot(normal));
-
-    // check root privileges
-    User root = _userService.get("157489");
-
-    setUserContext(root);
-
-    assertTrue(SecurityService.isRoot(root));
-
-    assertAdminRole(wiki, page, true);
 
     // cleanup
     _wikiService.delete(wiki);

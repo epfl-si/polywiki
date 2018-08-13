@@ -18,7 +18,7 @@ public class SecurityWebTest extends BaseWebTest
     // we login first
     myWikis();
 
-    String content = FileUtil.readContent("/opt/projects/polywiki/bin/security-check.txt");
+    String content = FileUtil.readContent("/opt/projects/polywiki/doc/security-check.txt");
 
     String[] urls = content.split("\n");
 
