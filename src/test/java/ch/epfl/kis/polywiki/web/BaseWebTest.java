@@ -27,7 +27,7 @@ public class BaseWebTest extends BaseTest
 
   public final static String WIKI_NAME = "test-selenium";
 
-  public final static int WIKI_ID = 1;
+  public final static int WIKI_ID = 2;
 
   protected WebDriver _d;
 

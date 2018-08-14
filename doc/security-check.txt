@@ -6,9 +6,9 @@
 ########################################################
 
 # page
-https://wiki.epfl.ch/veryprivate
-https://wiki.epfl.ch/veryprivate/sitemap
-https://wiki.epfl.ch/veryprivate/security
+https://wiki.epfl.ch/test-selenium-no-kermit
+https://wiki.epfl.ch/test-selenium-no-kermit/sitemap
+https://wiki.epfl.ch/test-selenium-no-kermit/security
 https://wiki.epfl.ch/private/page/delete.go?id=1
 https://wiki.epfl.ch/private/page/delete.go?id=2
 https://wiki.epfl.ch/private/page/insert.go?wikiId=1
@@ -26,14 +26,14 @@ https://wiki.epfl.ch/private/pageArchive/view.go?id=1
 https://wiki.epfl.ch/private/pageArchive/revert.go?id=1
 
 # comment
-https://wiki.epfl.ch/private/comment/delete.go?id=2
+https://wiki.epfl.ch/private/comment/delete.go?id=1
 https://wiki.epfl.ch/private/comment/insert.go?pageId=1
 https://wiki.epfl.ch/public/comment/list.go?pageId=1
 
 # deletePages
 https://wiki.epfl.ch/private/deletedPage/list.go?wikiId=1
-https://wiki.epfl.ch/private/deletedPage/restore.go?ids=2&wikiId=1
-https://wiki.epfl.ch/private/deletedPage/view.go?id=2
+https://wiki.epfl.ch/private/deletedPage/restore.go?ids=1&wikiId=1
+https://wiki.epfl.ch/private/deletedPage/view.go?id=1
 
 # subscription
 https://wiki.epfl.ch/public/subscription/submit.go?wikiId=1&pageId=1
@@ -63,5 +63,5 @@ https://wiki.epfl.ch/private/file/dispatcher.go?fp=%2Ftest&move=Move&id=1&path=%
 https://wiki.epfl.ch/private/file/list.go?id=1
 https://wiki.epfl.ch/private/file/move.go?fp=%2Ftest.txt&move=Move&id=1&path=%2F
 https://wiki.epfl.ch/private/file/rename.go?fp=%2Ftest.txt&id=1
-https://wiki.epfl.ch/veryprivate/documents
-https://wiki.epfl.ch/veryprivate/documents/test.txt
+https://wiki.epfl.ch/test-selenium-no-kermit/documents
+https://wiki.epfl.ch/test-selenium-no-kermit/documents/test.txt
