@@ -9,6 +9,8 @@ You can do this by copying your "~/.gnupg" directory through a shared folder:
 
 https://help.ubuntu.com/community/VirtualBox/SharedFolders
 
+**Important**: don't forget to install the **Guest Additions** in the VM because they are required for shared folders.
+
 For example, if you have shared the directory "/opt/shared", launch this command on the host:
 
 ~~~
