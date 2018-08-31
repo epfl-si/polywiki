@@ -119,4 +119,7 @@ service apache2 restart
 
 # permissions
 
-sudo chown -R $USER:$USER /opt
+sudo chown -R $USER:$USER /opt/apps
+sudo chown -R $USER:$USER /opt/projects
+sudo chown -R $USER:$USER /opt/webapps
+
