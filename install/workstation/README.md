@@ -29,6 +29,7 @@ Finally inside the VM, launch these commands:
 sudo apt install -y git
 git clone https://github.com/epfl-idevelop/polywiki.git
 sudo ./polywiki/install/workstation/install.sh
+sudo chown $USER:$USER /opt
 ~~~
 
 The application is now installed in **/opt/projects/polywiki** and available at [https://wiki.eplf.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM). Because it's
