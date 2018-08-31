@@ -117,4 +117,6 @@ gradle war
 # restart apache at the end
 service apache2 restart
 
+# permissions
 
+sudo chown -R $USER:$USER /opt
