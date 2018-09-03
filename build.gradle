@@ -27,6 +27,9 @@ dependencies {
     // http://mvnrepository.com/artifact/junit/junit
     testCompile 'junit:junit:4.11'
 
+    testRuntimeOnly 'javax.servlet:jsp-api:2.0'
+    testRuntimeOnly 'javax.servlet:servlet-api:2.5'
+
     // libs required at runtime
     /////////////////////////////////////
 
