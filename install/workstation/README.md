@@ -5,7 +5,7 @@ The development is done in a VM, so you first need to install an Ubuntu 16.04 VM
 http://releases.ubuntu.com/16.04/ubuntu-16.04.5-desktop-amd64.iso
 
 Next you need to import your GPG & SSH keys to be able to decrypt the files encrypted with [Blackbox](https://github.com/StackExchange/blackbox) and deploy the application.
-You can do this by copying your "~/.gnupg" & "~/.ssh" directories through a shared folder (**important**: don't forget to install the **Guest Additions** in the VM because they are required for shared folders):
+You can do this by copying your "~/.gnupg" and "~/.ssh" directories through a shared folder (**important**: don't forget to install the **Guest Additions** in the VM because they are required for shared folders):
 
 https://help.ubuntu.com/community/VirtualBox/SharedFolders
 
