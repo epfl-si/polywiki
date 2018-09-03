@@ -15,6 +15,13 @@ Intellij IDEA is the used IDE, you can launch it with:
 /opt/apps/idea/current/bin/idea.sh &
 ~~~
 
+### Launching the tests
+
+~~~
+cd /opt/projects/polywiki
+gradle test
+~~~
+
 ### Stopping and starting Tomcat
 
 ~~~
@@ -24,7 +31,7 @@ sudo service tomcat7 start
 
 ### Logs
 
-The app log file is at:
+The app log file is located at:
 
 ~~~
 cat /srv/tomcat/wiki/logs/polywiki.log
@@ -32,13 +39,14 @@ cat /srv/tomcat/wiki/logs/polywiki.log
 
 ## Deployment
 
-From the project root, use the fab command :
+Use the fab command :
 ~~~
+cd /opt/projects/polywiki
 fab prod deploy:version=$version
 ~~~
 
 Where $version is the current date in ISO format, e.g.
 
 ~~~
-fab prod deploy:version=2018-04-04
+fab prod deploy:version=2018-09-03
 ~~~
