@@ -24,7 +24,7 @@
     <orderEntry type="module-library">
       <library>
         <CLASSES>
-          <root url="jar://$MODULE_DIR$/../../libs/jrcs-diff.jar!/" />
+          <root url="jar://$MODULE_DIR$/../../libs/appilis-latest.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />
@@ -33,7 +33,7 @@
     <orderEntry type="module-library">
       <library>
         <CLASSES>
-          <root url="jar://$MODULE_DIR$/../../libs/appilis-latest.jar!/" />
+          <root url="jar://$MODULE_DIR$/../../libs/jrcs-diff.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />

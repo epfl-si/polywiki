@@ -15,6 +15,13 @@ Intellij IDEA is the used IDE, you can launch it with:
 /opt/apps/idea/current/bin/idea.sh &
 ~~~
 
+### Building the app
+
+~~~
+cd /opt/projects/polywiki
+gradle war
+~~~
+
 ### Launching the tests
 
 ~~~
@@ -37,7 +44,7 @@ The app log file is located at:
 cat /srv/tomcat/wiki/logs/polywiki.log
 ~~~
 
-## Deployment
+## Deploying the app in production
 
 Use the fab command :
 ~~~

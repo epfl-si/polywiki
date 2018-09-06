@@ -20,7 +20,7 @@ And these commands on the VM:
 sudo mkdir /opt/shared
 sudo mount -t vboxsf -o uid=$UID,gid=$(id -g) shared /opt/shared
 cp -r /opt/shared/.gnupg ~/.gnupg
-cp -r /opt/shared/.gnupg ~/.ssh
+cp -r /opt/shared/.ssh ~/.ssh
 ~~~
 
 Finally inside the VM, launch these commands:

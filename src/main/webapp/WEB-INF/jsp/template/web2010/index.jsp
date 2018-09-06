@@ -54,6 +54,7 @@
     <div id="footer">
       <%=WebViewService.getFooterWithUl(request)%>
     </div>
+    <!-- v-2018-09-06 -->
 
   </body>
 

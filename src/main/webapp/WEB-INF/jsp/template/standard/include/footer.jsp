@@ -7,3 +7,4 @@
   <c:otherwise><a:message key="common.footer"/></c:otherwise>
 </c:choose>
 </div>
+<!-- v-2018-09-06 -->

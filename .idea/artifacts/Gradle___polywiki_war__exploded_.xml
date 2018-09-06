@@ -17,8 +17,8 @@
           <element id="dir-copy" path="$PROJECT_DIR$/out/production/resources" />
         </element>
         <element id="directory" name="lib">
-          <element id="file-copy" path="$PROJECT_DIR$/libs/appilis-latest.jar" />
           <element id="file-copy" path="$PROJECT_DIR$/libs/jrcs-diff.jar" />
+          <element id="file-copy" path="$PROJECT_DIR$/libs/appilis-latest.jar" />
           <element id="file-copy" path="$PROJECT_DIR$/libs/tequila-client-2.0.2.jar" />
           <element id="library" level="project" name="Gradle: org.owasp.antisamy:antisamy:1.5.3" />
           <element id="library" level="project" name="Gradle: commons-beanutils:commons-beanutils:1.9.3" />
