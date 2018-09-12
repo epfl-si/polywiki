@@ -1,2 +1,3 @@
 laurent.boatto@epfl.ch
+olivier.bieler@epfl.ch
 william.belle@epfl.ch
