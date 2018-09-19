@@ -32,7 +32,7 @@ sudo ./polywiki/install/workstation/install.sh
 sudo chown $USER:$USER /opt
 ~~~
 
-The application is now installed in **/opt/projects/polywiki** and available at [https://wiki.eplf.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM). Because it's
+The application is now installed in **/opt/projects/polywiki** and available at [https://wiki.epfl.ch](https://wiki.epfl.ch) (the /etc/hosts file is modified in the VM). Because it's
 a self-signed certificate, you must add the security exception in your browser.
 
 You can check your installation by launching the tests:
