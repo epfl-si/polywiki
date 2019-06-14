@@ -41,3 +41,14 @@ You can check your installation by launching the tests:
 cd /opt/projects/polywiki
 gradle test
 ~~~
+
+#### Mac Os X
+
+Black box and Gradle can be installed with `brew` (Tested on *10.12.6*):
+
+~~~
+brew install blackbox
+brew install gradle
+blackbox_decrypt_all_files
+gradle war
+~~~
