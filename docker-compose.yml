@@ -1,0 +1,80 @@
+# Note that this is inteded for development only. 
+# Passwords are hardcoded here and must not to be used in production!
+
+version: '3'
+services:
+    proxy:
+      build: docker/proxy
+      labels:
+        - "traefik.domain=${DEV_DOMAIN}"
+        - "traefik.frontend.rule=Host:wiki.${DEV_DOMAIN}"
+        - "traefik.docker.network=traefik"
+        - "traefik.enable=true"
+        - "traefik.port=80"
+      networks:
+        - traefik
+        - default
+
+    app:
+      build: docker/app
+      volumes:
+        - ./:/srv/tomcat/polywiki/private/polywiki
+        # This is to persist gradle download cache
+        - ./tmp/gradle:/root/.gradle
+        - ./data/documents/data/apps/wiki:/apps/wiki
+      networks:
+        - default
+
+    db:
+      image: mariadb:latest
+      environment:
+        - MYSQL_ROOT_PASSWORD=ROOT
+        - MYSQL_ROOT_HOST=%
+        # - MYSQL_DATABASE=polywiki
+        # - MYSQL_USER=polywiki
+        # - MYSQL_PASSWORD=polywiki
+      volumes:
+        - ./install/db:/docker-entrypoint-initdb.d
+        - ./data/mysql:/var/lib/mysql
+      networks:
+        - default
+
+    documents:
+      image: bytemark/webdav
+      environment:
+        AUTH_TYPE: Basic
+        USERNAME:  test
+        PASSWORD:  test
+      volumes:
+        - ./data/documents:/var/lib/dav
+      labels:
+        - "traefik.domain=${DEV_DOMAIN}"
+        - "traefik.frontend.rule=Host:documents.${DEV_DOMAIN}"
+        - "traefik.docker.network=traefik"
+        - "traefik.enable=true"
+        - "traefik.port=80"
+      networks:
+        - default
+        - traefik
+
+    phpmyadmin:
+      image: phpmyadmin/phpmyadmin
+      environment:
+        - PMA_HOST=db
+        - PMA_ABSOLUTE_URI=https://wiki-db.${DEV_DOMAIN}
+        - PMA_ARBITRARY=1
+      volumes:
+        - /sessions
+      labels:
+        - "traefik.domain=${DEV_DOMAIN}"
+        - "traefik.frontend.rule=Host:wiki-db.${DEV_DOMAIN}"
+        - "traefik.docker.network=traefik"
+        - "traefik.enable=true"
+        - "traefik.port=80"
+      networks:
+        - traefik
+        - default
+        
+networks:
+  traefik:
+    external: true
