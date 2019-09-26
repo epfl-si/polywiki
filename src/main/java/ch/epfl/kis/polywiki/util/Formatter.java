@@ -34,12 +34,12 @@ public class Formatter
 
   /**
    * Returns the formatted publication date for the given comment, using the
-   * long format (e.g. "le jeudi 12 mars à 10:50").
+   * long format (e.g. "le jeudi 12 mars a 10:50").
    *
    * @param comment the comment for which you want to format the publication date.
    * @param locale the locale used to determine the format.
    * @return the formatted publication date for the given comment, using the
-   *         long format (e.g. "le jeudi 12 mars à 10:50").
+   *         long format (e.g. "le jeudi 12 mars a 10:50").
    */
   public static String formatCommentPublicationDateLong(Comment comment, Locale locale)
   {

@@ -221,14 +221,14 @@ public abstract class BaseFileService implements IFileService
 
     // if we have a POST we can simply use getParameter because the
     // parameter value will not be URL decoded, e.g.
-    // /%C3%A9t%C3%A9 will stay that way
+    // will stay that way
     if ("POST".equalsIgnoreCase(request.getMethod()))
     {
       path = request.getParameter("path");
     }
     // if we have a GET will must retrieve the parameter value undecoded,
     // otherwise request.getParameter() will decode it, e.g.
-    // /%C3%A9t%C3%A9 will become /�t�
+    // will become
     else
     {
       path = HttpUtil.getParameterUndecoded(request, "path");

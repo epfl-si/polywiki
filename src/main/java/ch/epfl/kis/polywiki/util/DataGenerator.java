@@ -34,7 +34,7 @@ public class DataGenerator
     Wiki wiki = new Wiki();
 
     wiki.setTemplateId(2);
-    wiki.setDescription("C'est l'été " + StringUtil.randomString(16));
+    wiki.setDescription("C'est l'&eacute;t&eacute; " + StringUtil.randomString(16));
     wiki.setLabel("Test-" + StringUtil.randomString(8));
     wiki.setName("test-kis-" + StringUtil.randomString(32).toLowerCase());
 
