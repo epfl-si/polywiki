@@ -21,7 +21,7 @@ services:
         - ./:/srv/tomcat/polywiki/private/polywiki
         # This is to persist gradle download cache
         - ./tmp/gradle:/root/.gradle
-        - ./data/documents/data/apps/wiki:/apps/wiki
+        - ./data/documents/data/apps/wiki:/srv/nfsmount/wiki
       networks:
         - default
 

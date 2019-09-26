@@ -18,7 +18,7 @@ print:
 
 .PHONY: build
 build: .env
-	docker-compose run app /bin/bash -c 'cd /srv/tomcat/wiki/private/$(NAME)/ && /opt/apps/gradle/gradle-$(GRADLE_VERSION)/bin/gradle war'
+	docker-compose run app /bin/bash -c 'cd /srv/tomcat/$(NAME)/private/$(NAME)/ && /opt/apps/gradle/gradle-$(GRADLE_VERSION)/bin/gradle war'
 
 .PHONY: rebuild
 rebuild:
