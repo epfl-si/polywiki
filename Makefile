@@ -26,10 +26,17 @@ rebuild:
 	touch Makefile && make devconfigs
 	make reload
 
-.PHONY: deploy
+.PHONY: stage
+stage:
 	rm -f $(CONF_APP) $(CONF_HIB)
 	make build
-	fab prod deploy:version=$(date +%F)
+	fab failoverOnly deploy:version=$$(date +%F)
+
+.PHONY: deploy
+deploy:
+	rm -f $(CONF_APP) $(CONF_HIB)
+	make build
+	fab prod deploy:version=$$(date +%F)
 
 # ------------------------------------------------------------ docker
 
