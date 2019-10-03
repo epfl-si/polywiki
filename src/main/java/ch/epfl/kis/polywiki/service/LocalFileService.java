@@ -29,7 +29,8 @@ public class LocalFileService extends BaseFileService
     {
       throw new RuntimeException("The given Wiki has not a valid name");
     }
-    return Paths.get(FILES_ROOT_PATH + "/" + wiki.getName() + path);
+    String decoded_path = HttpUtil.decode(path, "UTF-8");
+    return Paths.get(FILES_ROOT_PATH + "/" + wiki.getName() + decoded_path);
   }
 
   @Override
@@ -147,6 +148,7 @@ public class LocalFileService extends BaseFileService
    */
   private List<AppFile> list(Wiki wiki, String path, boolean directoriesOnly) throws IOException
   {
+
     Path dir = getFile(wiki, path);
 
     DirectoryStream<Path> resources = Files.newDirectoryStream(dir);
