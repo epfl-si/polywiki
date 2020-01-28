@@ -60,7 +60,11 @@ public class LocalFileService extends BaseFileService
   @Override
   public void deleteRoot(Wiki wiki) throws IOException
   {
-    Files.delete(getFile(wiki, "/"));
+    // TODO: replace this with a true recursive delete
+    // Files.delete requires the directory to be empty
+    // Files.delete(getFile(wiki, "/"));
+    Files.move(getFile(wiki, "/"), Paths.get(getFile(wiki, "/") + ".DeleteMe"));
+
   }
 
   @Override
