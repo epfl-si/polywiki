@@ -30,13 +30,15 @@ rebuild:
 stage:
 	rm -f $(CONF_APP) $(CONF_HIB)
 	make build
-	fab failoverOnly deploy:version=$$(date +%F)
+# 	fab failoverOnly deploy:version=$$(date +%F)
+	./bin/deploy.sh -v $$(date +%F) -u stag
 
 .PHONY: deploy
 deploy:
 	rm -f $(CONF_APP) $(CONF_HIB)
 	make build
-	fab prod deploy:version=$$(date +%F)
+# 	fab prod deploy:version=$$(date +%F)
+	./bin/deploy.sh -v $$(date +%F) -u prod
 
 # ------------------------------------------------------------ docker
 
