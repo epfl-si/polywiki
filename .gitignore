@@ -2,6 +2,7 @@
 *.class
 *.war
 *.pyc
+/.env
 .gradle
 .idea/workspace.xml
 build/
