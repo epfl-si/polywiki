@@ -480,6 +480,8 @@ public class WebViewService
       result.append("<li><a href=\"/public/contact.go\">").append(Message.get("common.contact", locale)).append("</a></li>");
     }
 
+    result.append("<li><a href=\"" + Message.get("site.disclaimer.url", locale) + "\">" + Message.get("site.disclaimer.label", locale) + "</a></li>");
+
     result.append("<li><a href=\"").append(Message.get("site.accessibility.url", locale)).append("\">").append(Message.get("site.accessibility.label", locale)).append("</a></li>");
 
     result.append("<li class=\"copyright\">").append(Message.get("common.copyright", locale)).append("</li>");
