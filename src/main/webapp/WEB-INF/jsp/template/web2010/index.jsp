@@ -25,7 +25,6 @@
     <script type="text/javascript">jQuery.noConflict();</script>
     <script type="text/javascript" src="//www.epfl.ch/js/globalnav.js"></script>
     <script src="${pageContext.request.contextPath}/static/js/tools.js" type="text/javascript"></script>
-  ${wiki.head}
   </head>
   <body>
     <jsp:include page="include/header.${a6Locale}.jsp"/>
