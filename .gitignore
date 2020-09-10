@@ -4,8 +4,10 @@
 *.pyc
 /.env
 .gradle
+gradle
 .idea/workspace.xml
 build/
+build_new/
 data/
 out/
 tmp/
@@ -14,3 +16,4 @@ tmp/
 /keyrings/live/secring.gpg
 /src/main/resources/appilis.application.properties
 /src/main/resources/hibernate.cfg.xml
+.DS_Store
