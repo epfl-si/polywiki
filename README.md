@@ -1,5 +1,7 @@
 # Code for EPFL wikis : https://wiki.epfl.ch
 
+More and possibly more updated infos in the doc directory.
+
 ## Installation
 
 - For the production environment, see : [install/prod/README.md](install/prod/README.md)

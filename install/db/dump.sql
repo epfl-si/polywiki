@@ -30,6 +30,7 @@ use polywiki;
 -- Table structure for table `comment`
 --
 
+DROP TABLE IF EXISTS `comment`;
 CREATE TABLE `comment` (
   `id` int(11) NOT NULL,
   `created` datetime DEFAULT NULL,
@@ -54,6 +55,7 @@ INSERT INTO `comment` (`id`, `created`, `userId`, `userLabel`, `footprint`, `wik
 -- Table structure for table `deletedPage`
 --
 
+DROP TABLE IF EXISTS `deletedPage`;
 CREATE TABLE `deletedPage` (
   `id` int(11) NOT NULL,
   `pageId` int(11) DEFAULT NULL,
@@ -81,6 +83,7 @@ INSERT INTO `deletedPage` (`id`, `pageId`, `created`, `userId`, `userLabel`, `fo
 -- Table structure for table `maskedWiki`
 --
 
+DROP TABLE IF EXISTS `maskedWiki`;
 CREATE TABLE `maskedWiki` (
   `id` int(11) NOT NULL,
   `created` datetime DEFAULT NULL,
@@ -97,6 +100,7 @@ CREATE TABLE `maskedWiki` (
 -- Table structure for table `objectRole`
 --
 
+DROP TABLE IF EXISTS `objectRole`;
 CREATE TABLE `objectRole` (
   `id` int(11) NOT NULL,
   `principalName` varchar(255) DEFAULT NULL,
@@ -124,6 +128,7 @@ INSERT INTO `objectRole` (`id`, `principalName`, `principalClassName`, `principa
 -- Table structure for table `page`
 --
 
+DROP TABLE IF EXISTS `page`;
 CREATE TABLE `page` (
   `id` int(11) NOT NULL,
   `created` datetime DEFAULT NULL,
@@ -154,6 +159,7 @@ INSERT INTO `page` (`id`, `created`, `userId`, `userLabel`, `footprint`, `wikiId
 -- Table structure for table `pageArchive`
 --
 
+DROP TABLE IF EXISTS `pageArchive`;
 CREATE TABLE `pageArchive` (
   `id` int(11) NOT NULL,
   `created` datetime DEFAULT NULL,
@@ -193,6 +199,7 @@ INSERT INTO `pageArchive` (`id`, `created`, `userId`, `userLabel`, `footprint`, 
 -- Table structure for table `roleEntry`
 --
 
+DROP TABLE IF EXISTS `roleEntry`;
 CREATE TABLE `roleEntry` (
   `id` int(11) NOT NULL,
   `userId` int(11) DEFAULT NULL,
@@ -205,6 +212,7 @@ CREATE TABLE `roleEntry` (
 -- Table structure for table `subscription`
 --
 
+DROP TABLE IF EXISTS `subscription`;
 CREATE TABLE `subscription` (
   `id` int(11) NOT NULL,
   `created` datetime DEFAULT NULL,
@@ -223,6 +231,7 @@ CREATE TABLE `subscription` (
 -- Table structure for table `wiki`
 --
 
+DROP TABLE IF EXISTS `wiki`;
 CREATE TABLE `wiki` (
   `id` int(11) NOT NULL,
   `created` datetime DEFAULT NULL,

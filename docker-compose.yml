@@ -1,78 +1,109 @@
-# Note that this is inteded for development only. 
-# Passwords are hardcoded here and must not to be used in production!
-
 version: '3'
 services:
-    proxy:
-      build: docker/proxy
-      labels:
-        - traefik.docker.network=traefik
-        - traefik.http.routers.wiki.rule=Host("wiki.${DEV_DOMAIN}")
-        - traefik.http.routers.wiki.tls=true
-        - traefik.http.services.wiki.loadbalancer.server.port=80
-      networks:
-        - traefik
-        - default
+  # apache server with the only purpose of rewriting the url 
+  proxy:
+    build: docker/proxy
+    labels:
+      - traefik.docker.network=traefik
+      - traefik.http.routers.wiki.rule=Host("wiki.${DEV_DOMAIN}")
+      - traefik.http.routers.wiki.tls=true
+      - traefik.http.services.wiki.loadbalancer.server.port=80
+    networks:
+      - traefik
+      - default
 
-    app:
-      build: docker/app
-      volumes:
-        - ./:/srv/tomcat/polywiki/private/polywiki
-        # This is to persist gradle download cache
-        - ./tmp/gradle:/root/.gradle
-        - ./data/documents/data/apps/wiki:/srv/nfsmount/wiki
-      networks:
-        - default
+  app:
+    # image: quay-its.epfl.ch/svc0041/wiki:1.0.0
+    build:
+      context: ./
+      dockerfile: docker/app/Dockerfile
+    volumes:
+      - ./data/documents:/srv/nfsmount/wiki
+    environment:
+      APP_HOSTNAME: wiki.${DEV_DOMAIN}
+      DOCS_USERNAME: ${DOCS_USERNAME} 
+      DOCS_PASSWORD: ${DOCS_PASSWORD} 
+      DOCS_HOST: ${DOCS_HOST} 
+      DOCS_PATH: ${DOCS_PATH} 
+      KERMIT_PASSWORD: ${KERMIT_PASSWORD} 
+      GUEST_USERNAME: ${GUEST_USERNAME} 
+      GUEST_PASSWORD: ${GUEST_PASSWORD} 
+      TEST_EMAIL: ${TEST_EMAIL} 
+      DB_SERVER: db
+      DB_NAME: polywiki
+      DB_USERNAME: polywiki
+      DB_PASSWORD: polywiki
+      DB_SSL: false
+    networks:
+      - default
 
-    db:
-      image: mariadb:latest
-      environment:
-        - MYSQL_ROOT_PASSWORD=ROOT
-        - MYSQL_ROOT_HOST=%
-        # - MYSQL_DATABASE=polywiki
-        # - MYSQL_USER=polywiki
-        # - MYSQL_PASSWORD=polywiki
-      volumes:
-        - ./install/db:/docker-entrypoint-initdb.d
-        - ./data/mysql:/var/lib/mysql
-      networks:
-        - default
+  ror:
+    build:
+      context: ./
+      dockerfile: ./ror/Dockerfile
+    volumes:
+      - ./ror:/app
+    env_file: ${KEYBASE:-/keybase}/team/epfl_blogwiki/wiki_dev.env
+    environment:
+      DB_SERVER:   ${RORDB_SERVER:-db}
+      DB_PORT:     ${RORDB_PORT:-3306}
+      DB_NAME:     ${RORDB_NAME:-polywiki}
+      DB_USERNAME: ${RORDB_USERNAME:-polywiki}
+      DB_PASSWORD: ${RORDB_PASSWORD:-polywiki}
+      DB_SSL: false
+    networks:
+      - default
 
-    documents:
-      image: bytemark/webdav
-      environment:
-        AUTH_TYPE: Basic
-        USERNAME:  test
-        PASSWORD:  test
-      volumes:
-        - ./data/documents:/var/lib/dav
-      labels:
-        - traefik.docker.network=traefik
-        - traefik.http.routers.documents.rule=Host("documents.${DEV_DOMAIN}")
-        - traefik.http.routers.documents.tls=true
-        - traefik.http.services.documents.loadbalancer.server.port=80
-      networks:
-        - default
-        - traefik
+  db:
+    image: mariadb:11.4.3
+    environment:
+      MARIADB_USER: polywiki
+      MARIADB_PASSWORD: polywiki
+      MARIADB_ROOT_PASSWORD: ROOT
+    volumes:
+      - wikidb:/var/lib/mysql
+      - ./install/db:/docker-entrypoint-initdb.d
+    networks:
+      - default
 
-    phpmyadmin:
-      image: phpmyadmin/phpmyadmin
-      environment:
-        - PMA_HOST=db
-        - PMA_ABSOLUTE_URI=https://wiki-db.${DEV_DOMAIN}
-        - PMA_ARBITRARY=1
-      volumes:
-        - /sessions
-      labels:
+  # documents:
+  #   image: bytemark/webdav
+  #   environment:
+  #     AUTH_TYPE: Basic
+  #     USERNAME:  test
+  #     PASSWORD:  test
+  #   volumes:
+  #     - ./data/documents:/var/lib/dav
+  #   labels:
+  #     - traefik.docker.network=traefik
+  #     - traefik.http.routers.documents.rule=Host("documents.${DEV_DOMAIN}")
+  #     - traefik.http.routers.documents.tls=true
+  #     - traefik.http.services.documents.loadbalancer.server.port=80
+  #   networks:
+  #     - default
+  #     - traefik
 
-        - traefik.docker.network=traefik
-        - traefik.http.routers.wiki-db.rule=Host("wiki-db.${DEV_DOMAIN}")
-        - traefik.http.routers.wiki-db.tls=true
-        - traefik.http.services.wiki-db.loadbalancer.server.port=80
-      networks:
-        - traefik
-        - default
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      - PMA_HOST=db
+      - PMA_ABSOLUTE_URI=https://wiki-db.${DEV_DOMAIN}
+      - PMA_ARBITRARY=1
+    volumes:
+      - /sessions
+    labels:
+
+      - traefik.docker.network=traefik
+      - traefik.http.routers.wiki-db.rule=Host("wiki-db.${DEV_DOMAIN}")
+      - traefik.http.routers.wiki-db.tls=true
+      - traefik.http.services.wiki-db.loadbalancer.server.port=80
+    networks:
+      - traefik
+      - default
         
 networks:
   traefik:
     external: true
+
+volumes:
+  wikidb: {}

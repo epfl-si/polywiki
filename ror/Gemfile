@@ -1,0 +1,8 @@
+# 
+# docker run --rm -v "$PWD":/usr/src/app -w /usr/src/app ruby:2.5 bundle install
+#
+source 'https://rubygems.org'
+
+gem 'activerecord', '~> 4.0'
+gem 'mysql2', '0.4.10'
+gem 'net-ldap'
