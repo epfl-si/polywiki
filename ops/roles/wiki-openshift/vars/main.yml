@@ -1,0 +1,12 @@
+---
+wiki:
+  app_name: 'wiki'
+  app_hostname: '{{ APP_HOSTNAME | default("wiki.epfl.ch") }}'
+  app_tag: '{{ APP_TAG | default("1.0.0") }}'
+  app_image:  '{{ _img_store }}/polywiki:{{ _wiki_version }}'
+  app_port: 8080
+  proxy_image: '{{ _img_store }}/polywiki_proxy:{{ _wiki_version }}'
+  proxy_port: 8000
+  pv_name: '{{ PV_NAME | default("svc0041p-blog-data-pv") }}'
+  pvc_name: '{{ PVC_NAME | default("blogwiki-nas") }}'
+  routes_availability: '{{ ROUTES_AVAILABILITY | default("public") }}'

@@ -1,0 +1,46 @@
+---
+- name: Wiki Proxy Service
+  kubernetes.core.k8s:
+    definition:
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: '{{ wiki.app_name }}-proxy'
+        namespace: '{{ NAMESPACE }}'
+        labels:
+          app: '{{ wiki.app_name }}'
+          team: '{{ _team }}'
+      spec:
+        ports:
+          - name: "80"
+            port: 80
+            protocol: TCP
+            targetPort: 8000 # "{{ wiki.proxy_port }}" cazzo di ansible!!
+        selector:
+          app: "{{ wiki.app_name }}"
+          role: proxy
+        type: ClusterIP
+
+
+# This will live in the same pod of the proxy => no need for a specific service.
+# - name: Wiki Tomcat App Service
+#   kubernetes.core.k8s:
+#     definition:
+#       apiVersion: v1
+#       kind: Service
+#       metadata:
+#         name: '{{ wiki.app_name }}-app'
+#         namespace: '{{ NAMESPACE }}'
+#         labels:
+#           app: '{{ wiki.app_name }}'
+#           team: '{{ _team }}'
+#       spec:
+#         ports:
+#           - name: "80"
+#             port: 80
+#             protocol: TCP
+#             targetPort: '{{ wiki.app_port }}'
+#         selector:
+#           app: '{{ wiki.app_name }}'
+#           role: app
+#         type: ClusterIP

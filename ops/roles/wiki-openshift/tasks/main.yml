@@ -1,0 +1,33 @@
+---
+- include_vars: main.yml
+  tags: always
+
+# - name: Images tasks
+#   ansible.builtin.import_tasks:
+#     file: 'images.yml'
+#   tags: wiki.images
+
+- name: Storage tasks
+  ansible.builtin.import_tasks:
+    file: 'storage.yml'
+  tags: wiki.storage
+
+- name: Secrets tasks
+  ansible.builtin.import_tasks:
+    file: 'secrets.yml'
+  tags: wiki.secrets
+
+- name: Sevices tasks
+  ansible.builtin.import_tasks:
+    file: 'services.yml'
+  tags: wiki.services
+
+- name: Sevices tasks
+  ansible.builtin.import_tasks:
+    file: 'deploy.yml'
+  tags: wiki.deploy
+
+# - name: Routes tasks
+#   ansible.builtin.import_tasks:
+#     file: 'routes.yml'
+#   tags: wiki.routes

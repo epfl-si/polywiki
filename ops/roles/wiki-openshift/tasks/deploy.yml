@@ -1,0 +1,102 @@
+---
+- name: Wiki Deployment
+  kubernetes.core.k8s:
+    definition:
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: '{{ wiki.app_name }}-proxy'
+        namespace: '{{ NAMESPACE }}'
+        labels:
+          app: '{{ wiki.app_name }}'
+          team: '{{ _team }}'
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: '{{ wiki.app_name }}-proxy'
+        strategy:
+          rollingUpdate:
+            maxSurge: 25%
+            maxUnavailable: 1
+          type: RollingUpdate
+        template:
+          metadata:
+            labels:
+              app: '{{ wiki.app_name }}-proxy'
+              team: '{{ _team }}'
+              role: proxy
+          spec:
+            imagePullSecrets:
+              - name: '{{ wiki.app_name }}-pull-secret'
+
+            containers:
+              # ------------------------------------ http proxy for url rewrites
+              - name: '{{ wiki.app_name }}-proxy'
+                image: '{{ wiki.proxy_image }}'
+                imagePullPolicy: Always
+                # readynessProbe:
+                #   failureThreshold: 3
+                #   httpGet:
+                #     path: /index.html
+                #     port: 80
+                #     scheme: HTTP
+                # envFrom:
+                #   - configMapRef:
+                #     name: special-config
+                volumeMounts:
+                  - name: "{{ wiki.app_name }}-proxy-conf"
+                    mountPath: /usr/local/apache2/conf/app/app.conf
+                ports:
+                  - containerPort: 80
+                    protocol: TCP 
+                resources:
+                  limits:
+                    cpu: 200m
+                    memory: 200Mi
+                  requests:
+                    cpu: 100m
+                    memory: 100Mi
+
+
+              # --------------------------------------------- tomcat application
+              - name: '{{ wiki.app_name }}-app'
+                image: '{{ wiki.app_image }}'
+                imagePullPolicy: Always
+                # readynessProbe:
+                #   failureThreshold: 3
+                #   httpGet:
+                #     path: /index.html
+                #     port: 80
+                #     scheme: HTTP
+                envFrom:
+                  - configMapRef:
+                    name: "{{ wiki.app_name }}-env"
+                volumeMounts:
+                  - name: "{{ wiki.app_name }}-storage"
+                    mountPath: "/usr/local/apache2/htdocs"
+                    subPath: "wiki"
+                ports:
+                  - containerPort: 8080
+                    protocol: TCP 
+                resources:
+                  limits:
+                    cpu: 200m
+                    memory: 200Mi
+                  requests:
+                    cpu: 100m
+                    memory: 100Mi
+
+            volumes:
+              - name: "{{ wiki.app_name }}-storage"
+                persistentVolumeClaim:
+                  claimName: "{{ wiki.pvc_name }}"
+              - name: "{{ wiki.app_name }}-proxy-conf"
+                configMap:
+                  name: "{{ wiki.app_name }}-proxy-conf"
+                  defaultMode: 420
+            dnsPolicy: ClusterFirst
+            restartPolicy: Always
+            schedulerName: default-scheduler
+            securityContext: {}
+            terminationGracePeriodSeconds: 30
