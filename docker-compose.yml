@@ -2,7 +2,9 @@ version: '3'
 services:
   # apache server with the only purpose of rewriting the url 
   proxy:
-    build: docker/proxy
+    build:
+      context: ./
+      dockerfile: docker/proxy/Dockerfile
     labels:
       - traefik.docker.network=traefik
       - traefik.http.routers.wiki.rule=Host("wiki.${DEV_DOMAIN}")
@@ -28,7 +30,11 @@ services:
       KERMIT_PASSWORD: ${KERMIT_PASSWORD} 
       GUEST_USERNAME: ${GUEST_USERNAME} 
       GUEST_PASSWORD: ${GUEST_PASSWORD} 
-      TEST_EMAIL: ${TEST_EMAIL} 
+      TEST_EMAIL: ${TEST_EMAIL}
+      OIDC_TENANT_ID: ${OIDC_TENANT_ID}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI}
       DB_SERVER: db
       DB_NAME: polywiki
       DB_USERNAME: polywiki
@@ -56,6 +62,8 @@ services:
 
   db:
     image: mariadb:11.4.3
+    ports:
+      - "3306:3306"  # Expose DB port for local tests
     environment:
       MARIADB_USER: polywiki
       MARIADB_PASSWORD: polywiki
@@ -103,7 +111,6 @@ services:
         
 networks:
   traefik:
-    external: true
 
 volumes:
   wikidb: {}

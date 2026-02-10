@@ -11,7 +11,7 @@ import com.appilis.core.form.field.*;
 import com.appilis.core.mvc.controller.*;
 import com.appilis.core.role.*;
 
-import javax.servlet.jsp.*;
+import jakarta.servlet.jsp.*;
 
 /**
  * ObjectRoleForm

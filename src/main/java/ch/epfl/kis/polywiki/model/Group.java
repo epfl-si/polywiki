@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.model;
 /**
  * Group.
  */
-public abstract class Group extends User implements java.security.acl.Group
+public abstract class Group extends User implements GroupInterface
 {
   private String _groupname;
 

@@ -12,8 +12,8 @@ import com.appilis.core.system.*;
 import com.appilis.core.util.*;
 import org.apache.commons.lang.*;
 
-import javax.servlet.http.*;
-import javax.servlet.jsp.*;
+import jakarta.servlet.http.*;
+import jakarta.servlet.jsp.*;
 import java.io.*;
 import java.util.*;
 
@@ -72,7 +72,7 @@ public class WebViewService
     String link = null;
     String principal = role.getPrincipalName();
 
-    if (role.getPrincipalClassName().equals(LdapUser.class.getName()))
+    if (role.getPrincipalClassName().equals(EntraIdUser.class.getName()))
     {
       link = "https://people.epfl.ch/cgi-bin/people?id=" + principal;
     }
@@ -121,7 +121,22 @@ public class WebViewService
     }
     else
     {
-      out.print("<a href=\"" + UrlService.getLogoutUrl(UrlService.RELATIVE_CONTEXT_PATH) + "\">" + Message.get("common.logout", locale) + " (" + user.getUsername() + ")</a>");
+      // Get display name: label (Nom Prénom) first, then fallback chain
+      String label = user.getLabel();
+      String displayName;
+      if (label != null && !label.trim().isEmpty() && !label.equals(" "))
+      {
+        displayName = label;
+      }
+      else
+      {
+        displayName = user.getUsername();
+        if (displayName == null || displayName.trim().isEmpty())
+        {
+          displayName = user.getName();
+        }
+      }
+      out.print("<a href=\"" + UrlService.getLogoutUrl(UrlService.RELATIVE_CONTEXT_PATH) + "\">" + Message.get("common.logout", locale) + " (" + displayName + ")</a>");
     }
   }
 
@@ -493,7 +508,22 @@ public class WebViewService
     }
     else
     {
-      result.append("<li class=\"login\"><a href=\"").append(UrlService.getLogoutUrl(UrlService.RELATIVE_CONTEXT_PATH)).append("\">").append(Message.get("common.logout", locale)).append(" (").append(user.getUsername()).append(")</a></li>");
+      // Get display name: label (Nom Prénom) first, then fallback chain
+      String label = user.getLabel();
+      String displayName;
+      if (label != null && !label.trim().isEmpty() && !label.equals(" "))
+      {
+        displayName = label;
+      }
+      else
+      {
+        displayName = user.getUsername();
+        if (displayName == null || displayName.trim().isEmpty())
+        {
+          displayName = user.getName();
+        }
+      }
+      result.append("<li class=\"login\"><a href=\"").append(UrlService.getLogoutUrl(UrlService.RELATIVE_CONTEXT_PATH)).append("\">").append(Message.get("common.logout", locale)).append(" (").append(displayName).append(")</a></li>");
     }
 
     result.append("</ul>");
@@ -519,7 +549,7 @@ public class WebViewService
     String link = null;
     String principal = role.getPrincipalName();
 
-    if (role.getPrincipalClassName().equals(LdapUser.class.getName()))
+    if (role.getPrincipalClassName().equals(EntraIdUser.class.getName()))
     {
       link = "https://people.epfl.ch/cgi-bin/people?id=" + principal;
     }

@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.form;
 import com.appilis.core.form.*;
 import com.appilis.core.form.field.*;
 
-import javax.servlet.jsp.*;
+import jakarta.servlet.jsp.*;
 
 /**
  * SubscriptionForm

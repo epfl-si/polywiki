@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.form;
 
 import com.appilis.core.form.*;
 
-import javax.servlet.jsp.*;
+import jakarta.servlet.jsp.*;
 
 /**
  * WikiAdvancedForm

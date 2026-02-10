@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.service;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.model.file.*;
 
-import javax.servlet.http.*;
+import jakarta.servlet.http.*;
 import java.io.*;
 import java.util.*;
 

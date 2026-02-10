@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.form;
 import ch.epfl.kis.polywiki.system.*;
 import com.appilis.core.form.*;
 
-import javax.servlet.jsp.*;
+import jakarta.servlet.jsp.*;
 
 /**
  * WikiForm

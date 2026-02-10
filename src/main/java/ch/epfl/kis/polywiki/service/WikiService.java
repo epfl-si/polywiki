@@ -153,10 +153,9 @@ public class WikiService extends BusinessObjectService
   {
     // first we search the Wikis directly affected to the user
     String userQuery = "SELECT * FROM objectRole WHERE principalName = ? AND principalClassName = ? AND businessObjectClassName = ? AND role != ?";
+    Object[] attributes = new Object[]{user.getName(), user.getClass().getName(), Wiki.class.getName(), SecurityService.ROLE_READER};
 
     Map<String, Wiki> wikisMap = new TreeMap<>();
-
-    Object[] attributes = {user.getName(), user.getClass().getName(), Wiki.class.getName(), SecurityService.ROLE_READER};
 
     List<ObjectRole> objectRoles = _datastore.byQuery(ObjectRole.class, userQuery, attributes);
 
@@ -174,9 +173,9 @@ public class WikiService extends BusinessObjectService
 
       groupQuery.deleteCharAt(groupQuery.length() - 1);
 
-      groupQuery.append(") AND principalClassName = ? AND businessObjectClassName = ? AND role != ?");
+      groupQuery.append(") AND principalClassName IN (?, ?) AND businessObjectClassName = ? AND role != ?");
 
-      Object[] groupAttributes = {LdapGroup.class.getName(), Wiki.class.getName(), SecurityService.ROLE_READER};
+      Object[] groupAttributes = {LdapGroup.class.getName(), EntraIdGroup.class.getName(), Wiki.class.getName(), SecurityService.ROLE_READER};
 
       objectRoles.addAll(_datastore.byQuery(ObjectRole.class, groupQuery.toString(), groupAttributes));
     }
@@ -186,7 +185,7 @@ public class WikiService extends BusinessObjectService
     {
       Wiki wiki = get(role.getBusinessObjectId());
 
-      if (wikisMap.containsValue(wiki))
+      if (wiki == null || wikisMap.containsValue(wiki))
       {
         continue;
       }

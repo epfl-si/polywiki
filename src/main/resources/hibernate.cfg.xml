@@ -8,8 +8,8 @@
   <session-factory>
 
     <!-- database connection settings -->
-    <property name="connection.driver_class">com.mysql.jdbc.Driver</property>
-    <property name="connection.url">jdbc:mysql://{{ DB_SERVER }}/{{ DB_NAME }}?autoReconnect=true</property>
+    <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+    <property name="connection.url">jdbc:mysql://{{ DB_SERVER }}/{{ DB_NAME }}?autoReconnect=true&amp;useSSL=false&amp;serverTimezone=UTC</property>
     <property name="connection.username">{{ DB_USERNAME }}</property>
     <property name="connection.password">{{ DB_PASSWORD }}</property>
     <property name="connection.useSSL">{{ DB_SSL }}</property>
@@ -21,12 +21,16 @@
     <property name="c3p0.acquire_increment">1</property>
     <property name="c3p0.idle_test_period">100</property>
     <property name="c3p0.timeout">100</property>
+    
+    <!-- Disable metadata retrieval to avoid MySQL 8.0 compatibility issues -->
+    <property name="hibernate.temp.use_jdbc_metadata_defaults">false</property>
 
     <!-- cache -->
     <property name="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory</property>
     <property name="hibernate.cache.use_second_level_cache">true</property>
 
     <!-- SQL dialect -->
+    <!-- MySQL5Dialect works with MySQL 8.0, MySQL8Dialect is not available in Hibernate 4.2.21 -->
     <property name="dialect">org.hibernate.dialect.MySQL5Dialect</property>
 
     <!-- transaction -->

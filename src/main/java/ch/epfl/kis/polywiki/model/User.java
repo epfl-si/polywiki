@@ -71,9 +71,25 @@ public abstract class User extends BusinessObject implements Principal
     return _name;
   }
 
+  /**
+   * Returns the external ID of the user (e.g., OIDC "sub" claim).
+   * This is an alias for getName() to make the code more explicit.
+   *
+   * @return the external ID of the user.
+   */
+  public String getExternalId()
+  {
+    return _name;
+  }
+
   public String getLabel()
   {
-    return getLastName() + " " + getFirstName();
+    String ln = getLastName();
+    String fn = getFirstName();
+    if (ln != null && fn != null) return ln + " " + fn;
+    if (ln != null) return ln;
+    if (fn != null) return fn;
+    return null;
   }
 
   public void setLabel(String label)

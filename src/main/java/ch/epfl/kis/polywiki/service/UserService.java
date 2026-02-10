@@ -19,7 +19,7 @@ public class UserService
 
 
   /**
-   * Returns the user having the given id and class (e.g. LdapUser.class), or
+   * Returns the user having the given id and class (e.g. EntraIdUser.class), or
    * null if the user does not exist.
    *
    * @param id the user id.

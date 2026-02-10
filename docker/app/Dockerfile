@@ -63,7 +63,7 @@
 # RUN mkdir tmp && /opt/apps/gradle/bin/gradle war
 
 # ------------------------- Attempt 4 (1 again now that we have figured out the issue with COPY)
-FROM gradle:6-jdk8
+FROM gradle:7-jdk17
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 # No, the following line is NOT equivalent to the next three!!!
@@ -76,11 +76,11 @@ WORKDIR ${PROJ}
 RUN gradle war
 
 
-FROM tomcat:7-jre8
+FROM tomcat:10-jre17
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 ARG WADIR=/usr/local/tomcat/webapps
-RUN mv ${WADIR}/ROOT ${WADIR}/tomcat_ROOT 
+RUN [ -d ${WADIR}/ROOT ] && mv ${WADIR}/ROOT ${WADIR}/tomcat_ROOT || true 
 COPY --from=0 ${PROJ}/build/classes/artifacts/${NAME}/exploded/${NAME}.war ${WADIR}/ROOT
 COPY ./docker/app/init.sh /init.sh
 RUN chmod 755 /*.sh

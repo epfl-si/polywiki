@@ -1,0 +1,84 @@
+version: '3'
+services:
+  proxy:
+    ports:
+      - "8000:8000"
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=polywiki_traefik
+      - traefik.http.routers.wiki.rule=Host(`localhost`) || Host(`wiki.localhost`)
+      - traefik.http.routers.wiki.tls=true
+      - traefik.http.routers.wiki.tls.certresolver=local
+      - traefik.http.services.wiki.loadbalancer.server.port=8000
+    networks:
+      - default
+      - traefik
+
+  app:
+    environment:
+      - APP_HOSTNAME=localhost
+      # OpenID Connect / Entra ID - Remplacer par vos propres valeurs
+      - ENTRAID_TENANT_ID=${ENTRAID_TENANT_ID:-f6c2556a-c4fb-4ab1-a2c7-9e220df11c43}
+      - ENTRAID_CLIENT_ID=${ENTRAID_CLIENT_ID:-ca89971d-23d4-4610-8ebe-3ec29a0ab3c4}
+      - ENTRAID_CLIENT_SECRET=${ENTRAID_CLIENT_SECRET:-g9k8Q~1Gr_tDEi.trX-b58hc6fqTlHLxvzKvBbqJ}
+      - ENTRAID_REDIRECT_URI=${ENTRAID_REDIRECT_URI:-https://localhost/auth/oidc/callback}
+      - ENTRAID_BASE_URL=${ENTRAID_BASE_URL:-https://login.microsoftonline.com}
+      # edu-ID / Switch (Guest users) - Valeurs mock pour test local
+      - EDUID_CLIENT_ID=${EDUID_CLIENT_ID:-polywiki-eduid-dev}
+      - EDUID_CLIENT_SECRET=${EDUID_CLIENT_SECRET:-9nHDw&E^LSiPGVJ2D#rj2MDhpd}
+      - EDUID_REDIRECT_URI=${EDUID_REDIRECT_URI:-https://localhost/auth/eduid/callback}
+      - EDUID_ISSUER=${EDUID_ISSUER:-https://login.eduid.ch}
+      - EDUID_AUTHORIZATION_ENDPOINT=${EDUID_AUTHORIZATION_ENDPOINT:-https://login.eduid.ch/idp/profile/oidc/authorize}
+      - EDUID_TOKEN_ENDPOINT=${EDUID_TOKEN_ENDPOINT:-https://login.eduid.ch/idp/profile/oidc/token}
+      - EDUID_JWKS_URI=${EDUID_JWKS_URI:-https://login.eduid.ch/idp/profile/oidc/keyset}      
+    ports:
+      - "8080:8080"
+
+  phpmyadmin:
+    ports:
+      - "8081:80"
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=polywiki_traefik
+      - traefik.http.routers.wiki-db.rule=Host(`wiki-db.localhost`)
+      - traefik.http.routers.wiki-db.tls=true
+      - traefik.http.routers.wiki-db.tls.certresolver=local
+      - traefik.http.services.wiki-db.loadbalancer.server.port=80
+    networks:
+      - default
+      - traefik
+
+  traefik:
+    image: traefik:v2.11
+    command:
+      - --api.insecure=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=polywiki_traefik
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.local.acme.tlschallenge=true
+      - --certificatesresolvers.local.acme.email=dev@localhost
+      - --certificatesresolvers.local.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.local.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8090:8080"  # Dashboard Traefik (accessible sur http://localhost:8090)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik-letsencrypt:/letsencrypt
+    networks:
+      - traefik
+
+  # Neutralise le service ror en local (pas d'env_file Keybase requis)
+  ror:
+    profiles: ["off"]
+    env_file: []
+networks:
+  traefik:
+    name: polywiki_traefik
+
+volumes:
+  traefik-letsencrypt:
+

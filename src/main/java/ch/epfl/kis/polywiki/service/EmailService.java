@@ -12,7 +12,7 @@ import com.appilis.core.system.*;
 import com.appilis.core.system.Message;
 import org.slf4j.*;
 
-import javax.mail.*;
+import jakarta.mail.*;
 import java.util.*;
 
 /**

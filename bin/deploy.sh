@@ -45,8 +45,13 @@ war="./build/libs/polywiki.war"
 zip="/tmp/polywiki.zip"
 dst="/srv/tomcat/wiki/private/polywiki-${VERSION}"
 lnk="/srv/tomcat/wiki/webapps/ROOT"
+logrotate_src="deploy/logrotate/polywiki"
+logrotate_dst="/tmp/polywiki.logrotate"
 for h in $MYHOSTS ; do
 	scp $war $h:$zip
+	if [ -f "$logrotate_src" ]; then
+		scp $logrotate_src $h:$logrotate_dst
+	fi
 	ssh -A $h <<- __EOF
 		set -e
 		set -u
@@ -66,6 +71,16 @@ for h in $MYHOSTS ; do
 		# The rest is taken from ~/bin/deploy-blog.sh
 		chown -R kis.tomcat-admin $dst
 		chmod -R 755 $dst
+
+		# Ensure log directory exists before Tomcat writes logs
+		sudo mkdir -p /srv/tomcat/wiki/logs
+		sudo chown kis.tomcat-admin /srv/tomcat/wiki/logs
+
+		# Install logrotate policy when provided
+		if [ -f $logrotate_dst ]; then
+			sudo mv $logrotate_dst /etc/logrotate.d/polywiki
+			sudo chmod 644 /etc/logrotate.d/polywiki
+		fi
 
 		sudo  /etc/init.d/tomcat-wiki stop
 		rm $lnk

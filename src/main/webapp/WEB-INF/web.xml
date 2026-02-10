@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app
-        xmlns="http://java.sun.com/xml/ns/javaee"
+        xmlns="https://jakarta.ee/xml/ns/jakartaee"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
-        version="3.0">
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+        version="6.0">
 
     <!-- ApplicationListener that will initialize the application -->
     <listener>
@@ -21,34 +21,42 @@
         <url-pattern>/*</url-pattern>
     </filter-mapping>
 
-    <!-- TequilaFilter -->
+    <!-- EntraIdOidcFilter - OpenID Connect authentication with Microsoft Entra ID -->
     <filter>
-        <filter-name>TequilaFilter</filter-name>
-        <!--
-        <filter-class>ch.epfl.tequila.client.system.TequilaFilter</filter-class>
-        -->
-        <filter-class>ch.epfl.kis.polywiki.system.TequilaFilter</filter-class>
-        <init-param>
-            <param-name>host</param-name>
-            <param-value>tequila.epfl.ch</param-value>
-        </init-param>
-        <init-param>
-            <param-name>service</param-name>
-            <param-value>wiki.epfl.ch</param-value>
-        </init-param>
-        <init-param>
-            <param-name>request</param-name>
-            <param-value>uniqueid</param-value>
-        </init-param>
-        <init-param>
-            <param-name>allows</param-name>
-            <param-value>categorie=epfl-guests|categorie=epfl-old</param-value>
-        </init-param>
+        <filter-name>EntraIdOidcFilter</filter-name>
+        <filter-class>ch.epfl.kis.polywiki.system.EntraIdOidcFilter</filter-class>
     </filter>
 
     <filter-mapping>
-        <filter-name>TequilaFilter</filter-name>
+        <filter-name>EntraIdOidcFilter</filter-name>
         <url-pattern>/private/*</url-pattern>
+    </filter-mapping>
+    
+    <filter-mapping>
+        <filter-name>EntraIdOidcFilter</filter-name>
+        <url-pattern>/auth/oidc/callback</url-pattern>
+    </filter-mapping>
+
+    <!-- EduIdOidcFilter - OpenID Connect authentication with edu-ID (Switch) for guest users -->
+    <filter>
+        <filter-name>EduIdOidcFilter</filter-name>
+        <filter-class>ch.epfl.kis.polywiki.system.EduIdOidcFilter</filter-class>
+    </filter>
+    
+    <filter-mapping>
+        <filter-name>EduIdOidcFilter</filter-name>
+        <url-pattern>/auth/eduid/callback</url-pattern>
+    </filter-mapping>
+
+    <!-- StaticContentTypeFilter - Set correct Content-Type for static files (before MvcFilter) -->
+    <filter>
+        <filter-name>StaticContentTypeFilter</filter-name>
+        <filter-class>ch.epfl.kis.polywiki.system.StaticContentTypeFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>StaticContentTypeFilter</filter-name>
+        <url-pattern>/static/*</url-pattern>
     </filter-mapping>
 
     <!-- MvcFilter -->
@@ -61,6 +69,16 @@
         <filter-name>MvcFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+
+    <!-- MIME type mappings -->
+    <mime-mapping>
+        <extension>css</extension>
+        <mime-type>text/css</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>js</extension>
+        <mime-type>application/javascript</mime-type>
+    </mime-mapping>
 
     <!-- taglibs-->
     <jsp-config>

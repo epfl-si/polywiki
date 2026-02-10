@@ -792,8 +792,8 @@ public final class SecurityService
 
       // the role for the user itself always takes precedence over the role
       // assigned to one of it's group.
-      if (objectRole.getPrincipalName().equals(user.getName()) &&
-          objectRole.getPrincipalClassName().equals(user.getClass().getName()))
+      if (objectRole.getPrincipalClassName().equals(user.getClass().getName()) &&
+          objectRole.getPrincipalName().equals(user.getName()))
       {
         return objectRole.getRole();
       }

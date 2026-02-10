@@ -1,6 +1,0 @@
----
-_team: 'idev-fsd'
-_secrets: '{{ lookup("file", "{{ KEYBASE_PATH }}/{{ SECRETS_FILE }}") | from_yaml }}'
-
-_wiki_version: '{{ WIKI_VERSION | default("1.0") }}'
-_img_store: '{{ IMG_STORE | default("quay-its.epfl.ch/svc0041") }}'

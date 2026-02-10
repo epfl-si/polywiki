@@ -14,7 +14,7 @@ import org.apache.commons.lang.*;
 import org.jsoup.*;
 import org.jsoup.nodes.*;
 
-import javax.servlet.jsp.*;
+import jakarta.servlet.jsp.*;
 import java.io.*;
 import java.text.*;
 import java.util.*;

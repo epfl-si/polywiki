@@ -159,7 +159,7 @@ public class BaseWebTest extends BaseTest
   }
 
   /**
-   * Login with Tequila.
+   * Login (now uses EntraID OIDC instead of Tequila).
    */
   public void login()
   {
@@ -242,7 +242,7 @@ public class BaseWebTest extends BaseTest
   }
 
   /**
-   * Login with Tequila as a guest.
+   * Login as a guest (now uses EntraID OIDC instead of Tequila).
    */
   public void loginAsGuest()
   {

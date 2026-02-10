@@ -10,8 +10,8 @@ import ch.epfl.kis.polywiki.system.*;
 import com.appilis.core.system.*;
 import com.appilis.core.util.*;
 
-import javax.servlet.http.*;
-import javax.servlet.jsp.*;
+import jakarta.servlet.http.*;
+import jakarta.servlet.jsp.*;
 import java.io.*;
 import java.util.*;
 

@@ -13,3 +13,4 @@ tmp/
 /keyrings
 /ProdLogs
 .DS_Store
+.gradle

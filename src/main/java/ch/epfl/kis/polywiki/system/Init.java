@@ -7,6 +7,7 @@ package ch.epfl.kis.polywiki.system;
 import ch.epfl.kis.polywiki.listener.*;
 import ch.epfl.kis.polywiki.mvc.*;
 import ch.epfl.kis.polywiki.mvc.account.*;
+import ch.epfl.kis.polywiki.mvc.auth.*;
 import ch.epfl.kis.polywiki.mvc.comment.*;
 import ch.epfl.kis.polywiki.mvc.deletedPage.*;
 import ch.epfl.kis.polywiki.mvc.file.*;
@@ -89,6 +90,11 @@ public class Init implements Initializer
     MvcFilter.add(ContactController.class);
     MvcFilter.add(FailoverController.class);
     MvcFilter.add(PrivateUrlController.class);
+
+    // Auth
+    MvcFilter.add(AuthProviderSelectionController.class);
+    MvcFilter.add(EntraIdInitiateController.class);
+    MvcFilter.add(EduIdInitiateController.class);
 
     // File
     MvcFilter.add(FileGetController.class);

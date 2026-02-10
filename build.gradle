@@ -1,9 +1,11 @@
 apply plugin: 'java'
 apply plugin: 'war'
 
-// compileJava {
-//     options.compilerArgs << '-source 1.7'
-// }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
 
 repositories {
     mavenCentral()
@@ -12,7 +14,7 @@ repositories {
 war.doLast {
 
     // explode the war at the end, we use the same output directory as IntelliJ
-    ant.unzip(src: war.archivePath, dest: "$buildDir/classes/artifacts/polywiki/exploded/polywiki.war")
+    ant.unzip(src: war.archiveFile.get().asFile.path, dest: "$buildDir/classes/artifacts/polywiki/exploded/polywiki.war")
 }
 
 dependencies {
@@ -20,75 +22,85 @@ dependencies {
     // libs required only for compilation
     /////////////////////////////////////
 
-    compileOnly 'javax.servlet:jsp-api:2.0'
-    compileOnly 'javax.servlet:servlet-api:2.5'
+    compileOnly 'jakarta.servlet.jsp:jakarta.servlet.jsp-api:3.0.0'
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
 
     // libs required only for test cases
     /////////////////////////////////////
 
     // http://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
-    testCompile 'org.seleniumhq.selenium:selenium-java:2.53.0'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:2.53.0'
     // http://mvnrepository.com/artifact/junit/junit
-    testCompile 'junit:junit:4.11'
+    testImplementation 'junit:junit:4.11'
 
-    testRuntimeOnly 'javax.servlet:jsp-api:2.0'
-    testRuntimeOnly 'javax.servlet:servlet-api:2.5'
+    testImplementation 'jakarta.servlet.jsp:jakarta.servlet.jsp-api:3.0.0'
+    testImplementation 'jakarta.servlet:jakarta.servlet-api:6.0.0'
 
     // libs required at runtime
     /////////////////////////////////////
 
     // local libs
-    compile fileTree(dir: 'libs', include: ['*.jar'])
+    implementation fileTree(dir: 'libs', include: ['*.jar'], exclude: ['commons-fileupload-1.3.2.jar'])
     // http://mvnrepository.com/artifact/org.owasp.antisamy/antisamy-project
-    compile 'org.owasp.antisamy:antisamy:1.5.3'
+    implementation 'org.owasp.antisamy:antisamy:1.5.3'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
-    compile 'commons-beanutils:commons-beanutils:1.9.3'
+    implementation 'commons-beanutils:commons-beanutils:1.9.3'
     // http://mvnrepository.com/artifact/commons-lang/commons-lang
-    compile 'commons-lang:commons-lang:2.6'
+    implementation 'commons-lang:commons-lang:2.6'
     // http://mvnrepository.com/artifact/commons-fileupload/commons-fileupload
-    compile 'commons-fileupload:commons-fileupload:1.3.2'
+    // Using transformed Jakarta version instead of: implementation 'commons-fileupload:commons-fileupload:1.3.2'
+    implementation files('libs/commons-fileupload-1.3.2-jakarta.jar')
     // http://mvnrepository.com/artifact/commons-codec/commons-codec
-    compile 'commons-codec:commons-codec:1.10'
+    implementation 'commons-codec:commons-codec:1.10'
     // http://mvnrepository.com/artifact/commons-io/commons-io
-    compile 'commons-io:commons-io:2.5'
+    implementation 'commons-io:commons-io:2.5'
     // http://mvnrepository.com/artifact/net.sf.ehcache/ehcache-core
-    compile 'net.sf.ehcache:ehcache-core:2.6.11'
+    implementation 'net.sf.ehcache:ehcache-core:2.6.11'
     // http://mvnrepository.com/artifact/org.jsoup/jsoup
-    compile 'org.jsoup:jsoup:1.10.2'
-    // http://mvnrepository.com/artifact/jstl/jstl
-    compile 'jstl:jstl:1.2'
+    implementation 'org.jsoup:jsoup:1.10.2'
+    // http://mvnrepository.com/artifact/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'
+    // http://mvnrepository.com/artifact/org.glassfish.web/jakarta.servlet.jsp.jstl
+    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.0'
     // http://mvnrepository.com/artifact/org.apache.httpcomponents/httpclient
-    compile 'org.apache.httpcomponents:httpclient:4.5.3'
+    implementation 'org.apache.httpcomponents:httpclient:4.5.3'
     // http://mvnrepository.com/artifact/joda-time/joda-time
-    compile 'joda-time:joda-time:2.9.7'
+    implementation 'joda-time:joda-time:2.9.7'
     // http://mvnrepository.com/artifact/net.coobird/thumbnailator
     // compile 'net.coobird:thumbnailator:0.4.8'
     // http://mvnrepository.com/artifact/mysql/mysql-connector-java
-    compile 'mysql:mysql-connector-java:5.1.41'
+    implementation 'mysql:mysql-connector-java:8.0.33'
     // http://mvnrepository.com/artifact/org.hibernate/hibernate-core
-    compile 'org.hibernate:hibernate-core:4.2.21.Final'
+    implementation 'org.hibernate:hibernate-core:4.2.21.Final'
     // http://mvnrepository.com/artifact/org.hibernate/hibernate-ehcache
-    compile 'org.hibernate:hibernate-ehcache:4.2.21.Final'
+    implementation 'org.hibernate:hibernate-ehcache:4.2.21.Final'
     // http://mvnrepository.com/artifact/org.hibernate/hibernate-c3p0
-    compile 'org.hibernate:hibernate-c3p0:4.2.21.Final'
-    // http://mvnrepository.com/artifact/javax.mail/mail
-    compile 'javax.mail:mail:1.4.7'
+    implementation 'org.hibernate:hibernate-c3p0:4.2.21.Final'
+    // http://mvnrepository.com/artifact/jakarta.mail/jakarta.mail-api
+    implementation 'jakarta.mail:jakarta.mail-api:2.1.2'
+    // http://mvnrepository.com/artifact/org.eclipse.angus/angus-mail (remplacement de com.sun.mail:jakarta.mail pour 2.1.x)
+    implementation 'org.eclipse.angus:angus-mail:2.0.2'
     // http://mvnrepository.com/artifact/org.freemarker/freemarker
-    compile 'org.freemarker:freemarker:2.3.23'
-    // http://mvnrepository.com/artifact/com.novell.ldap/jldap
-    compile 'com.novell.ldap:jldap:4.3'
+    implementation 'org.freemarker:freemarker:2.3.23'
     // http://mvnrepository.com/artifact/xmlrpc/xmlrpc
-    compile 'xmlrpc:xmlrpc:1.2'
+    implementation 'xmlrpc:xmlrpc:1.2'
     // http://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream
-    // compile 'com.thoughtworks.xstream:xstream:1.4.9'
+    // implementation 'com.thoughtworks.xstream:xstream:1.4.9'
     // http://mvnrepository.com/artifact/com.mchange/c3p0
-    compile 'com.mchange:c3p0:0.9.5.2'
+    implementation 'com.mchange:c3p0:0.9.5.2'
+    // http://mvnrepository.com/artifact/com.novell.ldap/jldap
+    implementation 'com.novell.ldap:jldap:4.3'
     // http://mvnrepository.com/artifact/log4j/log4j
-    compile 'log4j:log4j:1.2.17'
+    implementation 'log4j:log4j:1.2.17'
     // http://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12
-    compile 'org.slf4j:slf4j-log4j12:1.7.25'
+    implementation 'org.slf4j:slf4j-log4j12:1.7.25'
     // http://mvnrepository.com/artifact/com.github.lookfirst/sardine/
-    compile 'com.github.lookfirst:sardine:5.7'
+    implementation 'com.github.lookfirst:sardine:5.7'
     // https://mvnrepository.com/artifact/com.optimaize.languagedetector/language-detector
-    compile group: 'com.optimaize.languagedetector', name: 'language-detector', version: '0.6'
+    implementation group: 'com.optimaize.languagedetector', name: 'language-detector', version: '0.6'
+    // OpenID Connect / OAuth 2.0 for Entra ID integration
+    // https://mvnrepository.com/artifact/com.nimbusds/oauth2-oidc-sdk
+    implementation 'com.nimbusds:oauth2-oidc-sdk:9.43.3'
+    // https://mvnrepository.com/artifact/com.nimbusds/nimbus-jose-jwt
+    implementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
 }

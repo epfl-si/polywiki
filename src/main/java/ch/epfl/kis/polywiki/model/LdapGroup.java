@@ -43,22 +43,26 @@ public class LdapGroup extends Group
     _dn = dn;
   }
 
+  @Override
   public boolean addMember(Principal user)
   {
     throw new UnsupportedOperationException("This implementation is read only");
   }
 
+  @Override
   public boolean removeMember(Principal user)
   {
     throw new UnsupportedOperationException("This implementation is read only");
   }
 
+  @Override
   public boolean isMember(Principal member)
   {
     throw new UnsupportedOperationException("This implementation is read only");
   }
 
-  public Enumeration members()
+  @Override
+  public Enumeration<? extends Principal> members()
   {
     throw new UnsupportedOperationException("This implementation is read only");
   }

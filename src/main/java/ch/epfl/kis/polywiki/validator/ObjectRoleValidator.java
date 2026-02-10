@@ -84,7 +84,7 @@ public class ObjectRoleValidator extends Validator
     {
       Group group = (Group) getAttribute("group");
 
-      principalClassName = LdapGroup.class.getName();
+      principalClassName = group.getClass().getName();
       principalName = group.getName();
       principalLabel = group.getLabel();
     }
@@ -93,7 +93,7 @@ public class ObjectRoleValidator extends Validator
     {
       User user = (User) getAttribute("user");
 
-      principalClassName = LdapUser.class.getName();
+      principalClassName = user.getClass().getName();
       principalName = user.getName();
       principalLabel = user.getLabel();
     }
@@ -134,7 +134,7 @@ public class ObjectRoleValidator extends Validator
   /**
    * Validates the user.
    *
-   * @param username the username.
+   * @param username the user identifier.
    */
   private void validateUser(String username)
   {

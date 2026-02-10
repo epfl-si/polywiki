@@ -9,7 +9,7 @@ import ch.epfl.kis.polywiki.validator.*;
 import com.appilis.core.service.*;
 import com.appilis.core.util.*;
 
-import javax.mail.*;
+import jakarta.mail.*;
 import java.util.*;
 
 /**

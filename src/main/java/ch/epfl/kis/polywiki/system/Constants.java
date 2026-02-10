@@ -55,36 +55,6 @@ public interface Constants
   String QUERY = " '-._@";
 
   /**
-   * The host of the LDAP server.
-   */
-  String LDAP_HOST = Config.get("ldap.host");
-
-  /**
-   * The port of the LDAP server.
-   */
-  int LDAP_PORT = Config.getInt("ldap.port");
-
-  /**
-   * The version of the LDAP server.
-   */
-  int LDAP_VERSION = Config.getInt("ldap.version");
-
-  /**
-   * The username used to connect to the LDAP server.
-   */
-  String LDAP_USERNAME = Config.get("ldap.username");
-
-  /**
-   * The password used to connect to the LDAP server.
-   */
-  String LDAP_PASSWORD = Config.get("ldap.password");
-
-  /**
-   * The organizations used to search the users.
-   */
-  String[] LDAP_ORGANIZATIONS = Config.getStringArray("ldap.organizations");
-
-  /**
    * The path where the application can store temporary files.
    */
   String SYSTEM_TEMP_PATH = Config.get("system.temp.path");
@@ -114,4 +84,34 @@ public interface Constants
    * The mail account email used for test cases.
    */
   String MAIL_TEST_EMAIL = Config.get("mail.account.test.email");
+
+  /**
+   * The host of the LDAP server.
+   */
+  String LDAP_HOST = Config.get("ldap.host");
+
+  /**
+   * The port of the LDAP server.
+   */
+  int LDAP_PORT = Config.getInt("ldap.port");
+
+  /**
+   * The version of the LDAP server.
+   */
+  int LDAP_VERSION = Config.getInt("ldap.version");
+
+  /**
+   * The username used to connect to the LDAP server.
+   */
+  String LDAP_USERNAME = Config.get("ldap.username");
+
+  /**
+   * The password used to connect to the LDAP server.
+   */
+  String LDAP_PASSWORD = Config.get("ldap.password");
+
+  /**
+   * The organizations used to search the users.
+   */
+  String[] LDAP_ORGANIZATIONS = Config.getStringArray("ldap.organizations");
 }
