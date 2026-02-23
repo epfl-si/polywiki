@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.system.oidc;
 import com.appilis.core.system.Config;
 
 import java.net.URI;
-import java.util.logging.Logger;
+import org.apache.log4j.Logger;
 
 /**
  * Configuration for the edu-ID provider (Switch).
@@ -43,11 +43,11 @@ public class EduIdConfig implements OidcProviderConfig
         ? this.clientSecret.substring(0, 4) + "..." : "NULL";
     String redirectUriValue = (this.redirectUri != null) ? this.redirectUri : "NULL";
     
-    _log.fine("=== edu-ID Configuration Loading ===");
-    _log.fine("eduid.clientId: " + clientIdValue);
-    _log.fine("eduid.clientSecret: " + clientSecretValue);
-    _log.fine("eduid.redirectUri: " + redirectUriValue);
-    _log.fine("====================================");
+    _log.debug("=== edu-ID Configuration Loading ===");
+    _log.debug("eduid.clientId: " + clientIdValue);
+    _log.debug("eduid.clientSecret: " + clientSecretValue);
+    _log.debug("eduid.redirectUri: " + redirectUriValue);
+    _log.debug("====================================");
 
     // Validate required properties
     if (this.clientId == null || this.clientId.isEmpty())

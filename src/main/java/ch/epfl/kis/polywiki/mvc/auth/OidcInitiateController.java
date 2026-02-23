@@ -18,8 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.net.URI;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import org.apache.log4j.Logger;
 
 /**
  * Helper class pour l'initiation du flow OIDC.
@@ -27,7 +26,7 @@ import java.util.logging.Logger;
  */
 public class OidcInitiateController
 {
-  private static final Logger _log = Logger.getLogger(OidcInitiateController.class.getName());
+  private static final Logger _log = Logger.getLogger(OidcInitiateController.class);
 
   /**
    * Retourne la configuration pour un provider donné.
@@ -84,17 +83,17 @@ public class OidcInitiateController
       session.setAttribute(config.getSessionAttributePrefix() + "CODE_VERIFIER", codeVerifier.getValue());
 
       // Store original URL for redirect after login
-      _log.fine("OidcInitiateController: originalUrl parameter received: " +
+      _log.debug("OidcInitiateController: originalUrl parameter received: " +
                 (originalUrl != null ? "'" + originalUrl + "'" : "null"));
       
       if (originalUrl == null || originalUrl.isEmpty() || "null".equals(originalUrl))
       {
         originalUrl = request.getContextPath() + "/";
-        _log.fine("OidcInitiateController: originalUrl was null/empty, using default: " + originalUrl);
+        _log.debug("OidcInitiateController: originalUrl was null/empty, using default: " + originalUrl);
       }
       String attrName = config.getSessionAttributePrefix() + "ORIGINAL_URL";
       session.setAttribute(attrName, originalUrl);
-      _log.fine("OidcInitiateController: stored originalUrl in session as '" + attrName + "': " + originalUrl);
+      _log.debug("OidcInitiateController: stored originalUrl in session as '" + attrName + "': " + originalUrl);
 
       // Build authorization request
       Scope scope = Scope.parse(config.getScopes());
@@ -111,12 +110,12 @@ public class OidcInitiateController
 
       // Redirect to OIDC provider
       URI authUri = authRequest.toURI();
-      _log.fine("Redirecting to " + config.getProviderType() + " for authentication");
+      _log.debug("Redirecting to " + config.getProviderType() + " for authentication");
       response.sendRedirect(authUri.toString());
     }
     catch (Exception e)
     {
-      _log.log(Level.SEVERE, "Failed to initiate OIDC flow for " + config.getProviderType(), e);
+      _log.error("Failed to initiate OIDC flow for " + config.getProviderType(), e);
       response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Authentication initialization failed");
     }
   }

@@ -10,8 +10,7 @@ import ch.epfl.kis.polywiki.system.oidc.EntraIdConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderConfig;
 import com.nimbusds.openid.connect.sdk.claims.IDTokenClaimsSet;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import org.apache.log4j.Logger;
 
 /**
  * Filter that handles OpenID Connect authentication with Microsoft Entra ID (Azure AD).
@@ -22,7 +21,7 @@ import java.util.logging.Logger;
  */
 public class EntraIdOidcFilter extends AbstractOidcFilter
 {
-  private static final Logger _log = Logger.getLogger(EntraIdOidcFilter.class.getName());
+  private static final Logger _log = Logger.getLogger(EntraIdOidcFilter.class);
   private final OidcProviderConfig config = new EntraIdConfig();
   private static final IdentityReconciliationService _reconciliationService = new IdentityReconciliationService();
 
@@ -51,7 +50,7 @@ public class EntraIdOidcFilter extends AbstractOidcFilter
         String preferredUsername = (String) claims.getClaim("preferred_username");
         String emailFromUser = entraIdUser.getEmail();
 
-        _log.fine("EntraID reconciliation: email claim=" + email + ", preferred_username=" + preferredUsername + ", emailFromUser=" + emailFromUser);
+        _log.debug("EntraID reconciliation: email claim=" + email + ", preferred_username=" + preferredUsername + ", emailFromUser=" + emailFromUser);
 
         // Use email from claims first, then preferred_username, then fallback to email from user object
         String emailToUse = email;
@@ -64,7 +63,7 @@ public class EntraIdOidcFilter extends AbstractOidcFilter
           emailToUse = emailFromUser;
         }
 
-        _log.fine("EntraID reconciliation: using email=" + emailToUse + " for user " + entraIdUser.getName());
+        _log.debug("EntraID reconciliation: using email=" + emailToUse + " for user " + entraIdUser.getName());
 
         if (emailToUse != null && !emailToUse.trim().isEmpty())
         {
@@ -72,17 +71,17 @@ public class EntraIdOidcFilter extends AbstractOidcFilter
 
           if (reconciled > 0)
           {
-            _log.fine("Wiki access reconciliation completed: " + reconciled + " objectRole(s) updated for EntraID user " + entraIdUser.getName());
+            _log.debug("Wiki access reconciliation completed: " + reconciled + " objectRole(s) updated for EntraID user " + entraIdUser.getName());
           }
           else
           {
-            _log.fine("EntraID reconciliation: no objectRole to reconcile for user " + entraIdUser.getName());
+            _log.debug("EntraID reconciliation: no objectRole to reconcile for user " + entraIdUser.getName());
           }
         }
       }
       catch (Exception e)
       {
-        _log.log(Level.WARNING, "Error during wiki access reconciliation (authentication will continue): " + e.getMessage(), e);
+        _log.warn("Error during wiki access reconciliation (authentication will continue): " + e.getMessage(), e);
       }
     }
 

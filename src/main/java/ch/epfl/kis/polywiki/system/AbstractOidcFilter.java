@@ -31,8 +31,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.net.URI;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import org.apache.log4j.Logger;
 
 /**
  * Abstract class for OIDC filters.
@@ -69,7 +68,7 @@ public abstract class AbstractOidcFilter implements Filter
     try
     {
       cachedConfig = getProviderConfig();
-      _log.fine("Initializing OIDC filter for provider: " + cachedConfig.getProviderType());
+      _log.debug("Initializing OIDC filter for provider: " + cachedConfig.getProviderType());
 
       // Initialize ID token validator
       JWKSource<SecurityContext> jwkSource = new RemoteJWKSet<>(cachedConfig.getJwksUri().toURL());
@@ -88,7 +87,7 @@ public abstract class AbstractOidcFilter implements Filter
     }
     catch (Exception e)
     {
-      _log.log(Level.WARNING, "Failed to initialize OIDC filter (provider will be unavailable): " + e.getMessage());
+      _log.warn("Failed to initialize OIDC filter (provider will be unavailable): " + e.getMessage());
       isConfigured = false;
       // Do not throw exception to allow the application to start
     }
@@ -155,12 +154,12 @@ public abstract class AbstractOidcFilter implements Filter
       String selectionUrl = request.getContextPath() + "/auth/select-provider.go?originalUrl=" +
           java.net.URLEncoder.encode(originalUrl, "UTF-8");
 
-      _log.fine("Redirecting to authentication provider selection page");
+      _log.debug("Redirecting to authentication provider selection page");
       response.sendRedirect(selectionUrl);
     }
     catch (Exception e)
     {
-      _log.log(Level.SEVERE, "Failed to redirect to provider selection", e);
+      _log.error("Failed to redirect to provider selection", e);
       response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Authentication initialization failed");
     }
   }
@@ -182,7 +181,7 @@ public abstract class AbstractOidcFilter implements Filter
       if (!authResponse.indicatesSuccess())
       {
         AuthorizationErrorResponse errorResponse = authResponse.toErrorResponse();
-        _log.severe("Authorization failed: " + errorResponse.getErrorObject().getCode() + " - " +
+        _log.error("Authorization failed: " + errorResponse.getErrorObject().getCode() + " - " +
             errorResponse.getErrorObject().getDescription());
         response.sendError(HttpServletResponse.SC_FORBIDDEN, "Authentication failed");
         return;
@@ -195,11 +194,11 @@ public abstract class AbstractOidcFilter implements Filter
       String expectedState = (String) session.getAttribute(stateAttrName);
       String receivedState = successResponse.getState() != null ? successResponse.getState().getValue() : null;
 
-      _log.fine("Verifying state: session attribute name=" + stateAttrName + ", expected=" + expectedState + ", received=" + receivedState);
+      _log.debug("Verifying state: session attribute name=" + stateAttrName + ", expected=" + expectedState + ", received=" + receivedState);
 
       if (expectedState == null || !expectedState.equals(receivedState))
       {
-        _log.severe("State mismatch: expected=" + expectedState + ", received=" + receivedState + ", session attribute name=" + stateAttrName);
+        _log.error("State mismatch: expected=" + expectedState + ", received=" + receivedState + ", session attribute name=" + stateAttrName);
         response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid state parameter");
         return;
       }
@@ -209,11 +208,11 @@ public abstract class AbstractOidcFilter implements Filter
       String codeVerifierAttrName = getSessionAttributeName(ATTR_CODE_VERIFIER);
       String codeVerifierValue = (String) session.getAttribute(codeVerifierAttrName);
 
-      _log.fine("Authorization code: " + (code != null ? "present" : "null") + ", code verifier attribute name=" + codeVerifierAttrName);
+      _log.debug("Authorization code: " + (code != null ? "present" : "null") + ", code verifier attribute name=" + codeVerifierAttrName);
 
       if (code == null || codeVerifierValue == null)
       {
-        _log.severe("Missing authorization code or code verifier: code=" + (code != null ? "present" : "null") + 
+        _log.error("Missing authorization code or code verifier: code=" + (code != null ? "present" : "null") + 
             ", codeVerifier=" + (codeVerifierValue != null ? "present" : "null") + 
             ", session attribute name=" + codeVerifierAttrName);
         response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing required parameters");
@@ -233,7 +232,7 @@ public abstract class AbstractOidcFilter implements Filter
       if (!tokenResponse.indicatesSuccess())
       {
         TokenErrorResponse errorResponse = tokenResponse.toErrorResponse();
-        _log.severe("Token exchange failed: " + errorResponse.getErrorObject().getCode() + " - " +
+        _log.error("Token exchange failed: " + errorResponse.getErrorObject().getCode() + " - " +
             errorResponse.getErrorObject().getDescription());
         response.sendError(HttpServletResponse.SC_FORBIDDEN, "Token exchange failed");
         return;
@@ -241,7 +240,7 @@ public abstract class AbstractOidcFilter implements Filter
 
       OIDCTokenResponse oidcTokenResponse = (OIDCTokenResponse) tokenResponse.toSuccessResponse();
       JWT idToken = oidcTokenResponse.getOIDCTokens().getIDToken();
-      _log.fine("OIDC ID token received: " + (idToken != null ? "present" : "null"));
+      _log.debug("OIDC ID token received: " + (idToken != null ? "present" : "null"));
 
       // Validate ID token
       String nonceAttrName = getSessionAttributeName(ATTR_NONCE);
@@ -249,14 +248,14 @@ public abstract class AbstractOidcFilter implements Filter
       
       if (expectedNonce == null)
       {
-        _log.severe("Missing nonce in session: session attribute name=" + nonceAttrName);
+        _log.error("Missing nonce in session: session attribute name=" + nonceAttrName);
         response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing nonce parameter");
         return;
       }
       
       if (idTokenValidator == null)
       {
-        _log.severe("ID token validator is not initialized");
+        _log.error("ID token validator is not initialized");
         response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Authentication service not properly configured");
         return;
       }
@@ -266,7 +265,7 @@ public abstract class AbstractOidcFilter implements Filter
       {
         String tokenIssuer = idToken.getJWTClaimsSet().getIssuer();
         String expectedIssuer = config.getIssuer();
-        _log.fine("ID Token issuer from token: " + tokenIssuer + ", expected issuer: " + expectedIssuer);
+        _log.debug("ID Token issuer from token: " + tokenIssuer + ", expected issuer: " + expectedIssuer);
         
         // If issuer mismatch due to trailing slash, log warning but continue
         if (tokenIssuer != null && expectedIssuer != null)
@@ -275,31 +274,31 @@ public abstract class AbstractOidcFilter implements Filter
           String normalizedExpectedIssuer = expectedIssuer.endsWith("/") ? expectedIssuer.substring(0, expectedIssuer.length() - 1) : expectedIssuer;
           if (!normalizedTokenIssuer.equals(normalizedExpectedIssuer))
           {
-            _log.warning("Issuer mismatch (after normalization): token=" + normalizedTokenIssuer + ", expected=" + normalizedExpectedIssuer);
+            _log.warn("Issuer mismatch (after normalization): token=" + normalizedTokenIssuer + ", expected=" + normalizedExpectedIssuer);
           }
         }
       }
       catch (Exception e)
       {
-        _log.warning("Could not extract issuer from ID token for logging: " + e.getMessage());
+        _log.warn("Could not extract issuer from ID token for logging: " + e.getMessage());
       }
       
-      _log.fine("Validating ID token with nonce: session attribute name=" + nonceAttrName);
+      _log.debug("Validating ID token with nonce: session attribute name=" + nonceAttrName);
       IDTokenClaimsSet claims = idTokenValidator.validate(idToken, new Nonce(expectedNonce));
 
       // Build user from OIDC claims using the factory
-      _log.fine("Building user from OIDC claims");
+      _log.debug("Building user from OIDC claims");
 
       User user = buildUserFromClaims(claims);
 
       if (user == null)
       {
-        _log.severe("Failed to build user from OIDC claims");
+        _log.error("Failed to build user from OIDC claims");
         response.sendError(HttpServletResponse.SC_FORBIDDEN, "Failed to build user from authentication token");
         return;
       }
 
-      _log.fine("User authenticated successfully: " + user.getName());
+      _log.debug("User authenticated successfully: " + user.getName());
 
       // Store user in session
       session.setAttribute(SESSION_USER, user);
@@ -314,28 +313,28 @@ public abstract class AbstractOidcFilter implements Filter
       String originalUrl = (String) session.getAttribute(originalUrlAttrName);
       session.removeAttribute(originalUrlAttrName);
 
-      _log.fine("OIDC callback complete. Original URL attribute name: " + originalUrlAttrName +
+      _log.debug("OIDC callback complete. Original URL attribute name: " + originalUrlAttrName +
                 ", value: " + (originalUrl != null ? "'" + originalUrl + "'" : "null"));
 
       if (originalUrl != null && !originalUrl.isEmpty() && !"null".equals(originalUrl) && isRelativeUrl(originalUrl))
       {
-        _log.fine("Redirecting to original URL: " + originalUrl);
+        _log.debug("Redirecting to original URL: " + originalUrl);
         response.sendRedirect(originalUrl);
       }
       else
       {
         String defaultUrl = request.getContextPath() + "/";
-        _log.fine("Original URL is null/empty, redirecting to default: " + defaultUrl);
+        _log.debug("Original URL is null/empty, redirecting to default: " + defaultUrl);
         response.sendRedirect(defaultUrl);
       }
     }
     catch (Exception e)
     {
-      _log.log(Level.SEVERE, "Failed to handle OIDC callback: " + e.getMessage(), e);
-      _log.log(Level.SEVERE, "Exception type: " + e.getClass().getName());
+      _log.error("Failed to handle OIDC callback: " + e.getMessage(), e);
+      _log.error("Exception type: " + e.getClass().getName());
       if (e.getCause() != null)
       {
-        _log.log(Level.SEVERE, "Caused by: " + e.getCause().getMessage(), e.getCause());
+        _log.error("Caused by: " + e.getCause().getMessage(), e.getCause());
       }
       response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Authentication processing failed");
     }
@@ -436,7 +435,7 @@ public abstract class AbstractOidcFilter implements Filter
   {
     if (isConfigured && cachedConfig != null)
     {
-      _log.fine("OIDC filter destroyed for provider: " + cachedConfig.getProviderType());
+      _log.debug("OIDC filter destroyed for provider: " + cachedConfig.getProviderType());
     }
   }
 }

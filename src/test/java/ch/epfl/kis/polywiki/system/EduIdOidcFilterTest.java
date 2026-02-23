@@ -113,7 +113,7 @@ public class EduIdOidcFilterTest extends BaseWikiTest
     // Skip this test if properties are not configured
     if (clientId == null || clientSecret == null || redirectUri == null)
     {
-      _log.fine("edu-ID properties not configured, skipping initialization test");
+      _log.debug("edu-ID properties not configured, skipping initialization test");
       return;
     }
 
@@ -129,7 +129,7 @@ public class EduIdOidcFilterTest extends BaseWikiTest
     {
       // Initialization may fail if edu-ID endpoints are not accessible
       // This is not a problem in a test environment
-      _log.fine("Filter initialization failed (expected in test environment): " + e.getMessage());
+      _log.debug("Filter initialization failed (expected in test environment): " + e.getMessage());
     }
   }
 

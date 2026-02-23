@@ -114,7 +114,7 @@ public class EntraIdOidcFilterTest extends BaseWikiTest
     // Skip this test if properties are not configured
     if (tenantId == null || clientId == null || clientSecret == null || redirectUri == null)
     {
-      _log.fine("EntraID properties not configured, skipping initialization test");
+      _log.debug("EntraID properties not configured, skipping initialization test");
       return;
     }
 
@@ -130,7 +130,7 @@ public class EntraIdOidcFilterTest extends BaseWikiTest
     {
       // Initialization may fail if Entra ID endpoints are not accessible
       // This is not a problem in a test environment
-      _log.fine("Filter initialization failed (expected in test environment): " + e.getMessage());
+      _log.debug("Filter initialization failed (expected in test environment): " + e.getMessage());
     }
   }
 

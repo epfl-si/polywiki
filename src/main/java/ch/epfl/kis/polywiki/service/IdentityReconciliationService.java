@@ -11,8 +11,7 @@ import com.appilis.core.service.*;
 import com.appilis.core.system.*;
 
 import java.util.*;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import org.apache.log4j.Logger;
 
 /**
  * Service for reconciling user identities during migration from Tequila to EntraID/EduID.
@@ -121,7 +120,7 @@ public class IdentityReconciliationService extends BusinessObjectService
         _objectRoleService.update(objectRole);
         totalUpdated++;
 
-        _log.fine(String.format("Migrated LdapUser to EntraIdUser: sciper %s (objectRole #%d)",
+        _log.debug(String.format("Migrated LdapUser to EntraIdUser: sciper %s (objectRole #%d)",
             sciper, objectRole.getId()));
       }
 
@@ -129,7 +128,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     catch (Exception e)
     {
-      _log.log(Level.WARNING, "Error while migrating LdapUser to EntraIdUser for sciper " + sciper, e);
+      _log.warn("Error while migrating LdapUser to EntraIdUser for sciper " + sciper, e);
       return 0;
     }
   }
@@ -168,7 +167,7 @@ public class IdentityReconciliationService extends BusinessObjectService
         _objectRoleService.update(objectRole);
         updated++;
 
-        _log.fine(String.format("Reconciled wiki access: email %s -> %s %s (objectRole #%d)",
+        _log.debug(String.format("Reconciled wiki access: email %s -> %s %s (objectRole #%d)",
             trimmedEmail, userClassName, newPrincipalName, objectRole.getId()));
       }
 
@@ -176,7 +175,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     catch (Exception e)
     {
-      _log.log(Level.WARNING, "Error while reconciling wiki access for email " + trimmedEmail, e);
+      _log.warn("Error while reconciling wiki access for email " + trimmedEmail, e);
       return 0;
     }
   }
@@ -219,7 +218,7 @@ public class IdentityReconciliationService extends BusinessObjectService
 
       if (ldapUser == null)
       {
-        _log.fine("No LDAP user found for email " + trimmedEmail + " - skipping Tequila reconciliation");
+        _log.debug("No LDAP user found for email " + trimmedEmail + " - skipping Tequila reconciliation");
         return 0;
       }
 
@@ -227,7 +226,7 @@ public class IdentityReconciliationService extends BusinessObjectService
       String newUserId = user.getName();
       String newUserLabel = buildPrincipalLabel(user);
 
-      _log.fine("Found LDAP user for email " + trimmedEmail + ": old_id = " + oldUserId + " - starting reconciliation");
+      _log.debug("Found LDAP user for email " + trimmedEmail + ": old_id = " + oldUserId + " - starting reconciliation");
 
       // Find all objectRole entries with this old_id
       String objectRoleQuery = "SELECT * FROM objectRole WHERE principalName = ? AND principalClassName = ?";
@@ -257,7 +256,7 @@ public class IdentityReconciliationService extends BusinessObjectService
         _objectRoleService.update(objectRole);
         totalUpdated++;
 
-        _log.fine(String.format("Reconciled Tequila objectRole: %s (LdapUser) -> %s (%s) (objectRole #%d)",
+        _log.debug(String.format("Reconciled Tequila objectRole: %s (LdapUser) -> %s (%s) (objectRole #%d)",
             oldUserId, newUserId, newUserClassName, objectRole.getId()));
       }
 
@@ -274,7 +273,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     catch (Exception e)
     {
-      _log.log(Level.WARNING, "Error while reconciling Tequila user via LDAP for email " + trimmedEmail, e);
+      _log.warn("Error while reconciling Tequila user via LDAP for email " + trimmedEmail, e);
       return 0;
     }
   }
@@ -297,7 +296,7 @@ public class IdentityReconciliationService extends BusinessObjectService
         wiki.setUserLabel(newUserLabel);
         _datastore.update(wiki);
         totalUpdated++;
-        _log.fine(String.format("Reconciled wiki #%d: userId %s -> %s", wiki.getId(), oldUserId, newUserId));
+        _log.debug(String.format("Reconciled wiki #%d: userId %s -> %s", wiki.getId(), oldUserId, newUserId));
       }
 
       // Reconcile page table
@@ -311,7 +310,7 @@ public class IdentityReconciliationService extends BusinessObjectService
       }
       if (!pages.isEmpty())
       {
-        _log.fine(String.format("Reconciled %d page(s): userId %s -> %s", pages.size(), oldUserId, newUserId));
+        _log.debug(String.format("Reconciled %d page(s): userId %s -> %s", pages.size(), oldUserId, newUserId));
       }
 
       // Reconcile comment table
@@ -325,7 +324,7 @@ public class IdentityReconciliationService extends BusinessObjectService
       }
       if (!comments.isEmpty())
       {
-        _log.fine(String.format("Reconciled %d comment(s): userId %s -> %s", comments.size(), oldUserId, newUserId));
+        _log.debug(String.format("Reconciled %d comment(s): userId %s -> %s", comments.size(), oldUserId, newUserId));
       }
 
       // Reconcile pageArchive table
@@ -339,7 +338,7 @@ public class IdentityReconciliationService extends BusinessObjectService
       }
       if (!archives.isEmpty())
       {
-        _log.fine(String.format("Reconciled %d pageArchive(s): userId %s -> %s", archives.size(), oldUserId, newUserId));
+        _log.debug(String.format("Reconciled %d pageArchive(s): userId %s -> %s", archives.size(), oldUserId, newUserId));
       }
 
       // Reconcile deletedPage table
@@ -353,7 +352,7 @@ public class IdentityReconciliationService extends BusinessObjectService
       }
       if (!deletedPages.isEmpty())
       {
-        _log.fine(String.format("Reconciled %d deletedPage(s): userId %s -> %s", deletedPages.size(), oldUserId, newUserId));
+        _log.debug(String.format("Reconciled %d deletedPage(s): userId %s -> %s", deletedPages.size(), oldUserId, newUserId));
       }
 
       // Reconcile maskedWiki table
@@ -367,12 +366,12 @@ public class IdentityReconciliationService extends BusinessObjectService
       }
       if (!maskedWikis.isEmpty())
       {
-        _log.fine(String.format("Reconciled %d maskedWiki(s): userId %s -> %s", maskedWikis.size(), oldUserId, newUserId));
+        _log.debug(String.format("Reconciled %d maskedWiki(s): userId %s -> %s", maskedWikis.size(), oldUserId, newUserId));
       }
     }
     catch (Exception e)
     {
-      _log.log(Level.WARNING, "Error while reconciling all metadata for oldUserId " + oldUserId, e);
+      _log.warn("Error while reconciling all metadata for oldUserId " + oldUserId, e);
     }
 
     return totalUpdated;
@@ -417,7 +416,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     catch (Exception e)
     {
-      _log.log(Level.WARNING, "Error while reconciling metadata tables for oldUserId " + oldUserId, e);
+      _log.warn("Error while reconciling metadata tables for oldUserId " + oldUserId, e);
     }
 
     return totalUpdated;
@@ -436,7 +435,7 @@ public class IdentityReconciliationService extends BusinessObjectService
       wiki.setUserLabel(newUserLabel);
       _datastore.update(wiki);
       updated++;
-      _log.fine(String.format("Reconciled wiki #%d: userId %s -> %s", wiki.getId(), oldUserId, newUserId));
+      _log.debug(String.format("Reconciled wiki #%d: userId %s -> %s", wiki.getId(), oldUserId, newUserId));
     }
     return updated;
   }
@@ -457,7 +456,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     if (updated > 0)
     {
-      _log.fine(String.format("Reconciled %d page(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
+      _log.debug(String.format("Reconciled %d page(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
     }
     return updated;
   }
@@ -478,7 +477,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     if (updated > 0)
     {
-      _log.fine(String.format("Reconciled %d comment(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
+      _log.debug(String.format("Reconciled %d comment(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
     }
     return updated;
   }
@@ -499,7 +498,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     if (updated > 0)
     {
-      _log.fine(String.format("Reconciled %d pageArchive(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
+      _log.debug(String.format("Reconciled %d pageArchive(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
     }
     return updated;
   }
@@ -520,7 +519,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     if (updated > 0)
     {
-      _log.fine(String.format("Reconciled %d deletedPage(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
+      _log.debug(String.format("Reconciled %d deletedPage(s) in wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
     }
     return updated;
   }
@@ -541,7 +540,7 @@ public class IdentityReconciliationService extends BusinessObjectService
     }
     if (updated > 0)
     {
-      _log.fine(String.format("Reconciled %d maskedWiki(s) for wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
+      _log.debug(String.format("Reconciled %d maskedWiki(s) for wiki #%d: userId %s -> %s", updated, wikiId, oldUserId, newUserId));
     }
     return updated;
   }

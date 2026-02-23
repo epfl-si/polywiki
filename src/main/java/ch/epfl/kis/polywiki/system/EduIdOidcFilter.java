@@ -10,8 +10,7 @@ import ch.epfl.kis.polywiki.system.oidc.EduIdConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderConfig;
 import com.nimbusds.openid.connect.sdk.claims.IDTokenClaimsSet;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import org.apache.log4j.Logger;
 
 /**
  * Filter that handles OpenID Connect authentication with edu-ID (Switch).
@@ -22,7 +21,7 @@ import java.util.logging.Logger;
  */
 public class EduIdOidcFilter extends AbstractOidcFilter
 {
-  private static final Logger _log = Logger.getLogger(EduIdOidcFilter.class.getName());
+  private static final Logger _log = Logger.getLogger(EduIdOidcFilter.class);
   private final OidcProviderConfig config = new EduIdConfig();
   private static final IdentityReconciliationService _reconciliationService = new IdentityReconciliationService();
 
@@ -63,13 +62,13 @@ public class EduIdOidcFilter extends AbstractOidcFilter
 
           if (reconciled > 0)
           {
-            _log.fine("Wiki access reconciliation completed: " + reconciled + " objectRole(s) updated for EduID user " + eduIdUser.getName());
+            _log.debug("Wiki access reconciliation completed: " + reconciled + " objectRole(s) updated for EduID user " + eduIdUser.getName());
           }
         }
       }
       catch (Exception e)
       {
-        _log.log(Level.WARNING, "Error during wiki access reconciliation (authentication will continue): " + e.getMessage(), e);
+        _log.warn("Error during wiki access reconciliation (authentication will continue): " + e.getMessage(), e);
       }
     }
 

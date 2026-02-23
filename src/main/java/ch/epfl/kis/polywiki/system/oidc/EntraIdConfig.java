@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.system.oidc;
 import com.appilis.core.system.Config;
 
 import java.net.URI;
-import java.util.logging.Logger;
+import org.apache.log4j.Logger;
 
 /**
  * Configuration for the Microsoft Entra ID provider (Azure AD).
