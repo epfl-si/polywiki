@@ -316,7 +316,7 @@ public abstract class AbstractOidcFilter implements Filter
       _log.debug("OIDC callback complete. Original URL attribute name: " + originalUrlAttrName +
                 ", value: " + (originalUrl != null ? "'" + originalUrl + "'" : "null"));
 
-      if (originalUrl != null && !originalUrl.isEmpty() && !"null".equals(originalUrl) && isRelativeUrl(originalUrl))
+      if (originalUrl != null && !originalUrl.isEmpty() && !"null".equals(originalUrl))
       {
         _log.debug("Redirecting to original URL: " + originalUrl);
         response.sendRedirect(originalUrl);
