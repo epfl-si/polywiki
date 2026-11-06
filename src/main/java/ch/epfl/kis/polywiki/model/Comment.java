@@ -119,9 +119,4 @@ public class Comment extends BusinessObject
   {
     return Factory.get(PageService.class).get(_pageId);
   }
-
-  public String getAbsoluteUrl()
-  {
-    return getWiki().getAbsoluteUrl() + "/public/comment/list.go?pageId=" + _pageId + "&wikiId=" + _wikiId;
-  }
 }
