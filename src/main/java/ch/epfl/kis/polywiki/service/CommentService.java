@@ -111,18 +111,6 @@ public class CommentService extends BusinessObjectService
   }
 
   /**
-   * Returns the last Comments of the given wiki id.
-   *
-   * @param wikiId the wiki id.
-   * @param num the number of Comments to return.
-   * @return the last Comments of the given wiki id.
-   */
-  public Collection<Comment> lastByWikiId(long wikiId, int num)
-  {
-    return _datastore.byAttribute(Comment.class, "wikiId", wikiId, "-id", 0, num);
-  }
-
-  /**
    * Returns the last Comments of the given page id.
    *
    * @param pageId the page id.
