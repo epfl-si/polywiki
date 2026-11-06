@@ -204,7 +204,9 @@ public class EmailService
 
       unsubscribeUrl = UrlService.getSubscriptionUnsubscribeUrl(subscription, UrlService.ABSOLUTE_CONTEXT_PATH);
 
-      Object[] arguments = {page.getTitle(), wiki.getLabel(), comment.getUserLabel(), comment.getContent(), comment.getAbsoluteUrl(), unsubscribeUrl};
+      String commentUrl = UrlService.getCommentListUrl(page.getId(), UrlService.ABSOLUTE_CONTEXT_PATH);
+
+      Object[] arguments = {page.getTitle(), wiki.getLabel(), comment.getUserLabel(), comment.getContent(), commentUrl, unsubscribeUrl};
 
       text = Message.format("email.comment.text", locale, arguments);
       toEmail = subscription.getEmail();
