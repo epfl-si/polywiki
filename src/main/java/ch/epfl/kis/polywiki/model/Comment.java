@@ -44,11 +44,6 @@ public class Comment extends BusinessObject
     _content = content;
   }
 
-  public long getWikiId()
-  {
-    return _wikiId;
-  }
-
   public void setWikiId(long wikiId)
   {
     _wikiId = wikiId;
