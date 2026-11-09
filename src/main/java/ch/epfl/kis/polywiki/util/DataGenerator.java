@@ -146,7 +146,6 @@ public class DataGenerator
     comment.setContent(StringUtil.randomString(16));
 
     comment.setPageId(page.getId());
-    comment.setWikiId(page.getWikiId());
 
     return comment;
   }

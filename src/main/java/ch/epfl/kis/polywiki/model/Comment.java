@@ -19,7 +19,6 @@ public class Comment extends BusinessObject
   private String _userId;
   private String _userLabel;
   private String _footprint;
-  private long _wikiId;
 
   @Attribute
       (
@@ -42,11 +41,6 @@ public class Comment extends BusinessObject
   public void setContent(String content)
   {
     _content = content;
-  }
-
-  public void setWikiId(long wikiId)
-  {
-    _wikiId = wikiId;
   }
 
   public Date getCreated()

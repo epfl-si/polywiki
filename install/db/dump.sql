@@ -37,7 +37,6 @@ CREATE TABLE `comment` (
   `userId` varchar(255) DEFAULT NULL,
   `userLabel` varchar(255) DEFAULT NULL,
   `footprint` varchar(255) DEFAULT NULL,
-  `wikiId` int(11) DEFAULT NULL,
   `pageId` int(11) DEFAULT NULL,
   `content` mediumtext DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;

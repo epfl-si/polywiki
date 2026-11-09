@@ -43,9 +43,6 @@ public class CommentService extends BusinessObjectService
     comment.setUserLabel(user.getLabel());
     comment.setFootprint(SecurityService.getISecurityContext().getFootprint());
 
-    // sets the wiki id
-    comment.setWikiId(comment.getPage().getWikiId());
-
     _datastore.insert(comment);
 
     postInsert(comment);
