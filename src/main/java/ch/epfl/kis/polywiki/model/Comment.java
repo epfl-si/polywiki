@@ -102,7 +102,7 @@ public class Comment extends BusinessObject
   // calculated attributes -----------------------------------------------------
   public Wiki getWiki()
   {
-    return Factory.get(WikiService.class).get(_wikiId);
+    return getPage().getWiki();
   }
 
   /**
