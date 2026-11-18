@@ -13,7 +13,6 @@
     <property name="userId"/>
     <property name="userLabel"/>
     <property name="footprint"/>
-    <property name="wikiId" index="wikiIdIndex"/>
     <property name="pageId" index="pageIdIndex"/>
     <property name="content" type="text"/>
   </class>
