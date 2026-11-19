@@ -27,7 +27,7 @@ print:
 	@echo "DEV_DOMAIN:  $(DEV_DOMAIN)"
 ## Clean project temporary files
 clean:
-	rm tmp/cachebuster
+	rm -rf tmp
 # ------------------------------------------------------------------- dev server
 .PHONY: applogs down logs ps reload shell traefik up 
 
@@ -95,13 +95,13 @@ tmp/dump.sql.gz:
 .PHONY: dimage dimage_openshift dimage_prod
 
 ## Build the docker image for the main application
-dimage: tmp/cachebuster
-	docker build -t $(NAME) -f docker/app/Dockerfile ./
+dimage:
+	docker build -t $(NAME) ./
 	docker build -t $(NAME)_proxy -f docker/proxy/Dockerfile ./
 
 ## Force rebuilding of the docker image for the main application
 redimage:
-	docker build --no-cache -t $(NAME) -f docker/app/Dockerfile ./
+	docker build --no-cache -t $(NAME) ./
 	docker build --no-cache -t $(NAME)_proxy -f docker/proxy/Dockerfile ./
 
 ## Push app image to Quay for it to be readable from openshift 4
@@ -112,9 +112,6 @@ push_openshift: dimage
 	docker push quay-its.epfl.ch/svc0041/$(NAME):$(VERSION)
 	docker push quay-its.epfl.ch/svc0041/$(NAME)_proxy:$(VERSION)
 	docker logout quay-its.epfl.ch
-
-tmp/cachebuster:
-	echo "ciao" > $@
 
 # ------------------------------------------------------------------------------
 .PHONY: help
