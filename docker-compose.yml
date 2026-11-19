@@ -18,7 +18,6 @@ services:
     # image: quay-its.epfl.ch/svc0041/wiki:1.0.0
     build:
       context: ./
-      dockerfile: docker/app/Dockerfile
     volumes:
       - ./data/documents:/srv/nfsmount/wiki
     environment:
