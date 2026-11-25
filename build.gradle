@@ -87,7 +87,7 @@ dependencies {
     // http://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream
     // implementation 'com.thoughtworks.xstream:xstream:1.4.9'
     // http://mvnrepository.com/artifact/com.mchange/c3p0
-    implementation 'com.mchange:c3p0:0.9.5.2'
+    implementation 'com.mchange:c3p0:0.9.5.3'
     // http://mvnrepository.com/artifact/com.novell.ldap/jldap
     implementation 'com.novell.ldap:jldap:4.3'
     // http://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core
