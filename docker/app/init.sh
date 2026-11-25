@@ -34,6 +34,35 @@ for k in APP_HOSTNAME DOCS_USERNAME DOCS_PASSWORD DOCS_HOST DOCS_PATH KERMIT_PAS
   fi
 done
 
+# ---------------------------------------------------------------- OpenTelemetry
+# 12-factor: all OTel settings live in the environment (OTEL_*) and are
+# consumed natively by the javaagent — no config file to rewrite. This block
+# only applies sensible defaults; anything set in the deployment (compose,
+# k8s) wins. Setting OTEL_EXPORTER_OTLP_ENDPOINT switches the agent on
+# (dev: docker-compose points it at the jaeger service; prod: set it to your
+# OTLP collector). Without an endpoint the agent stays off entirely.
+export OTEL_SERVICE_NAME="${OTEL_SERVICE_NAME:-polywiki}"
+export OTEL_EXPORTER_OTLP_PROTOCOL="${OTEL_EXPORTER_OTLP_PROTOCOL:-grpc}"
+export OTEL_TRACES_EXPORTER="${OTEL_TRACES_EXPORTER:-otlp}"
+export OTEL_METRICS_EXPORTER="${OTEL_METRICS_EXPORTER:-none}"
+export OTEL_LOGS_EXPORTER="${OTEL_LOGS_EXPORTER:-none}"
+# Traces must carry the full text of the database queries: disable the query
+# sanitizer, which by default replaces literals in the SQL with '?'.
+# The legacy name is honored by javaagent 2.x, the new one from 2.27 and in
+# 3.0 — setting both keeps the behavior stable across upgrades.
+export OTEL_INSTRUMENTATION_COMMON_DB_STATEMENT_SANITIZER_ENABLED="${OTEL_INSTRUMENTATION_COMMON_DB_STATEMENT_SANITIZER_ENABLED:-false}"
+export OTEL_INSTRUMENTATION_COMMON_DB_QUERY_SANITIZATION_ENABLED="${OTEL_INSTRUMENTATION_COMMON_DB_QUERY_SANITIZATION_ENABLED:-false}"
+
+AGENT_JAR=/opt/otel-javaagent.jar
+if [ -n "${OTEL_EXPORTER_OTLP_ENDPOINT:-}" ] && [ -f "$AGENT_JAR" ]; then
+  echo "Enabling the OpenTelemetry javaagent -> $OTEL_EXPORTER_OTLP_ENDPOINT"
+  export CATALINA_OPTS="$CATALINA_OPTS -javaagent:$AGENT_JAR"
+elif [ -n "${OTEL_EXPORTER_OTLP_ENDPOINT:-}" ]; then
+  echo "OpenTelemetry: OTEL_EXPORTER_OTLP_ENDPOINT is set but $AGENT_JAR is missing; tracing stays off."
+else
+  echo "OpenTelemetry: disabled (OTEL_EXPORTER_OTLP_ENDPOINT not set)."
+fi
+
 # mkdir -p /srv/tomcat/wiki/logs/
 # touch /var/log/tomcat7/catalina.out /srv/tomcat/wiki/logs/polywiki.log
 # chown tomcat7: /var/log/tomcat7/catalina.out /srv/tomcat/wiki/logs/polywiki.log

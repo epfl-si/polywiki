@@ -22,6 +22,18 @@ ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 ARG TCDIR=/usr/local/tomcat
 
+# OpenTelemetry javaagent: zero-code traces for HTTP requests and JDBC
+# (including the full text of every SQL query — see docker/app/init.sh and
+# docs/opentelemetry.md). Fetched from Maven Central like every other
+# dependency of this project, with the SHA-256 pinned so the image stays
+# reproducible. When upgrading, bump the version and recompute the hash
+# (e.g. `curl -sL <jar-url> | shasum -a 256`); the build fails on mismatch.
+ARG OTEL_JAVAAGENT_VERSION=2.33.1
+ARG OTEL_JAVAAGENT_SHA256=e43a270df53c6f423e0ab157be9c27ccc01d5dc3232e162fe54777573db2f149
+ADD https://repo1.maven.org/maven2/io/opentelemetry/javaagent/opentelemetry-javaagent/${OTEL_JAVAAGENT_VERSION}/opentelemetry-javaagent-${OTEL_JAVAAGENT_VERSION}.jar /opt/otel-javaagent.jar
+RUN echo "${OTEL_JAVAAGENT_SHA256}  /opt/otel-javaagent.jar" | sha256sum -c - \
+  && chmod 0644 /opt/otel-javaagent.jar
+
 RUN rm -rf ${TCDIR}/webapps/ROOT
 COPY --from=0 ${PROJ}/build/classes/artifacts/${NAME}/exploded/${NAME}.war ${TCDIR}/webapps/ROOT
 COPY ./docker/app/init.sh /init.sh

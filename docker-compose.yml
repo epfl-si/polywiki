@@ -39,6 +39,10 @@ services:
       DB_USERNAME: polywiki
       DB_PASSWORD: polywiki
       DB_SSL: false
+      # OpenTelemetry: traces (HTTP requests + JDBC with the full SQL text)
+      # shipped to the local jaeger service; UI at http://localhost:16686.
+      # Remove (or leave unset) to run without the tracing agent.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
     networks:
       - default
 
@@ -70,6 +74,18 @@ services:
     volumes:
       - wikidb:/var/lib/mysql
       - ./install/db:/docker-entrypoint-initdb.d
+    networks:
+      - default
+
+  # OpenTelemetry backend for local development: the app ships its traces
+  # here over OTLP/gRPC (see OTEL_EXPORTER_OTLP_ENDPOINT in the app service).
+  # Browse them at http://localhost:16686.
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"
     networks:
       - default
 
