@@ -35,8 +35,7 @@ CREATE TABLE `comment` (
   `pageId` int(11) DEFAULT NULL,
   `content` mediumtext,
   PRIMARY KEY (`id`),
-  KEY `pageIdIndex` (`pageId`),
-  KEY `wikiIdIndex` (`wikiId`)
+  KEY `pageIdIndex` (`pageId`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 

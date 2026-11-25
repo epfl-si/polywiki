@@ -45,8 +45,8 @@ CREATE TABLE `comment` (
 -- Dumping data for table `comment`
 --
 
-INSERT INTO `comment` (`id`, `created`, `userId`, `userLabel`, `footprint`, `wikiId`, `pageId`, `content`) VALUES
-(1, '2018-08-14 10:37:34', '157489', 'Boatto Laurent', '127.0.0.1 (127.0.0.1)', 1, 1, 'This is a comment');
+INSERT INTO `comment` (`id`, `created`, `userId`, `userLabel`, `footprint`, `pageId`, `content`) VALUES
+(1, '2018-08-14 10:37:34', '157489', 'Boatto Laurent', '127.0.0.1 (127.0.0.1)', 1, 'This is a comment');
 
 -- --------------------------------------------------------
 
@@ -270,8 +270,7 @@ INSERT INTO `wiki` (`id`, `created`, `userId`, `userLabel`, `footprint`, `name`,
 --
 ALTER TABLE `comment`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `pageIdIndex` (`pageId`),
-  ADD KEY `wikiIdIndex` (`wikiId`);
+  ADD KEY `pageIdIndex` (`pageId`);
 
 --
 -- Indexes for table `deletedPage`
