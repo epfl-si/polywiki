@@ -104,7 +104,7 @@ dependencies {
     // http://mvnrepository.com/artifact/org.owasp.antisamy/antisamy-project
     implementation 'org.owasp.antisamy:antisamy:1.5.3'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
-    implementation 'commons-beanutils:commons-beanutils:1.9.3'
+    implementation 'commons-beanutils:commons-beanutils:1.11.0'
     // http://mvnrepository.com/artifact/commons-lang/commons-lang
     implementation 'commons-lang:commons-lang:2.6'
     // http://mvnrepository.com/artifact/commons-fileupload/commons-fileupload
@@ -116,9 +116,9 @@ dependencies {
     // http://mvnrepository.com/artifact/commons-codec/commons-codec
     implementation 'commons-codec:commons-codec:1.10'
     // http://mvnrepository.com/artifact/commons-io/commons-io
-    implementation 'commons-io:commons-io:2.5'
-    // http://mvnrepository.com/artifact/net.sf.ehcache/ehcache-core
-    implementation 'net.sf.ehcache:ehcache-core:2.6.11'
+    implementation 'commons-io:commons-io:2.22.0'
+    // http://mvnrepository.com/artifact/net.sf.ehcache/ehcache
+    implementation 'net.sf.ehcache:ehcache:2.10.9.2'
     // http://mvnrepository.com/artifact/org.jsoup/jsoup
     implementation 'org.jsoup:jsoup:1.10.2'
     // http://mvnrepository.com/artifact/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api
@@ -131,8 +131,8 @@ dependencies {
     implementation 'joda-time:joda-time:2.9.7'
     // http://mvnrepository.com/artifact/net.coobird/thumbnailator
     // compile 'net.coobird:thumbnailator:0.4.8'
-    // http://mvnrepository.com/artifact/mysql/mysql-connector-java
-    implementation 'mysql:mysql-connector-java:8.0.33'
+    // https://mvnrepository.com/artifact/com.mysql/mysql-connector-j/
+    implementation 'com.mysql:mysql-connector-j:8.4.0'
     // http://mvnrepository.com/artifact/org.hibernate/hibernate-core
     implementation 'org.hibernate:hibernate-core:4.2.21.Final'
     // http://mvnrepository.com/artifact/org.hibernate/hibernate-ehcache
@@ -142,7 +142,7 @@ dependencies {
     // http://mvnrepository.com/artifact/jakarta.mail/jakarta.mail-api
     implementation 'jakarta.mail:jakarta.mail-api:2.1.2'
     // http://mvnrepository.com/artifact/org.eclipse.angus/angus-mail (remplacement de com.sun.mail:jakarta.mail pour 2.1.x)
-    implementation 'org.eclipse.angus:angus-mail:2.0.2'
+    implementation 'org.eclipse.angus:angus-mail:2.0.5'
     // http://mvnrepository.com/artifact/org.freemarker/freemarker
     implementation 'org.freemarker:freemarker:2.3.23'
     // http://mvnrepository.com/artifact/xmlrpc/xmlrpc
@@ -150,7 +150,7 @@ dependencies {
     // http://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream
     // implementation 'com.thoughtworks.xstream:xstream:1.4.9'
     // http://mvnrepository.com/artifact/com.mchange/c3p0
-    implementation 'com.mchange:c3p0:0.9.5.3'
+    implementation 'com.mchange:c3p0:0.15.1'
     // http://mvnrepository.com/artifact/com.novell.ldap/jldap
     implementation 'com.novell.ldap:jldap:4.3'
     // http://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core
