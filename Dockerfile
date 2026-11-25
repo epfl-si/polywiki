@@ -20,10 +20,21 @@ RUN gradle war
 FROM tomcat:10-jre17
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
-ARG WADIR=/usr/local/tomcat/webapps
+ARG TCDIR=/usr/local/tomcat
 
-RUN [ -d ${WADIR}/ROOT ] && mv ${WADIR}/ROOT ${WADIR}/tomcat_ROOT || true
-COPY --from=0 ${PROJ}/build/classes/artifacts/${NAME}/exploded/${NAME}.war ${WADIR}/ROOT
+RUN rm -rf ${TCDIR}/webapps/ROOT
+COPY --from=0 ${PROJ}/build/classes/artifacts/${NAME}/exploded/${NAME}.war ${TCDIR}/webapps/ROOT
 COPY ./docker/app/init.sh /init.sh
 RUN chmod 755 /*.sh
+# OpenShift's default `restricted-v2` SCC runs this image under an
+# arbitrary, non-root UID, but always with the root *group* (gid 0).
+# Everything Tomcat must write to at runtime is therefore made
+# group-writable, so the app runs out-of-the-box under such a SCC:
+# no initContainer, no volume tricks, no anyuid SCC needed.
+#   - ${TCDIR}/webapps: /init.sh injects secrets into the exploded WAR,
+#   - ${TCDIR}/conf/Catalina: Tomcat creates the "localhost" dir there,
+#   - ${TCDIR}/logs, temp & work: Tomcat's runtime scratch directories.
+RUN mkdir -p ${TCDIR}/conf/Catalina/localhost \
+  && chmod -R g+rwX ${TCDIR}/webapps ${TCDIR}/conf/Catalina ${TCDIR}/logs \
+       ${TCDIR}/temp ${TCDIR}/work
 CMD ["/init.sh"]
