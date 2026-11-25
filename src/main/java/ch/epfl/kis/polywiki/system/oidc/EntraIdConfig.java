@@ -7,7 +7,8 @@ package ch.epfl.kis.polywiki.system.oidc;
 import com.appilis.core.system.Config;
 
 import java.net.URI;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Configuration for the Microsoft Entra ID provider (Azure AD).
@@ -24,7 +25,7 @@ public class EntraIdConfig implements OidcProviderConfig
   private final String scopes;
   private final String claimUniqueId;
   private final String claimUsername;
-  private static final Logger _log = Logger.getLogger(OidcProviderConfig.class.getName());
+  private static final Logger _log = LogManager.getLogger(OidcProviderConfig.class.getName());
 
 
   /**

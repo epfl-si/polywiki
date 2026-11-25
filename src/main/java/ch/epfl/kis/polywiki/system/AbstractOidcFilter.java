@@ -31,7 +31,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.net.URI;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Abstract class for OIDC filters.
@@ -40,7 +41,7 @@ import org.apache.log4j.Logger;
  */
 public abstract class AbstractOidcFilter implements Filter
 {
-  private static final Logger _log = Logger.getLogger(AbstractOidcFilter.class.getName());
+  private static final Logger _log = LogManager.getLogger(AbstractOidcFilter.class.getName());
 
   // Session attribute keys (prefix will be added by getSessionAttributeName)
   private static final String SESSION_USER = ServletSecurityContext.SESSION_ATTRIBUTE_USER;

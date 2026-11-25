@@ -10,7 +10,8 @@ import ch.epfl.kis.polywiki.system.oidc.EntraIdConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderConfig;
 import com.nimbusds.openid.connect.sdk.claims.IDTokenClaimsSet;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Filter that handles OpenID Connect authentication with Microsoft Entra ID (Azure AD).
@@ -21,7 +22,7 @@ import org.apache.log4j.Logger;
  */
 public class EntraIdOidcFilter extends AbstractOidcFilter
 {
-  private static final Logger _log = Logger.getLogger(EntraIdOidcFilter.class);
+  private static final Logger _log = LogManager.getLogger(EntraIdOidcFilter.class);
   private final OidcProviderConfig config = new EntraIdConfig();
   private static final IdentityReconciliationService _reconciliationService = new IdentityReconciliationService();
 

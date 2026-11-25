@@ -18,7 +18,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.net.URI;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Helper class pour l'initiation du flow OIDC.
@@ -26,7 +27,7 @@ import org.apache.log4j.Logger;
  */
 public class OidcInitiateController
 {
-  private static final Logger _log = Logger.getLogger(OidcInitiateController.class);
+  private static final Logger _log = LogManager.getLogger(OidcInitiateController.class);
 
   /**
    * Retourne la configuration pour un provider donné.

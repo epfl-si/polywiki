@@ -12,7 +12,8 @@ import com.nimbusds.openid.connect.sdk.claims.IDTokenClaimsSet;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Factory to create OIDC users (EntraIdUser or EduIdUser)
@@ -20,7 +21,7 @@ import org.apache.log4j.Logger;
  */
 public class OidcUserFactory
 {
-  private static final Logger _log = Logger.getLogger(OidcUserFactory.class.getName());
+  private static final Logger _log = LogManager.getLogger(OidcUserFactory.class.getName());
 
   /**
    * Creates a user from OIDC claims and provider configuration.

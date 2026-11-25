@@ -11,7 +11,8 @@ import com.appilis.core.service.*;
 import com.appilis.core.system.*;
 
 import java.util.*;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Service for reconciling user identities during migration from Tequila to EntraID/EduID.
@@ -23,7 +24,7 @@ import org.apache.log4j.Logger;
  */
 public class IdentityReconciliationService extends BusinessObjectService
 {
-  private static final Logger _log = Logger.getLogger(IdentityReconciliationService.class.getName());
+  private static final Logger _log = LogManager.getLogger(IdentityReconciliationService.class.getName());
   
   private static final IObjectRoleService _objectRoleService = Factory.get(DatastoreObjectRoleService.class);
   

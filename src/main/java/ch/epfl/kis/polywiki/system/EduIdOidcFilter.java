@@ -10,7 +10,8 @@ import ch.epfl.kis.polywiki.system.oidc.EduIdConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderConfig;
 import com.nimbusds.openid.connect.sdk.claims.IDTokenClaimsSet;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Filter that handles OpenID Connect authentication with edu-ID (Switch).
@@ -21,7 +22,7 @@ import org.apache.log4j.Logger;
  */
 public class EduIdOidcFilter extends AbstractOidcFilter
 {
-  private static final Logger _log = Logger.getLogger(EduIdOidcFilter.class);
+  private static final Logger _log = LogManager.getLogger(EduIdOidcFilter.class);
   private final OidcProviderConfig config = new EduIdConfig();
   private static final IdentityReconciliationService _reconciliationService = new IdentityReconciliationService();
 

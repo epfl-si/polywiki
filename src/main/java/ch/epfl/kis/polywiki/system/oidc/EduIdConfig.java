@@ -7,7 +7,8 @@ package ch.epfl.kis.polywiki.system.oidc;
 import com.appilis.core.system.Config;
 
 import java.net.URI;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Configuration for the edu-ID provider (Switch).
@@ -15,7 +16,7 @@ import org.apache.log4j.Logger;
  */
 public class EduIdConfig implements OidcProviderConfig
 {
-  private static final Logger _log = Logger.getLogger(EduIdConfig.class.getName());
+  private static final Logger _log = LogManager.getLogger(EduIdConfig.class.getName());
   
   private final String clientId;
   private final String clientSecret;
