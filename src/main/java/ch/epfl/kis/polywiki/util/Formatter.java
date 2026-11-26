@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.util;
 import ch.epfl.kis.polywiki.model.Comment;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.model.file.*;
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 import org.apache.commons.lang.*;

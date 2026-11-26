@@ -1,0 +1,18 @@
+/*
+ * (c) All rights reserved. ECOLE POLYTECHNIQUE FEDERALE DE LAUSANNE, Switzerland, VPSI, 2026
+ */
+
+package ch.epfl.kis.polywiki.system.mvc.controller;
+
+/**
+ * Serves <code>/robots.txt</code> straight from the views (phase 1 of the
+ * Appilis ejection: faithful port of
+ * com.appilis.core.mvc.controller.RobotsController).
+ */
+public class RobotsController extends PublicController {
+
+  @Override
+  public String getView() throws Exception {
+    return this.skip();
+  }
+}

@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.system.mvc;
 
-import com.appilis.core.mvc.controller.Controller;
+import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.servlet.HandlerExecutionChain;
 import org.springframework.web.servlet.HandlerMapping;

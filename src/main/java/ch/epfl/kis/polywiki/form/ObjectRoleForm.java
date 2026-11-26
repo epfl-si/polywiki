@@ -8,7 +8,7 @@ import ch.epfl.kis.polywiki.model.Group;
 import ch.epfl.kis.polywiki.service.SecurityService;
 import com.appilis.core.form.*;
 import com.appilis.core.form.field.*;
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import com.appilis.core.role.*;
 
 import jakarta.servlet.jsp.*;

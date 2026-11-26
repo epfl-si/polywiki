@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.mvc.pageArchive;
 
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import com.appilis.core.system.*;
 
 /**

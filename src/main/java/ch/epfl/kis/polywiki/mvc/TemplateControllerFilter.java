@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.mvc;
 
 import ch.epfl.kis.polywiki.model.*;
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 
 /**
  * ControllerFilter for setting the correct wiki template.

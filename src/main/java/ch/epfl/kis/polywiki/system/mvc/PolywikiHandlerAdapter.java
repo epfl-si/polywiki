@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.system.mvc;
 
 import ch.epfl.kis.polywiki.system.MvcConfig;
-import com.appilis.core.mvc.controller.Controller;
+import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
 import com.appilis.core.system.Config;
 import com.appilis.core.system.Message;
 import ch.epfl.kis.polywiki.util.Check;

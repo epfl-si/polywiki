@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.system.mvc;
 
-import com.appilis.core.mvc.controller.Controller;
+import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
 
 import java.util.Map;
 import java.util.regex.Pattern;

@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.mvc.auth;
 
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 
 /**
  * Controller that displays the authentication provider selection page.

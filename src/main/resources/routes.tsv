@@ -65,8 +65,8 @@ path	class	viewBase	menu	template	service	validator	objectClass	objectType	succe
 ^/public/export/rss/(.*)	ch.epfl.kis.polywiki.mvc.page.PageRssController	page/rss															
 # Controllers that live in libs/appilis-latest.jar (metadata transcribed
 # from their @ControllerMeta annotations, which stay in the jar).
-^/$	com.appilis.core.mvc.app.BaseIndexController	page															
-/noindex/locale.go	com.appilis.core.mvc.app.BaseLocaleController																
-/noindex/logout.go	com.appilis.core.mvc.app.BaseLogoutController	user/logout									common.logout						
-^/static/.*	com.appilis.core.mvc.controller.StaticController																
-/robots.txt	com.appilis.core.mvc.controller.RobotsController																
+^/$	ch.epfl.kis.polywiki.system.mvc.app.BaseIndexController	page															
+/noindex/locale.go	ch.epfl.kis.polywiki.system.mvc.app.BaseLocaleController																
+/noindex/logout.go	ch.epfl.kis.polywiki.system.mvc.app.BaseLogoutController	user/logout									common.logout						
+^/static/.*	ch.epfl.kis.polywiki.system.mvc.controller.StaticController																
+/robots.txt	ch.epfl.kis.polywiki.system.mvc.controller.RobotsController																

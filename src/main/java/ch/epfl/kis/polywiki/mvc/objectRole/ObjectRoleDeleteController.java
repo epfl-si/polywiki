@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.mvc.objectRole;
 
 import ch.epfl.kis.polywiki.service.*;
 import com.appilis.core.model.*;
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import com.appilis.core.role.*;
 import com.appilis.core.role.impl.datastore.*;
 import com.appilis.core.system.*;

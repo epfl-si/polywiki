@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.mvc.auth;
 
 import ch.epfl.kis.polywiki.system.oidc.*;
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 
 /**
  * Controller to initiate the Entra ID OpenID Connect authentication flow.

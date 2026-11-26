@@ -6,9 +6,9 @@ package ch.epfl.kis.polywiki.system.mvc;
 
 import ch.epfl.kis.polywiki.mvc.file.FileGetController;
 import ch.epfl.kis.polywiki.mvc.page.PageViewController;
-import com.appilis.core.mvc.controller.Controller;
-import com.appilis.core.mvc.controller.Page404Controller;
-import com.appilis.core.mvc.controller.Page500Controller;
+import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
+import ch.epfl.kis.polywiki.system.mvc.controller.Page404Controller;
+import ch.epfl.kis.polywiki.system.mvc.controller.Page500Controller;
 import com.appilis.core.service.ServiceMeta;
 import com.appilis.core.service.app.AnnotationService;
 import org.slf4j.Logger;

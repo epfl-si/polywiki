@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.mvc;
 
-import com.appilis.core.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.mvc.controller.*;
 
 /**
  * ContactController
