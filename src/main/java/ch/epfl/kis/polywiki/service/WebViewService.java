@@ -9,7 +9,7 @@ import ch.epfl.kis.polywiki.util.Formatter;
 import com.appilis.core.mvc.controller.*;
 import com.appilis.core.role.*;
 import com.appilis.core.system.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 import org.apache.commons.lang.*;
 
 import jakarta.servlet.http.*;

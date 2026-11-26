@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.mvc;
 
 import ch.epfl.kis.polywiki.system.*;
 import com.appilis.core.mvc.controller.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 
 /**
  * Controller that simply redirects the user to the given url. This is used

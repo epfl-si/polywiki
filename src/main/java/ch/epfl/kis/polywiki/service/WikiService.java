@@ -11,7 +11,7 @@ import ch.epfl.kis.polywiki.validator.*;
 import com.appilis.core.role.*;
 import com.appilis.core.service.*;
 import com.appilis.core.system.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 
 import java.io.*;
 import java.util.*;

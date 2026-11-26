@@ -211,4 +211,14 @@ dependencies {
     // Tomcat: no Spring Boot, no auto-configuration.
     // https://mvnrepository.com/artifact/org.springframework/spring-webmvc
     implementation 'org.springframework:spring-webmvc:6.2.19'
+    // https://mvnrepository.com/artifact/org.hibernate.validator/hibernate-validator
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.6.Final'
+    // https://mvnrepository.com/artifact/org.glassfish.expressly/expressly
+    implementation 'org.glassfish.expressly:expressly:5.0.0'
+    // Successor of the EOL commons-lang 2.6 (which the binary Appilis jar
+    // requires): HTML escaping in ch.epfl.kis.polywiki.util.Params and text
+    // helpers for the phase 1+ controller base. commons-lang 2.6 stays until
+    // phase 6 (Appilis bytecode links it directly).
+    // https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
 }

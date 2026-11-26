@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.model.file;
 
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 
 /**
  * BaseAppFile

@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.util;
 
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 import org.owasp.validator.html.*;
 import org.slf4j.*;
 

@@ -9,7 +9,7 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.validator.*;
 import com.appilis.core.mvc.controller.*;
 import com.appilis.core.role.impl.datastore.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 
 /**
  * ObjectRoleInsertController

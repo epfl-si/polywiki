@@ -8,7 +8,7 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.model.file.*;
 import ch.epfl.kis.polywiki.system.*;
 import com.appilis.core.system.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 
 import jakarta.servlet.http.*;
 import jakarta.servlet.jsp.*;

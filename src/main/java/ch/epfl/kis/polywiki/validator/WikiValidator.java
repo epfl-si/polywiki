@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.validator;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import com.appilis.core.system.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 import com.appilis.core.validator.*;
 
 import java.util.*;
