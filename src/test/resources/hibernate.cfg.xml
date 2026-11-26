@@ -44,6 +44,9 @@
     <!-- echo all executed SQL to stdout -->
     <property name="show_sql">false</property>
 
+    <!-- GHSA-j8jw-g6fq-mp7h / CVE-2020-25638: keep SQL comments off. -->
+    <property name="hibernate.use_sql_comments">false</property>
+
     <!-- Mapping files -->
     <mapping resource="./hibernate/comment.hbm.xml"/>
     <mapping resource="./hibernate/deletedPage.hbm.xml"/>
