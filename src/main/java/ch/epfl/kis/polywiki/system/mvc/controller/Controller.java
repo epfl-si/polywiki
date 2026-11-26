@@ -14,7 +14,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import com.appilis.core.datastore.IDatastoreService;
-import com.appilis.core.model.UserOwnedObject;
+import ch.epfl.kis.polywiki.model.UserOwnedObject;
 import com.appilis.core.model.app.BaseUser;
 import com.appilis.core.mvc.controller.ControllerMeta;
 import com.appilis.core.service.ServiceMeta;
@@ -24,7 +24,7 @@ import com.appilis.core.service.app.PermService;
 import com.appilis.core.service.app.QuotaService;
 import com.appilis.core.system.ApplicationResources;
 import com.appilis.core.system.Config;
-import com.appilis.core.system.Factory;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.Message;
 import com.appilis.core.validator.Validator;
 

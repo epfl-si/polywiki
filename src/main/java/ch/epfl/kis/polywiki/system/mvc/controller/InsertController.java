@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import com.appilis.core.service.ServiceMeta;
-import com.appilis.core.system.Factory;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.validator.Validator;
 
 import ch.epfl.kis.polywiki.util.HttpUtil;

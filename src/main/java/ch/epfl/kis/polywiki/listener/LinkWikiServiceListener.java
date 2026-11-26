@@ -6,10 +6,10 @@ package ch.epfl.kis.polywiki.listener;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.role.*;
-import com.appilis.core.role.impl.datastore.*;
-import com.appilis.core.service.*;
-import com.appilis.core.service.app.*;
+import ch.epfl.kis.polywiki.role.IObjectRoleService;
+import ch.epfl.kis.polywiki.role.ObjectRole;
+import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.io.*;

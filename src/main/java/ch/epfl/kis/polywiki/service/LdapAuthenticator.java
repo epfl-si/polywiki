@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.service;
 
 import ch.epfl.kis.polywiki.model.*;
-import com.appilis.core.system.Factory;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.novell.ldap.*;
 import org.slf4j.*;
 

@@ -8,8 +8,9 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
-import com.appilis.core.role.*;
-import com.appilis.core.role.impl.datastore.*;
+import ch.epfl.kis.polywiki.role.IObjectRoleService;
+import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 

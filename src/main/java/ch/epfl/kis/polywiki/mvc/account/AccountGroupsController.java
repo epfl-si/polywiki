@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.mvc.account;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
-import com.appilis.core.system.Factory;
+import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.util.*;

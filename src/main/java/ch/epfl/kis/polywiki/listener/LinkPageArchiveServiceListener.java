@@ -6,8 +6,6 @@ package ch.epfl.kis.polywiki.listener;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.service.*;
-import com.appilis.core.service.app.*;
 
 /**
  * LinkPageArchiveServiceListener

@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.system.oidc;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.system.Factory;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.nimbusds.openid.connect.sdk.claims.IDTokenClaimsSet;
 
 import java.util.ArrayList;

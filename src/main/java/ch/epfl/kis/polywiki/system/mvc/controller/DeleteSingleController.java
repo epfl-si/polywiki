@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.system.mvc.controller;
 
-import com.appilis.core.system.Factory;
+import ch.epfl.kis.polywiki.system.Factory;
 
 import ch.epfl.kis.polywiki.util.JspUtil;
 

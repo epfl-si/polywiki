@@ -9,6 +9,7 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.util.Formatter;
 import ch.epfl.kis.polywiki.validator.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 import com.appilis.core.validator.*;
 

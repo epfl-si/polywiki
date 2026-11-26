@@ -5,9 +5,11 @@
 package ch.epfl.kis.polywiki.service;
 
 import ch.epfl.kis.polywiki.model.*;
-import com.appilis.core.role.*;
-import com.appilis.core.role.impl.datastore.*;
+import ch.epfl.kis.polywiki.role.IObjectRoleService;
+import ch.epfl.kis.polywiki.role.ObjectRole;
+import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 import com.appilis.core.service.*;
+import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
