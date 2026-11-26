@@ -7,13 +7,13 @@
 
     <!-- ApplicationListener that will initialize the application -->
     <listener>
-        <listener-class>com.appilis.core.system.ApplicationListener</listener-class>
+        <listener-class>ch.epfl.kis.polywiki.system.ApplicationListener</listener-class>
     </listener>
 
     <!-- SecurityContextFilter -->
     <filter>
         <filter-name>SecurityContextFilter</filter-name>
-        <filter-class>com.appilis.core.security.SecurityContextFilter</filter-class>
+        <filter-class>ch.epfl.kis.polywiki.security.SecurityContextFilter</filter-class>
     </filter>
 
     <filter-mapping>

@@ -11,7 +11,7 @@ import com.appilis.core.role.IRoleService;
 import ch.epfl.kis.polywiki.role.IObjectRoleService;
 import ch.epfl.kis.polywiki.role.ObjectRole;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
-import com.appilis.core.security.*;
+import ch.epfl.kis.polywiki.security.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;

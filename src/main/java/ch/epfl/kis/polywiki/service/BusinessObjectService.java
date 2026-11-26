@@ -10,7 +10,6 @@ import java.util.List;
 import com.appilis.core.cache.ICacheService;
 import com.appilis.core.datastore.IDatastoreService;
 import com.appilis.core.service.app.AnnotationService;
-import com.appilis.core.service.app.BaseSecurityService;
 
 import ch.epfl.kis.polywiki.system.Factory;
 
@@ -19,8 +18,8 @@ import ch.epfl.kis.polywiki.system.Factory;
  * faithful port of com.appilis.core.service.BusinessObjectService. Living in
  * the service package means every polywiki service rebases onto it without any
  * source change (same-package classes win over wildcard imports). The
- * {@link com.appilis.core.service.ServiceMeta} annotation and the security
- * service stay on the jar until phases 2-3.
+ * {@link com.appilis.core.service.ServiceMeta} annotation stays on the jar
+ * until Phase 4; the security service moved to this package in Phase 3.
  */
 public abstract class BusinessObjectService {
 

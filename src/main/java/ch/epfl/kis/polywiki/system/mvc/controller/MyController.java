@@ -6,8 +6,8 @@ package ch.epfl.kis.polywiki.system.mvc.controller;
 
 import java.util.List;
 
-import com.appilis.core.model.app.BaseUser;
-import com.appilis.core.service.app.BaseSecurityService;
+import ch.epfl.kis.polywiki.model.BaseUser;
+import ch.epfl.kis.polywiki.service.BaseSecurityService;
 
 /**
  * A {@link ListController} restricted to the objects owned by the logged-in

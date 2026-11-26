@@ -15,13 +15,13 @@ import java.util.Map;
 
 import com.appilis.core.datastore.IDatastoreService;
 import ch.epfl.kis.polywiki.model.UserOwnedObject;
-import com.appilis.core.model.app.BaseUser;
+import ch.epfl.kis.polywiki.model.BaseUser;
 import com.appilis.core.mvc.controller.ControllerMeta;
 import com.appilis.core.service.ServiceMeta;
 import com.appilis.core.service.app.AnnotationService;
-import com.appilis.core.service.app.BaseSecurityService;
-import com.appilis.core.service.app.PermService;
-import com.appilis.core.service.app.QuotaService;
+import ch.epfl.kis.polywiki.service.BaseSecurityService;
+import ch.epfl.kis.polywiki.service.PermService;
+import ch.epfl.kis.polywiki.service.QuotaService;
 import com.appilis.core.system.ApplicationResources;
 import com.appilis.core.system.Config;
 import ch.epfl.kis.polywiki.system.Factory;

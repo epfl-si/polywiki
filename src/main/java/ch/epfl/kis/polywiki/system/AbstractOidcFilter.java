@@ -5,8 +5,8 @@
 package ch.epfl.kis.polywiki.system;
 
 import ch.epfl.kis.polywiki.model.User;
+import ch.epfl.kis.polywiki.security.ServletSecurityContext;
 import ch.epfl.kis.polywiki.system.oidc.*;
-import com.appilis.core.security.ServletSecurityContext;
 import com.nimbusds.jwt.JWT;
 import com.nimbusds.jose.JWSAlgorithm;
 import com.nimbusds.jose.jwk.source.JWKSource;

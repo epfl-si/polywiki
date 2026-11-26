@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.system.mvc.app;
 
 import java.security.Principal;
 
-import com.appilis.core.service.app.BaseSecurityService;
+import ch.epfl.kis.polywiki.service.BaseSecurityService;
 
 import ch.epfl.kis.polywiki.system.mvc.controller.PublicController;
 
