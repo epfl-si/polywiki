@@ -32,4 +32,10 @@ public class WikiDirectoryListController extends ListController
   {
     return _wikiService.countPublicWikis();
   }
+
+  @Override
+  protected String getSortDefault()
+  {
+    return "label";
+  }
 }

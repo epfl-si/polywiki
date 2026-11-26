@@ -42,4 +42,10 @@ public class WikiDirectorySearchController extends ListController
 
     return _wikiService.countByKeyword(keyword);
   }
+
+  @Override
+  protected String getSortDefault()
+  {
+    return "label";
+  }
 }

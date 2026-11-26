@@ -38,6 +38,12 @@ public class ObjectRoleListController extends ListController
   }
 
   @Override
+  protected String getSortDefault()
+  {
+    return "principalLabel";
+  }
+
+  @Override
   protected long count() throws Exception
   {
     BusinessObject businessObject = (BusinessObject) getAttribute("objectRoleBusinessObject");
