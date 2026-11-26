@@ -11,10 +11,7 @@ import com.appilis.core.mvc.controller.*;
  * Controller to initiate the Entra ID OpenID Connect authentication flow.
  * This controller is called from the authentication provider selection page.
  */
-@ControllerMeta
-    (
-        path = "/auth/entraid/initiate"
-    )
+
 public class EntraIdInitiateController extends PublicController
 {
   @Override

@@ -12,10 +12,7 @@ import com.appilis.core.system.*;
 /**
  * MaskedWikiInsertController
  */
-@ControllerMeta
-    (
-        path = "/private/maskedWiki/insert.go"
-    )
+
 public class MaskedWikiInsertController extends PrivateNoTokenController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);

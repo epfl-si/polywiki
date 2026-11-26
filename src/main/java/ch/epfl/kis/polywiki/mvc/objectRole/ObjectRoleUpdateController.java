@@ -13,20 +13,7 @@ import com.appilis.core.role.impl.datastore.*;
 /**
  * ObjectRoleUpdateController
  */
-@ControllerMeta
-    (
-        service = DatastoreObjectRoleService.class,
-        validator = ObjectRoleValidator.class,
-        success = "/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-        navigation =
-            {
-                "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go",
-                "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}",
-                "objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-                "common.update"
-            },
-        title = "objectRole.manage.short"
-    )
+
 public class ObjectRoleUpdateController extends UpdateController
 {
   @Override

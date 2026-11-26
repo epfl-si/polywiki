@@ -1,0 +1,72 @@
+# Route registry - single source of truth for URI dispatch.
+# Generated from the former @ControllerMeta annotations (see git history)
+# and extended by hand for the controllers that live in libs/appilis-latest.jar.
+# Columns (TAB-separated, empty = Appilis default):
+# path	class	viewBase	menu	template	service	validator	objectClass	objectType	success	title	navigation	perm	tokenCheck	useMultipleTokens	hasPreview	mobileSupport	quota
+path	class	viewBase	menu	template	service	validator	objectClass	objectType	success	title	navigation	perm	tokenCheck	useMultipleTokens	hasPreview	mobileSupport	quota
+	ch.epfl.kis.polywiki.mvc.pageArchive.PageArchiveByPageController		wikiSidebar		ch.epfl.kis.polywiki.service.PageArchiveService												
+	ch.epfl.kis.polywiki.mvc.pageArchive.PageArchiveViewController		wikiSidebar		ch.epfl.kis.polywiki.service.PageArchiveService												
+	ch.epfl.kis.polywiki.mvc.page.PageDeleteController				ch.epfl.kis.polywiki.service.PageService						${wiki.label}:${wiki.absoluteUrl}|${page.title}:${page.absoluteUrl}|common.delete						
+	ch.epfl.kis.polywiki.mvc.page.PageInsertController		wikiSidebar		ch.epfl.kis.polywiki.service.PageService						${wiki.label}:${wiki.absoluteUrl}|page.insert			true			
+	ch.epfl.kis.polywiki.mvc.page.PageUpdateController		wikiSidebar		ch.epfl.kis.polywiki.service.PageService						${wiki.label}:${wiki.absoluteUrl}|common.update			true			
+	ch.epfl.kis.polywiki.mvc.comment.CommentInsertController		wikiSidebar		ch.epfl.kis.polywiki.service.CommentService				/public/comment/list.go?pageId=${page.id}	comment.insert.new	${wiki.label}:${wiki.absoluteUrl}|${page.title}:${page.absoluteUrl}|comment.plural						
+	ch.epfl.kis.polywiki.mvc.deletedPage.DeletedPageListController							deletedPage			wiki.my:/private/wiki/my.go|${wiki.label}:/private/wiki/manage.go?id=${wiki.id}|deletedPage.list						
+	ch.epfl.kis.polywiki.mvc.deletedPage.DeletedPageViewController							deletedPage		${a6Object.title}	wiki.my:/private/wiki/my.go|${wiki.label}:/private/wiki/manage.go?id=${wiki.id}|deletedPage.plural:/private/deletedPage/list.go?wikiId=${wiki.id}|${a6Object.title}						
+	ch.epfl.kis.polywiki.mvc.wiki.WikiDeleteController				ch.epfl.kis.polywiki.service.WikiService				/private/wiki/my.go		wiki.my:/private/wiki/my.go|${a6Object.label}:/private/wiki/manage.go?id=${a6Object.id}|common.delete						
+	ch.epfl.kis.polywiki.mvc.wiki.WikiInsertController				ch.epfl.kis.polywiki.service.WikiService				/private/wiki/manage.go?id=${a6Object.id}								
+	ch.epfl.kis.polywiki.mvc.wiki.WikiMyController				ch.epfl.kis.polywiki.service.WikiService												
+	ch.epfl.kis.polywiki.mvc.wiki.WikiUpdateController				ch.epfl.kis.polywiki.service.WikiService				/private/wiki/manage.go?id=${a6Object.id}								
+	ch.epfl.kis.polywiki.mvc.objectRole.ObjectRoleDeleteController				com.appilis.core.role.impl.datastore.DatastoreObjectRoleService				/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}	${objectRoleBusinessObject.name}	${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go|${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}|objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}|common.delete						
+	ch.epfl.kis.polywiki.mvc.objectRole.ObjectRoleInsertController				com.appilis.core.role.impl.datastore.DatastoreObjectRoleService	ch.epfl.kis.polywiki.validator.ObjectRoleValidator			/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}	objectRole.insert	${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go|${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}|objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}|objectRole.insert						
+	ch.epfl.kis.polywiki.mvc.objectRole.ObjectRoleListController				com.appilis.core.role.impl.datastore.DatastoreObjectRoleService					objectRole.manage.short	${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go|${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}|objectRole.manage						
+	ch.epfl.kis.polywiki.mvc.objectRole.ObjectRoleUpdateController				com.appilis.core.role.impl.datastore.DatastoreObjectRoleService	ch.epfl.kis.polywiki.validator.ObjectRoleValidator			/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}	objectRole.manage.short	${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go|${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}|objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}|common.update						
+/auth/eduid/initiate	ch.epfl.kis.polywiki.mvc.auth.EduIdInitiateController																
+/auth/entraid/initiate	ch.epfl.kis.polywiki.mvc.auth.EntraIdInitiateController																
+/auth/select-provider.go	ch.epfl.kis.polywiki.mvc.auth.AuthProviderSelectionController	auth/selectProvider															
+/private/account/groups.go	ch.epfl.kis.polywiki.mvc.account.AccountGroupsController	account								common.account.myGroups	wiki.my:/private/wiki/my.go|common.account.myGroups						
+/private/comment/delete.go	ch.epfl.kis.polywiki.mvc.comment.CommentDeleteController																
+/private/deletedPage/restore.go	ch.epfl.kis.polywiki.mvc.deletedPage.DeletedPageRestoreController	deletedPage/restore						deletedPage		page.restore	wiki.my:/private/wiki/my.go|${wiki.label}:/private/wiki/manage.go?id=${wiki.id}|deletedPage.list:/private/deletedPage/list.go?wikiId=${wiki.id}|page.restore						
+/private/file/copy.go	ch.epfl.kis.polywiki.mvc.file.FileCopyController	file/copy									${wiki.label}:${wiki.absoluteUrl}|file.plural						
+/private/file/createDirectory.go	ch.epfl.kis.polywiki.mvc.file.FileCreateDirectoryController																
+/private/file/delete.go	ch.epfl.kis.polywiki.mvc.file.FileDeleteController																
+/private/file/dispatcher.go	ch.epfl.kis.polywiki.mvc.file.FileDispatcherController																
+/private/file/list.go	ch.epfl.kis.polywiki.mvc.file.FileListController	file/list									${wiki.label}:${wiki.absoluteUrl}|file.plural						
+/private/file/move.go	ch.epfl.kis.polywiki.mvc.file.FileMoveController	file/move									${wiki.label}:${wiki.absoluteUrl}|file.plural						
+/private/file/rename.go	ch.epfl.kis.polywiki.mvc.file.FileRenameController	file/rename									${wiki.label}:${wiki.absoluteUrl}|file.plural						
+/private/file/upload.go	ch.epfl.kis.polywiki.mvc.file.FileUploadController																
+/private/maskedWiki/delete.go	ch.epfl.kis.polywiki.mvc.maskedWiki.MaskedWikiDeleteController							maskedWiki									
+/private/maskedWiki/insert.go	ch.epfl.kis.polywiki.mvc.maskedWiki.MaskedWikiInsertController																
+/private/maskedWiki/list.go	ch.epfl.kis.polywiki.mvc.maskedWiki.MaskedWikiListController							maskedWiki			wiki.my:/private/wiki/my.go|maskedWiki.plural						
+/private/objectRole/group/search.go	ch.epfl.kis.polywiki.mvc.objectRole.group.ObjectRoleGroupSearchController	objectRole/group/search								objectRole.group.insert	${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go|${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}|objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}|objectRole.group.insert						
+/private/objectRole/group/select.go	ch.epfl.kis.polywiki.mvc.objectRole.group.ObjectRoleGroupSelectController	objectRole/group/select								objectRole.group.insert	${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go|${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}|objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}|objectRole.group.insert						
+/private/page/clean.go	ch.epfl.kis.polywiki.mvc.page.PageCleanController	page/clean															
+/private/page/search/byUser.go	ch.epfl.kis.polywiki.mvc.page.PageSearchByUserController	page/search/byUser								wiki.my.search	wiki.my:/private/wiki/my.go|wiki.my.search						
+/private/page/sitemap.go	ch.epfl.kis.polywiki.mvc.page.PageSitemapController	page/sitemap															
+/private/pageArchive/byWiki.go	ch.epfl.kis.polywiki.mvc.pageArchive.PageArchiveByWikiController	pageArchive/byWiki	wikiSidebar		ch.epfl.kis.polywiki.service.PageArchiveService												
+/private/pageArchive/diff.go	ch.epfl.kis.polywiki.mvc.pageArchive.PageArchiveDiffController	pageArchive/diff	wikiSidebar		ch.epfl.kis.polywiki.service.PageArchiveService												
+/private/pageArchive/revert.go	ch.epfl.kis.polywiki.mvc.pageArchive.PageArchiveRevertController	pageArchive/revert			ch.epfl.kis.polywiki.service.PageArchiveService				/private/pageArchive/list.go?id=${page.id}								
+/private/url.go	ch.epfl.kis.polywiki.mvc.PrivateUrlController																
+/private/wiki/access.go	ch.epfl.kis.polywiki.mvc.wiki.WikiAccessController	wiki/access								wiki.access.list	wiki.my:/private/wiki/my.go|wiki.access.list						
+/private/wiki/advanced.go	ch.epfl.kis.polywiki.mvc.wiki.WikiAdvancedController	wiki/advanced			ch.epfl.kis.polywiki.service.WikiService	ch.epfl.kis.polywiki.validator.WikiAdvancedValidator			/private/wiki/manage.go?id=${a6Object.id}	wiki.advancedOptions	wiki.my:/private/wiki/my.go|${wiki.label}:/private/wiki/manage.go?id=${wiki.id}|wiki.advancedOptions						
+/private/wiki/manage.go	ch.epfl.kis.polywiki.mvc.wiki.WikiManageController	wiki/manage															
+/public/comment/list.go	ch.epfl.kis.polywiki.mvc.comment.CommentListController		wikiSidebar					comment			${wiki.label}:${wiki.absoluteUrl}|${page.title}:${page.absoluteUrl}|comment.plural						
+/public/contact.go	ch.epfl.kis.polywiki.mvc.ContactController	locale								common.contact	common.contact						
+/public/failover.go	ch.epfl.kis.polywiki.mvc.FailoverController	page															
+/public/page/print.go	ch.epfl.kis.polywiki.mvc.page.PagePrintController	page/print															
+/public/page/view.go	ch.epfl.kis.polywiki.mvc.page.PageViewController	page/view	wikiSidebar														
+/public/search.go	ch.epfl.kis.polywiki.mvc.page.PageSearchController	page/search	wikiSidebar								${wiki.label}:${wiki.absoluteUrl}|common.search						
+/public/subscription/confirm.go	ch.epfl.kis.polywiki.mvc.subscription.SubscriptionConfirmController	subscription/confirm															
+/public/subscription/submit.go	ch.epfl.kis.polywiki.mvc.subscription.SubscriptionSubmitController	subscription/submit			ch.epfl.kis.polywiki.service.SubscriptionService					subscription.insert	${wiki.label}:${wiki.absoluteUrl}|${page.title}:${page.absoluteUrl}|subscription.insert						
+/public/subscription/unsubscribe.go	ch.epfl.kis.polywiki.mvc.subscription.SubscriptionUnsubscribeController	subscription/unsubscribe															
+/public/wiki/directory/list.go	ch.epfl.kis.polywiki.mvc.wiki.WikiDirectoryListController	wiki/directory/list			ch.epfl.kis.polywiki.service.WikiService					wiki.directory	wiki.directory						
+/public/wiki/directory/search.go	ch.epfl.kis.polywiki.mvc.wiki.WikiDirectorySearchController	wiki/directory/search			ch.epfl.kis.polywiki.service.WikiService					wiki.directory	wiki.directory:/public/wiki/directory/list.go|common.search						
+^/public/documents/.*	ch.epfl.kis.polywiki.mvc.file.FileGetController																
+^/public/export/html/page/(.*)	ch.epfl.kis.polywiki.mvc.page.PageHtmlExportController	page/export															
+^/public/export/rss/(.*)	ch.epfl.kis.polywiki.mvc.page.PageRssController	page/rss															
+# Controllers that live in libs/appilis-latest.jar (metadata transcribed
+# from their @ControllerMeta annotations, which stay in the jar).
+^/$	com.appilis.core.mvc.app.BaseIndexController	page															
+/noindex/locale.go	com.appilis.core.mvc.app.BaseLocaleController																
+/noindex/logout.go	com.appilis.core.mvc.app.BaseLogoutController	user/logout									common.logout						
+^/static/.*	com.appilis.core.mvc.controller.StaticController																
+/robots.txt	com.appilis.core.mvc.controller.RobotsController																

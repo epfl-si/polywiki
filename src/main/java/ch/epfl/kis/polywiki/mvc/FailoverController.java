@@ -9,11 +9,7 @@ import com.appilis.core.mvc.controller.*;
 /**
  * FailoverController
  */
-@ControllerMeta
-    (
-        path = "/public/failover.go",
-        viewBase = "page"
-    )
+
 public class FailoverController extends PublicController
 {
   // no securityCheck(), it's a public Controller

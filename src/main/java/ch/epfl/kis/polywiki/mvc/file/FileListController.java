@@ -19,16 +19,7 @@ import java.util.*;
 /**
  * FileListController
  */
-@ControllerMeta
-    (
-        path = "/private/file/list.go",
-        viewBase = "file/list",
-        navigation =
-            {
-                "${wiki.label}:${wiki.absoluteUrl}",
-                "file.plural"
-            }
-    )
+
 public class FileListController extends PrivateNoTokenController
 {
   private static final Logger _log = LoggerFactory.getLogger(FileListController.class);

@@ -13,11 +13,7 @@ import java.util.*;
 /**
  * PageArchiveByPageController
  */
-@ControllerMeta
-    (
-        service = PageArchiveService.class,
-        menu = "wikiSidebar"
-    )
+
 public class PageArchiveByPageController extends ListController
 {
   private static final PageArchiveService _pageArchiveService = Factory.get(PageArchiveService.class);

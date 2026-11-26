@@ -15,12 +15,7 @@ import java.util.*;
 /**
  * PageViewController
  */
-@ControllerMeta
-    (
-        path = "/public/page/view.go",
-        viewBase = "page/view",
-        menu = "wikiSidebar"
-    )
+
 public class PageViewController extends PublicController
 {
   // security check is in getView()

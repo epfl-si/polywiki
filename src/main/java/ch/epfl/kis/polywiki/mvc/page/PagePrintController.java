@@ -12,11 +12,7 @@ import com.appilis.core.system.*;
 /**
  * PagePrintController
  */
-@ControllerMeta
-    (
-        path = "/public/page/print.go",
-        viewBase = "page/print"
-    )
+
 public class PagePrintController extends PublicController
 {
   // security check is in getView()

@@ -14,19 +14,7 @@ import com.appilis.core.system.*;
 /**
  * ObjectRoleDeleteController
  */
-@ControllerMeta
-    (
-        service = DatastoreObjectRoleService.class,
-        success = "/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-        navigation =
-            {
-                "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go",
-                "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}",
-                "objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-                "common.delete"
-            },
-        title = "${objectRoleBusinessObject.name}"
-    )
+
 public class ObjectRoleDeleteController extends DeleteWithoutConfirmationController
 {
   private static final IObjectRoleService _objectRoleService = Factory.get(DatastoreObjectRoleService.class);

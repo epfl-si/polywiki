@@ -11,10 +11,7 @@ import java.util.*;
 /**
  * FileDispatcherController
  */
-@ControllerMeta
-    (
-        path = "/private/file/dispatcher.go"
-    )
+
 public class FileDispatcherController extends PrivateNoTokenController
 {
   private static final Map<String, String> _actions = new HashMap<String, String>();

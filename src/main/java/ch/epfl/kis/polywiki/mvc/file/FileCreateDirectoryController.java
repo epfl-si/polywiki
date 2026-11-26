@@ -13,10 +13,7 @@ import com.appilis.core.util.*;
 /**
  * FileCreateDirectoryController
  */
-@ControllerMeta
-    (
-        path = "/private/file/createDirectory.go"
-    )
+
 public class FileCreateDirectoryController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

@@ -15,17 +15,7 @@ import java.util.*;
 /**
  * PageSearchByUserController
  */
-@ControllerMeta
-    (
-        path = "/private/page/search/byUser.go",
-        viewBase = "page/search/byUser",
-        navigation =
-            {
-                "wiki.my:/private/wiki/my.go",
-                "wiki.my.search"
-            },
-        title = "wiki.my.search"
-    )
+
 public class PageSearchByUserController extends ListController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

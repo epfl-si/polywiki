@@ -12,17 +12,7 @@ import com.appilis.core.system.*;
 /**
  * WikiDeleteController
  */
-@ControllerMeta
-    (
-        service = WikiService.class,
-        success = "/private/wiki/my.go",
-        navigation =
-            {
-                "wiki.my:/private/wiki/my.go",
-                "${a6Object.label}:/private/wiki/manage.go?id=${a6Object.id}",
-                "common.delete"
-            }
-    )
+
 public class WikiDeleteController extends DeleteSingleController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);

@@ -18,10 +18,7 @@ import java.util.*;
 /**
  * FileGetController
  */
-@ControllerMeta
-    (
-        path = "^/public/documents/.*"
-    )
+
 public class FileGetController extends PublicController
 {
   // security check is in getView() method

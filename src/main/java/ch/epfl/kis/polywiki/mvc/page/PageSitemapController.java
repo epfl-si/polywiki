@@ -14,11 +14,7 @@ import java.util.*;
 /**
  * PageSitemapController
  */
-@ControllerMeta
-    (
-        path = "/private/page/sitemap.go",
-        viewBase = "page/sitemap"
-    )
+
 public class PageSitemapController extends PrivateNoTokenController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

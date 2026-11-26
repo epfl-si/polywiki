@@ -13,21 +13,7 @@ import com.appilis.core.system.*;
 /**
  * WikiAdvancedController
  */
-@ControllerMeta
-    (
-        service = WikiService.class,
-        path = "/private/wiki/advanced.go",
-        viewBase = "wiki/advanced",
-        validator = WikiAdvancedValidator.class,
-        title = "wiki.advancedOptions",
-        success = "/private/wiki/manage.go?id=${a6Object.id}",
-        navigation =
-            {
-            "wiki.my:/private/wiki/my.go",
-            "${wiki.label}:/private/wiki/manage.go?id=${wiki.id}",
-            "wiki.advancedOptions"}
 
-    )
 public class WikiAdvancedController extends UpdateController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);

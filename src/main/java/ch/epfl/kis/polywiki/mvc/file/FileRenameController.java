@@ -16,15 +16,7 @@ import java.util.*;
 /**
  * FileRenameController
  */
-@ControllerMeta
-    (
-        path = "/private/file/rename.go",
-        viewBase = "file/rename",
-        navigation = {
-            "${wiki.label}:${wiki.absoluteUrl}",
-            "file.plural"
-        }
-    )
+
 public class FileRenameController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

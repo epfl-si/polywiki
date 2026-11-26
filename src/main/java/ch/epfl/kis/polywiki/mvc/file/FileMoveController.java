@@ -16,15 +16,7 @@ import java.util.*;
 /**
  * FileMoveController
  */
-@ControllerMeta
-    (
-        path = "/private/file/move.go",
-        viewBase = "file/move",
-        navigation = {
-            "${wiki.label}:${wiki.absoluteUrl}",
-            "file.plural"
-        }
-    )
+
 public class FileMoveController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

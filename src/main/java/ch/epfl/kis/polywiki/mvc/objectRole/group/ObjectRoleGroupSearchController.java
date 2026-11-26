@@ -13,19 +13,7 @@ import java.util.*;
 /**
  * ObjectGroupSearchController
  */
-@ControllerMeta
-    (
-        path = "/private/objectRole/group/search.go",
-        viewBase = "objectRole/group/search",
-        navigation =
-            {
-                "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go",
-                "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}",
-                "objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-                "objectRole.group.insert"
-            },
-        title = "objectRole.group.insert"
-    )
+
 public class ObjectRoleGroupSearchController extends ListController
 {
   private static final LdapGroupService _ldapGroupService = LdapGroupService.instance();

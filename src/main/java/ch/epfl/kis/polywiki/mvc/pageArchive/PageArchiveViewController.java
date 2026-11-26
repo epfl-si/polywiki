@@ -11,11 +11,7 @@ import com.appilis.core.system.*;
 /**
  * PageArchiveViewController
  */
-@ControllerMeta
-    (
-        service = PageArchiveService.class,
-        menu = "wikiSidebar"
-    )
+
 public class PageArchiveViewController extends ViewController
 {
   private static final PageArchiveService _pageArchiveService = Factory.get(PageArchiveService.class);

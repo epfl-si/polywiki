@@ -14,10 +14,7 @@ import java.util.*;
 /**
  * WikiMyController
  */
-@ControllerMeta
-    (
-        service = WikiService.class
-    )
+
 public class WikiMyController extends MyController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);

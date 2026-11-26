@@ -16,15 +16,7 @@ import java.util.*;
 /**
  * PageInsertController
  */
-@ControllerMeta
-    (
-        service = PageService.class,
-        navigation = {
-            "${wiki.label}:${wiki.absoluteUrl}",
-            "page.insert"},
-        menu = "wikiSidebar",
-        useMultipleTokens = true
-    )
+
 public class PageInsertController extends InsertController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

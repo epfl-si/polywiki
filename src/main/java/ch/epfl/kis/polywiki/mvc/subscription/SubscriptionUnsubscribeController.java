@@ -12,11 +12,7 @@ import com.appilis.core.system.*;
 /**
  * SubscriptionUnsubscribeController
  */
-@ControllerMeta
-    (
-        path = "/public/subscription/unsubscribe.go",
-        viewBase = "subscription/unsubscribe"
-    )
+
 public class SubscriptionUnsubscribeController extends PublicController
 {
   // no securityCheck(), it's a public Controller

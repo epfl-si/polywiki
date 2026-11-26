@@ -12,13 +12,7 @@ import com.appilis.core.system.*;
 /**
  * PageArchiveDiffController
  */
-@ControllerMeta
-    (
-        service = PageArchiveService.class,
-        path = "/private/pageArchive/diff.go",
-        menu = "wikiSidebar",
-        viewBase = "pageArchive/diff"
-    )
+
 public class PageArchiveDiffController extends PrivateNoTokenController
 {
   private static final DiffService _diffService = Factory.get(DiffService.class);

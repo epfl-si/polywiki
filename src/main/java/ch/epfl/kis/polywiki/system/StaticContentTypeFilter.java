@@ -13,7 +13,7 @@ import java.io.IOException;
 /**
  * Filter to set correct Content-Type for static files (CSS, JS, etc.)
  * This ensures that static files are served with the correct MIME type
- * even when processed by the MvcFilter/StaticController.
+ * even when processed by the DispatcherServlet/StaticController skip.
  * Uses a response wrapper to prevent the Content-Type from being overwritten.
  */
 public class StaticContentTypeFilter implements Filter
@@ -37,7 +37,7 @@ public class StaticContentTypeFilter implements Filter
     final String contentType = determineContentType(requestURI);
 
     // If we have a Content-Type for this file, ensure it's set correctly
-    // This filter runs AFTER MvcFilter, so we can override any incorrect Content-Type
+    // This filter runs BEFORE the DispatcherServlet, so we can override any incorrect Content-Type
     if (contentType != null)
     {
       // Wrap the response to intercept and correct the Content-Type

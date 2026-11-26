@@ -12,11 +12,7 @@ import com.appilis.core.system.*;
 /**
  * WikiInsertController
  */
-@ControllerMeta
-    (
-        service = WikiService.class,
-        success = "/private/wiki/manage.go?id=${a6Object.id}"
-    )
+
 public class WikiInsertController extends InsertController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);

@@ -12,13 +12,7 @@ import com.appilis.core.system.*;
 /**
  * PageArchiveRevertController
  */
-@ControllerMeta
-    (
-        service = PageArchiveService.class,
-        viewBase = "pageArchive/revert",
-        path = "/private/pageArchive/revert.go",
-        success = "/private/pageArchive/list.go?id=${page.id}"
-    )
+
 public class PageArchiveRevertController extends DeleteSingleController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

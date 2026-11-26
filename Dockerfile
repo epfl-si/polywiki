@@ -11,6 +11,7 @@ ARG PROJ=/home/gradle/project
 #     must own the project dir to be able to create build/ inside it.
 COPY --chown=gradle:gradle ./libs ${PROJ}/libs
 COPY --chown=gradle:gradle ./src ${PROJ}/src
+COPY --chown=gradle:gradle ./buildSrc ${PROJ}/buildSrc
 COPY --chown=gradle:gradle ./build.gradle ${PROJ}/
 WORKDIR ${PROJ}
 RUN gradle war

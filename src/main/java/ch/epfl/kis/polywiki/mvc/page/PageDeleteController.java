@@ -12,14 +12,7 @@ import com.appilis.core.system.*;
 /**
  * PageDeleteController
  */
-@ControllerMeta
-    (
-        service = PageService.class,
-        navigation = {
-            "${wiki.label}:${wiki.absoluteUrl}",
-            "${page.title}:${page.absoluteUrl}",
-            "common.delete"}
-    )
+
 public class PageDeleteController extends DeleteSingleController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

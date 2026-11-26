@@ -13,15 +13,7 @@ import java.util.*;
 /**
  * WikiDirectoryListController
  */
-@ControllerMeta
-    (
-        service = WikiService.class,
-        sort = "label",
-        path = "/public/wiki/directory/list.go",
-        viewBase = "wiki/directory/list",
-        title = "wiki.directory",
-        navigation = "wiki.directory"
-    )
+
 public class WikiDirectoryListController extends ListController
 {
   // no securityCheck(), it's a public Controller

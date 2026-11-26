@@ -13,11 +13,7 @@ import com.appilis.core.util.*;
 /**
  * PageHtmlExportController
  */
-@ControllerMeta
-    (
-        path = "^/public/export/html/page/(.*)",
-        viewBase = "page/export"
-    )
+
 public class PageHtmlExportController extends PublicController
 {
   // security check : we only export Pages from public Wikis

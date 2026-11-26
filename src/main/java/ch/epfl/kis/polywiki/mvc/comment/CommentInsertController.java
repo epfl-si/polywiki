@@ -12,17 +12,7 @@ import com.appilis.core.system.*;
 /**
  * CommentInsertController
  */
-@ControllerMeta
-    (
-        service = CommentService.class,
-        navigation = {
-            "${wiki.label}:${wiki.absoluteUrl}",
-            "${page.title}:${page.absoluteUrl}",
-            "comment.plural"},
-        success = "/public/comment/list.go?pageId=${page.id}",
-        menu = "wikiSidebar",
-        title = "comment.insert.new"
-    )
+
 public class CommentInsertController extends InsertController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

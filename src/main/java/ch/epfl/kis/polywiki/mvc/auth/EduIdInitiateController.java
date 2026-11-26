@@ -11,10 +11,7 @@ import com.appilis.core.mvc.controller.*;
  * Controller that manually initiates the edu-ID OIDC authentication flow.
  * This is called from the provider selection page when the user chooses edu-ID.
  */
-@ControllerMeta
-    (
-        path = "/auth/eduid/initiate"
-    )
+
 public class EduIdInitiateController extends PublicController
 {
   @Override

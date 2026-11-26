@@ -13,11 +13,7 @@ import com.appilis.core.system.*;
 /**
  * PageCleanController
  */
-@ControllerMeta
-    (
-        path = "/private/page/clean.go",
-        viewBase = "page/clean"
-    )
+
 public class PageCleanController extends PrivateNoTokenController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

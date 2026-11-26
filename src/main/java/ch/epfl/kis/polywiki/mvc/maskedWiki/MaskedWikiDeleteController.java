@@ -12,11 +12,7 @@ import com.appilis.core.system.*;
 /**
  * MaskedWikiDeleteController
  */
-@ControllerMeta
-    (
-        path = "/private/maskedWiki/delete.go",
-        objectType = "maskedWiki"
-    )
+
 public class MaskedWikiDeleteController extends DeleteWithoutConfirmationController
 {
   private static final MaskedWikiService _maskedWikiService = Factory.get(MaskedWikiService.class);

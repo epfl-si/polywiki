@@ -13,19 +13,7 @@ import java.util.*;
 /**
  * ObjectRoleGroupSelectController
  */
-@ControllerMeta
-    (
-        path = "/private/objectRole/group/select.go",
-        viewBase = "objectRole/group/select",
-        navigation =
-            {
-                "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go",
-                "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}",
-                "objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-                "objectRole.group.insert"
-            },
-        title = "objectRole.group.insert"
-    )
+
 public class ObjectRoleGroupSelectController extends ListController
 {
   @Override

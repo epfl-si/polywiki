@@ -15,17 +15,7 @@ import java.util.*;
 /**
  * AccountGroupsController
  */
-@ControllerMeta
-    (
-        viewBase = "account",
-        title = "common.account.myGroups",
-        navigation =
-            {
-                "wiki.my:/private/wiki/my.go",
-                "common.account.myGroups"
-            },
-        path = "/private/account/groups.go"
-    )
+
 public class AccountGroupsController extends PrivateNoTokenController
 {
   private static final UserService _userService = Factory.get(UserService.class);

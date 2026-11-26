@@ -12,10 +12,7 @@ import com.appilis.core.system.*;
 /**
  * CommentDeleteController
  */
-@ControllerMeta
-    (
-        path = "/private/comment/delete.go"
-    )
+
 public class CommentDeleteController extends PrivateNoTokenController
 {
   private static final CommentService _commentService = Factory.get(CommentService.class);

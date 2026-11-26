@@ -9,13 +9,7 @@ import com.appilis.core.mvc.controller.*;
 /**
  * ContactController
  */
-@ControllerMeta
-    (
-        viewBase = "locale",
-        path = "/public/contact.go",
-        title = "common.contact",
-        navigation = "common.contact"
-    )
+
 public class ContactController extends PageController
 {
   // no securityCheck(), it's a public Controller

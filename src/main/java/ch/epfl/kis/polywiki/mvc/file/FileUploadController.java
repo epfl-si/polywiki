@@ -21,10 +21,7 @@ import java.util.*;
 /**
  * FileUploadController
  */
-@ControllerMeta
-    (
-        path = "/private/file/upload.go"
-    )
+
 public class FileUploadController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

@@ -48,7 +48,7 @@
         <url-pattern>/auth/eduid/callback</url-pattern>
     </filter-mapping>
 
-    <!-- StaticContentTypeFilter - Set correct Content-Type for static files (before MvcFilter) -->
+    <!-- StaticContentTypeFilter - Set correct Content-Type for static files (before the DispatcherServlet) -->
     <filter>
         <filter-name>StaticContentTypeFilter</filter-name>
         <filter-class>ch.epfl.kis.polywiki.system.StaticContentTypeFilter</filter-class>
@@ -59,16 +59,28 @@
         <url-pattern>/static/*</url-pattern>
     </filter-mapping>
 
-    <!-- MvcFilter -->
-    <filter>
-        <filter-name>MvcFilter</filter-name>
-        <filter-class>com.appilis.core.mvc.MvcFilter</filter-class>
-    </filter>
+    <!-- DispatcherServlet (Spring Web MVC) - replaces the binary Appilis
+         MvcFilter. The routes live in /WEB-INF/classes/routes.tsv and are
+         dispatched by ch.epfl.kis.polywiki.system.mvc; short URLs
+         (/wiki/page) are served natively, no proxy rewrite needed. -->
+    <servlet>
+        <servlet-name>dispatcher</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <init-param>
+            <param-name>contextClass</param-name>
+            <param-value>org.springframework.web.context.support.AnnotationConfigWebApplicationContext</param-value>
+        </init-param>
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <param-value>ch.epfl.kis.polywiki.system.MvcConfig</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
 
-    <filter-mapping>
-        <filter-name>MvcFilter</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
+    <servlet-mapping>
+        <servlet-name>dispatcher</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
 
     <!-- MIME type mappings -->
     <mime-mapping>

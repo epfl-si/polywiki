@@ -12,19 +12,7 @@ import com.appilis.core.system.*;
 /**
  * SubscriptionSubmitController
  */
-@ControllerMeta
-    (
-        path = "/public/subscription/submit.go",
-        viewBase = "subscription/submit",
-        service = SubscriptionService.class,
-        title = "subscription.insert",
-        navigation =
-            {
-                "${wiki.label}:${wiki.absoluteUrl}",
-                "${page.title}:${page.absoluteUrl}",
-                "subscription.insert"
-            }
-    )
+
 public class SubscriptionSubmitController extends InsertController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);

@@ -12,16 +12,7 @@ import com.appilis.core.system.*;
 /**
  * DeletedPageViewAction
  */
-@ControllerMeta
-    (
-        objectType = "deletedPage",
-        navigation = {
-            "wiki.my:/private/wiki/my.go",
-            "${wiki.label}:/private/wiki/manage.go?id=${wiki.id}",
-            "deletedPage.plural:/private/deletedPage/list.go?wikiId=${wiki.id}",
-            "${a6Object.title}"},
-        title = "${a6Object.title}"
-    )
+
 public class DeletedPageViewController extends ViewController
 {
   private static final DeletedPageService _deletedPageService = Factory.get(DeletedPageService.class);

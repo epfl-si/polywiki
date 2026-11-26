@@ -16,17 +16,7 @@ import java.util.*;
 /**
  * PageSearchController
  */
-@ControllerMeta
-    (
-        path = "/public/search.go",
-        viewBase = "page/search",
-        menu = "wikiSidebar",
-        navigation =
-            {
-                "${wiki.label}:${wiki.absoluteUrl}",
-                "common.search"
-            }
-    )
+
 public class PageSearchController extends ListController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

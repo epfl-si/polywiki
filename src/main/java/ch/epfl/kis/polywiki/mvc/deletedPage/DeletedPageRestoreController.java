@@ -14,18 +14,7 @@ import java.util.*;
 /**
  * DeletedPageRestoreController
  */
-@ControllerMeta
-    (
-        objectType = "deletedPage",
-        viewBase = "deletedPage/restore",
-        navigation = {
-            "wiki.my:/private/wiki/my.go",
-            "${wiki.label}:/private/wiki/manage.go?id=${wiki.id}",
-            "deletedPage.list:/private/deletedPage/list.go?wikiId=${wiki.id}",
-            "page.restore"},
-        title = "page.restore",
-        path = "/private/deletedPage/restore.go"
-    )
+
 public class DeletedPageRestoreController extends PrivateNoTokenController
 {
   private static final DeletedPageService _deletedPageService = Factory.get(DeletedPageService.class);

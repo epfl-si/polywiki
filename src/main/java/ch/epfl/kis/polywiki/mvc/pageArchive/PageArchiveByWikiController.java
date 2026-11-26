@@ -13,13 +13,7 @@ import java.util.*;
 /**
  * PageArchiveByWikiController
  */
-@ControllerMeta
-    (
-        service = PageArchiveService.class,
-        path = "/private/pageArchive/byWiki.go",
-        menu = "wikiSidebar",
-        viewBase = "pageArchive/byWiki"
-    )
+
 public class PageArchiveByWikiController extends ListController
 {
   private static final PageArchiveService _pageArchiveService = Factory.get(PageArchiveService.class);

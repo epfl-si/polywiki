@@ -14,15 +14,7 @@ import java.util.*;
 /**
  * MaskedWikiListController
  */
-@ControllerMeta
-    (
-        objectType = "maskedWiki",
-        path = "/private/maskedWiki/list.go",
-        navigation = {
-            "wiki.my:/private/wiki/my.go",
-            "maskedWiki.plural"},
-        sort = "wikiLabel"
-    )
+
 public class MaskedWikiListController extends ListController
 {
   private static final MaskedWikiService _maskedWikiService = Factory.get(MaskedWikiService.class);

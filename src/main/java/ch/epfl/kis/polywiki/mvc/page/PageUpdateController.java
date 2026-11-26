@@ -17,15 +17,7 @@ import java.util.*;
 /**
  * PageUpdateController
  */
-@ControllerMeta
-    (
-        service = PageService.class,
-        navigation = {
-            "${wiki.label}:${wiki.absoluteUrl}",
-            "common.update"},
-        menu = "wikiSidebar",
-        useMultipleTokens = true
-    )
+
 public class PageUpdateController extends UpdateController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

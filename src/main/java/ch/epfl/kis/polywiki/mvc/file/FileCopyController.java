@@ -4,7 +4,6 @@
 
 package ch.epfl.kis.polywiki.mvc.file;
 
-
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.model.file.*;
 import ch.epfl.kis.polywiki.service.*;
@@ -17,16 +16,7 @@ import java.util.*;
 /**
  * FileCopyController
  */
-@ControllerMeta
-    (
-        path = "/private/file/copy.go",
-        viewBase = "file/copy",
-        navigation =
-            {
-                "${wiki.label}:${wiki.absoluteUrl}",
-                "file.plural"
-            }
-    )
+
 public class FileCopyController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

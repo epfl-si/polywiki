@@ -11,11 +11,7 @@ import com.appilis.core.mvc.controller.*;
 /**
  * WikiManageController
  */
-@ControllerMeta
-    (
-        path = "/private/wiki/manage.go",
-        viewBase = "wiki/manage"
-    )
+
 public class WikiManageController extends PrivateNoTokenController
 {
   @Override

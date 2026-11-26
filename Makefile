@@ -97,20 +97,16 @@ tmp/dump.sql.gz:
 ## Build the docker image for the main application
 dimage:
 	docker build -t $(NAME) ./
-	docker build -t $(NAME)_proxy -f docker/proxy/Dockerfile ./
 
 ## Force rebuilding of the docker image for the main application
 redimage:
 	docker build --no-cache -t $(NAME) ./
-	docker build --no-cache -t $(NAME)_proxy -f docker/proxy/Dockerfile ./
 
 ## Push app image to Quay for it to be readable from openshift 4
 push_openshift: dimage
 	docker login quay-its.epfl.ch
 	docker image tag $(NAME):latest quay-its.epfl.ch/svc0041/$(NAME):$(VERSION)
-	docker image tag $(NAME)_proxy:latest quay-its.epfl.ch/svc0041/$(NAME)_proxy:$(VERSION)
 	docker push quay-its.epfl.ch/svc0041/$(NAME):$(VERSION)
-	docker push quay-its.epfl.ch/svc0041/$(NAME)_proxy:$(VERSION)
 	docker logout quay-its.epfl.ch
 
 # ------------------------------------------------------------------------------

@@ -15,10 +15,7 @@ import com.appilis.core.util.*;
  * redirect the user to /private/url.go?url=thePublicUrl thus forcing
  * authentication.
  */
-@ControllerMeta
-    (
-        path = "/private/url.go"
-    )
+
 public class PrivateUrlController extends PrivateNoTokenController
 {
   /**

@@ -18,18 +18,7 @@ import java.util.*;
 /**
  * WikiAccessController
  */
-@ControllerMeta
-    (
-        title = "wiki.access.list",
-        viewBase = "wiki/access",
-        path = "/private/wiki/access.go",
-        navigation =
-            {
-                "wiki.my:/private/wiki/my.go",
-                "wiki.access.list"
-            },
-        sort = "principalLabel"
-    )
+
 public class WikiAccessController extends PrivateNoTokenController
 {
   private static final UserService _userService = Factory.get(UserService.class);

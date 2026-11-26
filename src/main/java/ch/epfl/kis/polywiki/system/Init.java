@@ -6,22 +6,8 @@ package ch.epfl.kis.polywiki.system;
 
 import ch.epfl.kis.polywiki.listener.*;
 import ch.epfl.kis.polywiki.mvc.*;
-import ch.epfl.kis.polywiki.mvc.account.*;
-import ch.epfl.kis.polywiki.mvc.auth.*;
-import ch.epfl.kis.polywiki.mvc.comment.*;
-import ch.epfl.kis.polywiki.mvc.deletedPage.*;
-import ch.epfl.kis.polywiki.mvc.file.*;
-import ch.epfl.kis.polywiki.mvc.maskedWiki.*;
-import ch.epfl.kis.polywiki.mvc.objectRole.*;
-import ch.epfl.kis.polywiki.mvc.objectRole.group.*;
-import ch.epfl.kis.polywiki.mvc.page.*;
-import ch.epfl.kis.polywiki.mvc.pageArchive.*;
-import ch.epfl.kis.polywiki.mvc.subscription.*;
-import ch.epfl.kis.polywiki.mvc.wiki.*;
 import ch.epfl.kis.polywiki.service.*;
 import com.appilis.core.mail.*;
-import com.appilis.core.mvc.*;
-import com.appilis.core.mvc.app.*;
 import com.appilis.core.mvc.controller.*;
 import com.appilis.core.system.*;
 
@@ -77,99 +63,9 @@ public class Init implements Initializer
       }
     }
 
-    // MvcControllers
-
-    // Common
-    MvcFilter.add(BaseIndexController.class);
-    MvcFilter.add(BaseLocaleController.class);
-    MvcFilter.add(BaseLogoutController.class);
-    MvcFilter.add(StaticController.class);
-    MvcFilter.add(RobotsController.class);
-
-    // Misc
-    MvcFilter.add(ContactController.class);
-    MvcFilter.add(FailoverController.class);
-    MvcFilter.add(PrivateUrlController.class);
-
-    // Auth
-    MvcFilter.add(AuthProviderSelectionController.class);
-    MvcFilter.add(EntraIdInitiateController.class);
-    MvcFilter.add(EduIdInitiateController.class);
-
-    // File
-    MvcFilter.add(FileGetController.class);
-    MvcFilter.add(FileListController.class);
-    MvcFilter.add(FileCopyController.class);
-    MvcFilter.add(FileUploadController.class);
-    MvcFilter.add(FileMoveController.class);
-    MvcFilter.add(FileRenameController.class);
-    MvcFilter.add(FileDeleteController.class);
-    MvcFilter.add(FileDispatcherController.class);
-    MvcFilter.add(FileCreateDirectoryController.class);
-
-    // DeletedPage
-    MvcFilter.add(DeletedPageListController.class);
-    MvcFilter.add(DeletedPageRestoreController.class);
-    MvcFilter.add(DeletedPageViewController.class);
-
-    // Comment
-    MvcFilter.add(CommentInsertController.class);
-    MvcFilter.add(CommentListController.class);
-    MvcFilter.add(CommentDeleteController.class);
-
-    // MaskedWiki
-    MvcFilter.add(MaskedWikiInsertController.class);
-    MvcFilter.add(MaskedWikiListController.class);
-    MvcFilter.add(MaskedWikiDeleteController.class);
-
-    // Page
-    MvcFilter.add(PageViewController.class);
-    MvcFilter.add(PageCleanController.class);
-    MvcFilter.add(PagePrintController.class);
-    MvcFilter.add(PageInsertController.class);
-    MvcFilter.add(PageUpdateController.class);
-    MvcFilter.add(PageDeleteController.class);
-    MvcFilter.add(PageSearchController.class);
-    MvcFilter.add(PageSearchByUserController.class);
-    MvcFilter.add(PageSitemapController.class);
-    MvcFilter.add(PageHtmlExportController.class);
-    MvcFilter.add(PageRssController.class);
-
-    // Subscription
-    MvcFilter.add(SubscriptionSubmitController.class);
-    MvcFilter.add(SubscriptionConfirmController.class);
-    MvcFilter.add(SubscriptionUnsubscribeController.class);
-
-    // PageArchive
-    MvcFilter.add(PageArchiveViewController.class);
-    MvcFilter.add(PageArchiveByPageController.class);
-    MvcFilter.add(PageArchiveByWikiController.class);
-    MvcFilter.add(PageArchiveDiffController.class);
-    MvcFilter.add(PageArchiveRevertController.class);
-
-    // Wiki
-    MvcFilter.add(WikiMyController.class);
-    MvcFilter.add(WikiManageController.class);
-    MvcFilter.add(WikiInsertController.class);
-    MvcFilter.add(WikiUpdateController.class);
-    MvcFilter.add(WikiAdvancedController.class);
-    MvcFilter.add(WikiAccessController.class);
-    MvcFilter.add(WikiDeleteController.class);
-    MvcFilter.add(WikiDirectoryListController.class);
-    MvcFilter.add(WikiDirectorySearchController.class);
-
-    // ObjectRole
-    MvcFilter.add(ObjectRoleInsertController.class);
-    MvcFilter.add(ObjectRoleUpdateController.class);
-    MvcFilter.add(ObjectRoleDeleteController.class);
-    MvcFilter.add(ObjectRoleListController.class);
-
-    // ObjectRole / Group
-    MvcFilter.add(ObjectRoleGroupSelectController.class);
-    MvcFilter.add(ObjectRoleGroupSearchController.class);
-
-    // Account
-    MvcFilter.add(AccountGroupsController.class);
+    // MvcControllers: registered from /routes.tsv when the DispatcherServlet
+    // starts (see ch.epfl.kis.polywiki.system.MvcConfig and PolywikiRoutes).
+    // The former @ControllerMeta annotations were folded into the registry.
 
     // ControllerFilters
     Controller.addFilter(new TemplateControllerFilter());

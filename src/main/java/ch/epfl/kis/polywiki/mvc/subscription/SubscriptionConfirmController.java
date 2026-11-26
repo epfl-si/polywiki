@@ -12,11 +12,7 @@ import com.appilis.core.system.*;
 /**
  * SubscriptionConfirmController
  */
-@ControllerMeta
-    (
-        path = "/public/subscription/confirm.go",
-        viewBase = "subscription/confirm"
-    )
+
 public class SubscriptionConfirmController extends PublicController
 {
   // no securityCheck(), it's a public Controller

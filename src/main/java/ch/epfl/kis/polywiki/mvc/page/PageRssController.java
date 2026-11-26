@@ -15,11 +15,7 @@ import java.util.*;
 /**
  * PageRssController
  */
-@ControllerMeta
-    (
-        path = "^/public/export/rss/(.*)",
-        viewBase = "page/rss"
-    )
+
 public class PageRssController extends PublicController
 {
   // security check : we only have rss from public Wikis

@@ -13,19 +13,7 @@ import java.util.*;
 /**
  * WikiDirectorySearchController
  */
-@ControllerMeta
-    (
-        service = WikiService.class,
-        sort = "label",
-        path = "/public/wiki/directory/search.go",
-        viewBase = "wiki/directory/search",
-        title = "wiki.directory",
-        navigation =
-            {
-                "wiki.directory:/public/wiki/directory/list.go",
-                "common.search"
-            }
-    )
+
 public class WikiDirectorySearchController extends ListController
 {
   // no securityCheck(), it's a public Controller

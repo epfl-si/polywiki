@@ -16,18 +16,7 @@ import java.util.*;
 /**
  * ObjectRoleListController
  */
-@ControllerMeta
-    (
-        service = DatastoreObjectRoleService.class,
-        sort = "principalLabel",
-        navigation =
-            {
-                "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go",
-                "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}",
-                "objectRole.manage"
-            },
-        title = "objectRole.manage.short"
-    )
+
 public class ObjectRoleListController extends ListController
 {
   private static final IObjectRoleService _objectRoleService = Factory.get(DatastoreObjectRoleService.class);

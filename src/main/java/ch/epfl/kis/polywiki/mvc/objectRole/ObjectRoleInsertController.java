@@ -14,20 +14,7 @@ import com.appilis.core.util.*;
 /**
  * ObjectRoleInsertController
  */
-@ControllerMeta
-    (
-        service = DatastoreObjectRoleService.class,
-        validator = ObjectRoleValidator.class,
-        success = "/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-        navigation =
-            {
-                "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go",
-                "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}",
-                "objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}",
-                "objectRole.insert"
-            },
-        title = "objectRole.insert"
-    )
+
 public class ObjectRoleInsertController extends InsertController
 {
   private static final LdapGroupService _ldapGroupService = LdapGroupService.instance();

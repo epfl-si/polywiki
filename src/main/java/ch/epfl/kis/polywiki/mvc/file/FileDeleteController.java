@@ -12,10 +12,7 @@ import com.appilis.core.system.*;
 /**
  * FileDeleteController
  */
-@ControllerMeta
-    (
-        path = "/private/file/delete.go"
-    )
+
 public class FileDeleteController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

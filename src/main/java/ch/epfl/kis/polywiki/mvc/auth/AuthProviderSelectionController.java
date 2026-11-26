@@ -10,11 +10,7 @@ import com.appilis.core.mvc.controller.*;
  * Controller that displays the authentication provider selection page.
  * Users can choose between Entra ID (EPFL) or edu-ID (guest) authentication.
  */
-@ControllerMeta
-    (
-        path = "/auth/select-provider.go",
-        viewBase = "auth/selectProvider"
-    )
+
 public class AuthProviderSelectionController extends PublicController
 {
   @Override

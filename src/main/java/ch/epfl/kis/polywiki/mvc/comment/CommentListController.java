@@ -14,17 +14,7 @@ import java.util.*;
 /**
  * CommentListController
  */
-@ControllerMeta
-    (
-        objectType = "comment",
-        path = "/public/comment/list.go",
-        navigation = {
-            "${wiki.label}:${wiki.absoluteUrl}",
-            "${page.title}:${page.absoluteUrl}",
-            "comment.plural"},
-        menu = "wikiSidebar",
-        sort = "created ASC"
-    )
+
 public class CommentListController extends ListController
 {
   private static final PageService _pageService = Factory.get(PageService.class);

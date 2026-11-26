@@ -1,23 +1,17 @@
 version: '3'
 services:
-  # apache server with the only purpose of rewriting the url 
-  proxy:
-    build:
-      context: ./
-      dockerfile: docker/proxy/Dockerfile
-    labels:
-      - traefik.docker.network=traefik
-      - traefik.http.routers.wiki.rule=Host("wiki.${DEV_DOMAIN}")
-      - traefik.http.routers.wiki.tls=true
-      - traefik.http.services.wiki.loadbalancer.server.port=8000
-    networks:
-      - traefik
-      - default
-
   app:
     # image: quay-its.epfl.ch/svc0041/wiki:1.0.0
     build:
       context: ./
+    # Short URLs (/wiki/page) are served natively by the app itself since the
+    # dispatch-layer migration; there is no Apache proxy in front anymore, so
+    # traefik points straight at Tomcat.
+    labels:
+      - traefik.docker.network=traefik
+      - traefik.http.routers.wiki.rule=Host("wiki.${DEV_DOMAIN}")
+      - traefik.http.routers.wiki.tls=true
+      - traefik.http.services.wiki.loadbalancer.server.port=8080
     volumes:
       - ./data/documents:/srv/nfsmount/wiki
     environment:
@@ -45,6 +39,7 @@ services:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
     networks:
       - default
+      - traefik
 
   ror:
     build:

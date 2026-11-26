@@ -13,15 +13,7 @@ import java.util.*;
 /**
  * DeletedPageListController
  */
-@ControllerMeta
-    (
-        objectType = "deletedPage",
-        navigation = {
-            "wiki.my:/private/wiki/my.go",
-            "${wiki.label}:/private/wiki/manage.go?id=${wiki.id}",
-            "deletedPage.list"},
-        sort = "-created"
-    )
+
 public class DeletedPageListController extends ListController
 {
   private static final DeletedPageService _deletedPageService = Factory.get(DeletedPageService.class);
