@@ -14,11 +14,14 @@ import com.appilis.core.system.*;
 import com.appilis.core.validator.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import ch.epfl.kis.polywiki.service.PageService;
 
 /**
  * PageUpdateController
  */
 
+@Controller
 public class PageUpdateController extends UpdateController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -83,11 +86,11 @@ public class PageUpdateController extends UpdateController
 
         if (!locker.equals(user))
         {
-          setAttribute("time", Formatter.formatTime(lock.getDate(), Controller.getLocale(_request)));
+          setAttribute("time", Formatter.formatTime(lock.getDate(), getLocale(_request)));
           setAttribute("user", user);
           setAttribute("locker", locker);
 
-          _lockService.addWatcher(lock, user.getEmail(), Controller.getLocale(_request));
+          _lockService.addWatcher(lock, user.getEmail(), getLocale(_request));
 
           return "locked";
         }
@@ -141,5 +144,29 @@ public class PageUpdateController extends UpdateController
     successMessageSession("page.save.confirmation.singular");
 
     return redirect(UrlService.getPageUpdateUrl(page, UrlService.ABSOLUTE_CONTEXT_PATH));
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return PageService.class;
+  }
+
+  @Override
+  public String getDefaultMenu()
+  {
+    return "wikiSidebar";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${wiki.label}:${wiki.absoluteUrl}", "common.update" };
+  }
+
+  @Override
+  public boolean getDefaultUseMultipleTokens()
+  {
+    return true;
   }
 }

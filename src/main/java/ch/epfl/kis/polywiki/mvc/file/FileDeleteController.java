@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * FileDeleteController
  */
 
+@Controller
+@RequestMapping("/private/file/delete.go")
 public class FileDeleteController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

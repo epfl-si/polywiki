@@ -12,11 +12,14 @@ import ch.epfl.kis.polywiki.role.ObjectRole;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 
 /**
  * ObjectRoleDeleteController
  */
 
+@Controller
 public class ObjectRoleDeleteController extends DeleteWithoutConfirmationController
 {
   private static final IObjectRoleService _objectRoleService = Factory.get(DatastoreObjectRoleService.class);
@@ -59,5 +62,29 @@ public class ObjectRoleDeleteController extends DeleteWithoutConfirmationControl
   protected void delete(Object object) throws Exception
   {
     _objectRoleService.delete((ObjectRole) object);
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return DatastoreObjectRoleService.class;
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "${objectRoleBusinessObject.name}";
+  }
+
+  @Override
+  public String getDefaultSuccess()
+  {
+    return "/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go", "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}", "objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}", "common.delete" };
   }
 }

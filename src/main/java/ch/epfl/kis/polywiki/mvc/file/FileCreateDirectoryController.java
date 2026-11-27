@@ -10,11 +10,15 @@ import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * FileCreateDirectoryController
  */
 
+@Controller
+@RequestMapping("/private/file/createDirectory.go")
 public class FileCreateDirectoryController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

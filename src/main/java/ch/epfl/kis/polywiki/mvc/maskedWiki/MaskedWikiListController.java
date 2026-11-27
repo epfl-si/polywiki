@@ -11,11 +11,15 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * MaskedWikiListController
  */
 
+@Controller
+@RequestMapping("/private/maskedWiki/list.go")
 public class MaskedWikiListController extends ListController
 {
   private static final MaskedWikiService _maskedWikiService = Factory.get(MaskedWikiService.class);
@@ -44,5 +48,17 @@ public class MaskedWikiListController extends ListController
     Collection<MaskedWiki> objects = (Collection<MaskedWiki>) getAttribute(ATTRIBUTE_OBJECTS);
 
     return objects.size();
+  }
+
+  @Override
+  public String getDefaultObjectType()
+  {
+    return "maskedWiki";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.my:/private/wiki/my.go", "maskedWiki.plural" };
   }
 }

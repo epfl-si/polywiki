@@ -10,11 +10,15 @@ import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * PageCleanController
  */
 
+@Controller
+@RequestMapping("/private/page/clean.go")
 public class PageCleanController extends PrivateNoTokenController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -70,5 +74,11 @@ public class PageCleanController extends PrivateNoTokenController
     setAttributeUnescaped("clean", clean);
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "page/clean";
   }
 }

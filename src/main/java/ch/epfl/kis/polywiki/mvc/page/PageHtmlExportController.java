@@ -10,11 +10,15 @@ import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * PageHtmlExportController
  */
 
+@Controller
+@RequestMapping("^/public/export/html/page/(.*)")
 public class PageHtmlExportController extends PublicController
 {
   // security check : we only export Pages from public Wikis
@@ -64,7 +68,7 @@ public class PageHtmlExportController extends PublicController
     setTemplate("basic");
 
     // no template override
-    setAttribute(Controller.ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
+    setAttribute(ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
 
     setAttribute("wiki", wiki);
 
@@ -73,5 +77,11 @@ public class PageHtmlExportController extends PublicController
     setAttributeUnescaped("content", page.getContent());
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "page/export";
   }
 }

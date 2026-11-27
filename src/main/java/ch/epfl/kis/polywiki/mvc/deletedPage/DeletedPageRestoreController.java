@@ -11,11 +11,15 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * DeletedPageRestoreController
  */
 
+@Controller
+@RequestMapping("/private/deletedPage/restore.go")
 public class DeletedPageRestoreController extends PrivateNoTokenController
 {
   private static final DeletedPageService _deletedPageService = Factory.get(DeletedPageService.class);
@@ -86,5 +90,29 @@ public class DeletedPageRestoreController extends PrivateNoTokenController
     setAttribute(ATTRIBUTE_COUNT, unrestorable.size());
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "deletedPage/restore";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "page.restore";
+  }
+
+  @Override
+  public String getDefaultObjectType()
+  {
+    return "deletedPage";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.my:/private/wiki/my.go", "${wiki.label}:/private/wiki/manage.go?id=${wiki.id}", "deletedPage.list:/private/deletedPage/list.go?wikiId=${wiki.id}", "page.restore" };
   }
 }

@@ -83,36 +83,6 @@ tasks.register('transformCommonsFileupload', JavaExec) {
     args configurations.commonsFileuploadUpstream.singleFile, commonsFileuploadJakartaJar
 }
 
-// ---------------------------------------------------------------------------
-// The @ControllerMeta annotation is gone from the sources; its data lives in
-// src/main/resources/routes.tsv (see ch.epfl.kis.polywiki.system.mvc). The
-// binary-only Appilis base controllers still resolve that metadata
-// reflectively (Controller.meta() -> AnnotationService), so the annotation is
-// re-attached to the COMPILED classes at build time, from routes.tsv. This is
-// the same pattern as the commons-fileupload transform above: a build step
-// patches bytecode because a binary-only dependency dictates an API we refuse
-// to keep in the source tree. The shim dies together with the Appilis base
-// controllers. Run `gradle weaveControllerMeta` (or any gradle build) once
-// before building in an IDE that does not delegate to Gradle.
-//
-// The task declares no inputs/outputs on purpose: it mutates
-// build/classes/java/main in place after every compile, which costs
-// milliseconds for ~60 classes.
-tasks.register('weaveControllerMeta') {
-    group = 'build'
-    description = 'Re-attach the binary Appilis @ControllerMeta to the compiled controllers, from routes.tsv.'
-    dependsOn tasks.named('compileJava')
-    doLast {
-        ch.epfl.kis.polywiki.build.MetaWeaver.weave(
-                file('src/main/resources/routes.tsv').toPath(),
-                sourceSets.main.output.classesDirs.collect { it.toPath() })
-    }
-}
-
-tasks.named('classes') {
-    dependsOn 'weaveControllerMeta'
-}
-
 dependencies {
 
     // libs required only for compilation
@@ -205,10 +175,11 @@ dependencies {
     // https://mvnrepository.com/artifact/com.nimbusds/nimbus-jose-jwt
     implementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
     // URI dispatch: Spring Web MVC replaces the binary Appilis MvcFilter/MvcRouter.
-    // Routes live in src/main/resources/routes.tsv and are dispatched by
-    // ch.epfl.kis.polywiki.system.mvc (short URLs /wiki/page are now served
-    // natively - the Apache proxy container is gone). Plain framework jars on
-    // Tomcat: no Spring Boot, no auto-configuration.
+    // Routes are declared on the controllers (@Controller/@RequestMapping +
+    // getDefault*() hooks) and dispatched by ch.epfl.kis.polywiki.system.mvc
+    // (short URLs /wiki/page are now served natively - the Apache proxy
+    // container is gone). Plain framework jars on Tomcat: no Spring Boot, no
+    // auto-configuration.
     // https://mvnrepository.com/artifact/org.springframework/spring-webmvc
     implementation 'org.springframework:spring-webmvc:6.2.19'
     // https://mvnrepository.com/artifact/org.hibernate.validator/hibernate-validator

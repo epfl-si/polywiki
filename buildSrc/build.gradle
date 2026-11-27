@@ -1,10 +1,7 @@
-// Build logic for polywiki (see also the MetaWeaver javadoc for what this is
-// used for). buildSrc is compiled automatically by Gradle before the project.
+// Build logic for polywiki. buildSrc is compiled automatically by Gradle
+// before the project (no sources at the moment: the MetaWeaver bytecode shim
+// for the @ControllerMeta annotations is gone, the metadata is as code).
 
 repositories {
     mavenCentral()
-}
-
-dependencies {
-    implementation 'org.ow2.asm:asm:9.7.1'
 }

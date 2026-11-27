@@ -8,9 +8,7 @@ import ch.epfl.kis.polywiki.util.StringUtil;
 
 /**
  * Serves the flat <code>/page/&lt;name&gt;</code> views (phase 1 of the Appilis
- * ejection: faithful port of com.appilis.core.mvc.controller.PageController;
- * metadata comes from the routes.tsv row + MetaWeaver, not from a source
- * annotation).
+ * ejection: faithful port of com.appilis.core.mvc.controller.PageController).
  */
 public class PageController extends PublicController {
 

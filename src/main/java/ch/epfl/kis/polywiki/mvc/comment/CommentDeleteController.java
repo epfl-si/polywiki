@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * CommentDeleteController
  */
 
+@Controller
+@RequestMapping("/private/comment/delete.go")
 public class CommentDeleteController extends PrivateNoTokenController
 {
   private static final CommentService _commentService = Factory.get(CommentService.class);

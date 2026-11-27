@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * MaskedWikiDeleteController
  */
 
+@Controller
+@RequestMapping("/private/maskedWiki/delete.go")
 public class MaskedWikiDeleteController extends DeleteWithoutConfirmationController
 {
   private static final MaskedWikiService _maskedWikiService = Factory.get(MaskedWikiService.class);
@@ -59,5 +63,11 @@ public class MaskedWikiDeleteController extends DeleteWithoutConfirmationControl
   public String getCancelView()
   {
     return redirect("/private/maskedWiki/list.go");
+  }
+
+  @Override
+  public String getDefaultObjectType()
+  {
+    return "maskedWiki";
   }
 }

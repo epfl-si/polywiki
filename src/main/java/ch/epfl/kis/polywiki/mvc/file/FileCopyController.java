@@ -13,11 +13,15 @@ import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * FileCopyController
  */
 
+@Controller
+@RequestMapping("/private/file/copy.go")
 public class FileCopyController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");
@@ -82,5 +86,17 @@ public class FileCopyController extends PrivateNoTokenController
     setAttribute("results", results);
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "file/copy";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${wiki.label}:${wiki.absoluteUrl}", "file.plural" };
   }
 }

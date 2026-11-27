@@ -10,11 +10,16 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import ch.epfl.kis.polywiki.service.PageArchiveService;
 
 /**
  * PageArchiveByWikiController
  */
 
+@Controller
+@RequestMapping("/private/pageArchive/byWiki.go")
 public class PageArchiveByWikiController extends ListController
 {
   private static final PageArchiveService _pageArchiveService = Factory.get(PageArchiveService.class);
@@ -35,5 +40,23 @@ public class PageArchiveByWikiController extends ListController
   protected long count() throws Exception
   {
     return _pageArchiveService.countByWiki(getIdParameter());
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return PageArchiveService.class;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "pageArchive/byWiki";
+  }
+
+  @Override
+  public String getDefaultMenu()
+  {
+    return "wikiSidebar";
   }
 }

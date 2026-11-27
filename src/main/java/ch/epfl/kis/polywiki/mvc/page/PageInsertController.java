@@ -13,11 +13,14 @@ import com.appilis.core.system.*;
 import com.appilis.core.validator.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import ch.epfl.kis.polywiki.service.PageService;
 
 /**
  * PageInsertController
  */
 
+@Controller
 public class PageInsertController extends InsertController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -67,5 +70,29 @@ public class PageInsertController extends InsertController
     successMessageSession("page.save.confirmation.singular");
 
     return redirect(UrlService.getPageUpdateUrl(page, UrlService.ABSOLUTE_CONTEXT_PATH));
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return PageService.class;
+  }
+
+  @Override
+  public String getDefaultMenu()
+  {
+    return "wikiSidebar";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${wiki.label}:${wiki.absoluteUrl}", "page.insert" };
+  }
+
+  @Override
+  public boolean getDefaultUseMultipleTokens()
+  {
+    return true;
   }
 }

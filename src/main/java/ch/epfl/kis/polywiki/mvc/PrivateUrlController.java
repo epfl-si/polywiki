@@ -7,6 +7,8 @@ package ch.epfl.kis.polywiki.mvc;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * Controller that simply redirects the user to the given url. This is used
@@ -16,6 +18,8 @@ import ch.epfl.kis.polywiki.util.*;
  * authentication.
  */
 
+@Controller
+@RequestMapping("/private/url.go")
 public class PrivateUrlController extends PrivateNoTokenController
 {
   /**

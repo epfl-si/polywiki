@@ -11,11 +11,14 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import ch.epfl.kis.polywiki.service.WikiService;
 
 /**
  * WikiMyController
  */
 
+@Controller
 public class WikiMyController extends MyController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);
@@ -77,5 +80,11 @@ public class WikiMyController extends MyController
   protected long count() throws Exception
   {
     return getLongAttribute(ATTRIBUTE_COUNT);
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return WikiService.class;
   }
 }

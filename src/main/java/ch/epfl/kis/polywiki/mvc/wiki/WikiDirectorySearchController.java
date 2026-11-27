@@ -10,11 +10,16 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import ch.epfl.kis.polywiki.service.WikiService;
 
 /**
  * WikiDirectorySearchController
  */
 
+@Controller
+@RequestMapping("/public/wiki/directory/search.go")
 public class WikiDirectorySearchController extends ListController
 {
   // no securityCheck(), it's a public Controller
@@ -47,5 +52,29 @@ public class WikiDirectorySearchController extends ListController
   protected String getSortDefault()
   {
     return "label";
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return WikiService.class;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "wiki/directory/search";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "wiki.directory";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.directory:/public/wiki/directory/list.go", "common.search" };
   }
 }

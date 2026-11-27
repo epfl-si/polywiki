@@ -14,11 +14,14 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 
 /**
  * ObjectRoleListController
  */
 
+@Controller
 public class ObjectRoleListController extends ListController
 {
   private static final IObjectRoleService _objectRoleService = Factory.get(DatastoreObjectRoleService.class);
@@ -49,5 +52,23 @@ public class ObjectRoleListController extends ListController
     BusinessObject businessObject = (BusinessObject) getAttribute("objectRoleBusinessObject");
 
     return _objectRoleService.countByBusinessObject(businessObject);
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return DatastoreObjectRoleService.class;
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "objectRole.manage.short";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go", "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}", "objectRole.manage" };
   }
 }

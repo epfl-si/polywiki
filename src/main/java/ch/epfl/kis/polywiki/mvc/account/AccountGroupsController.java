@@ -11,11 +11,15 @@ import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * AccountGroupsController
  */
 
+@Controller
+@RequestMapping("/private/account/groups.go")
 public class AccountGroupsController extends PrivateNoTokenController
 {
   private static final UserService _userService = Factory.get(UserService.class);
@@ -75,5 +79,23 @@ public class AccountGroupsController extends PrivateNoTokenController
     setAttribute(ATTRIBUTE_OBJECTS, groups);
 
     return "groups";
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "account";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "common.account.myGroups";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.my:/private/wiki/my.go", "common.account.myGroups" };
   }
 }

@@ -11,12 +11,16 @@ import com.appilis.core.system.ApplicationResources;
 import ch.epfl.kis.polywiki.system.mvc.controller.PublicController;
 
 import jakarta.servlet.http.Cookie;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * Saves the requested locale in the session + cookie, then redirects back
  * (phase 1 of the Appilis ejection: faithful port of
  * com.appilis.core.mvc.app.BaseLocaleController).
  */
+@Controller
+@RequestMapping("/noindex/locale.go")
 public class BaseLocaleController extends PublicController {
 
   public static final String ATTRIBUTE_CHANGE_LOCALE_URLS = "a6ChangeLocaleUrls";

@@ -18,11 +18,15 @@ import org.apache.commons.io.*;
 
 import java.io.*;
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * FileUploadController
  */
 
+@Controller
+@RequestMapping("/private/file/upload.go")
 public class FileUploadController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");

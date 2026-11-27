@@ -6,12 +6,16 @@ package ch.epfl.kis.polywiki.mvc.auth;
 
 import ch.epfl.kis.polywiki.system.oidc.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * Controller that manually initiates the edu-ID OIDC authentication flow.
  * This is called from the provider selection page when the user chooses edu-ID.
  */
 
+@Controller
+@RequestMapping("/auth/eduid/initiate")
 public class EduIdInitiateController extends PublicController
 {
   @Override
@@ -29,4 +33,3 @@ public class EduIdInitiateController extends PublicController
     return null; // No view to render, redirect handled
   }
 }
-

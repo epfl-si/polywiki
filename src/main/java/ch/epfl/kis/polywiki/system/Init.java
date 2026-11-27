@@ -63,9 +63,10 @@ public class Init implements Initializer
       }
     }
 
-    // MvcControllers: registered from /routes.tsv when the DispatcherServlet
-    // starts (see ch.epfl.kis.polywiki.system.MvcConfig and PolywikiRoutes).
-    // The former @ControllerMeta annotations were folded into the registry.
+    // MvcControllers: registered from their @Controller annotations when the
+    // DispatcherServlet starts (see ch.epfl.kis.polywiki.system.MvcConfig and
+    // PolywikiRoutes). The former @ControllerMeta annotations and routes.tsv
+    // are gone; the metadata is as code.
 
     // ControllerFilters
     Controller.addFilter(new TemplateControllerFilter());

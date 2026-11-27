@@ -9,11 +9,14 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import ch.epfl.kis.polywiki.service.PageService;
 
 /**
  * PageDeleteController
  */
 
+@Controller
 public class PageDeleteController extends DeleteSingleController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -71,5 +74,17 @@ public class PageDeleteController extends DeleteSingleController
   protected void delete(Object object) throws Exception
   {
     _pageService.delete((Page) object);
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return PageService.class;
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${wiki.label}:${wiki.absoluteUrl}", "${page.title}:${page.absoluteUrl}", "common.delete" };
   }
 }

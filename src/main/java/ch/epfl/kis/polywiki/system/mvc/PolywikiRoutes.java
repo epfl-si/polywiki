@@ -7,19 +7,19 @@ package ch.epfl.kis.polywiki.system.mvc;
 import ch.epfl.kis.polywiki.mvc.file.FileGetController;
 import ch.epfl.kis.polywiki.mvc.page.PageViewController;
 import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
+import ch.epfl.kis.polywiki.system.mvc.controller.MetaValues;
 import ch.epfl.kis.polywiki.system.mvc.controller.Page404Controller;
 import ch.epfl.kis.polywiki.system.mvc.controller.Page500Controller;
 import com.appilis.core.service.ServiceMeta;
 import com.appilis.core.service.app.AnnotationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider;
+import org.springframework.core.type.filter.AnnotationTypeFilter;
+import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.lang.reflect.Constructor;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -29,13 +29,17 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The URI route registry, read from <code>/routes.tsv</code> (the single source
- * of truth that replaced the former <code>@ControllerMeta</code> annotations).
+ * The URI route registry, built from the controllers themselves: every
+ * controller declares Spring's <code>@Controller</code>, optionally
+ * <code>@RequestMapping</code> for its URI, and the project-specific metadata
+ * through <code>getDefault*()</code> hooks. This replaced the former
+ * routes.tsv registry (itself transcribed from the original
+ * <code>@ControllerMeta</code> annotations).
  *
- * <p>Loading a registry performs the same bookkeeping the binary
+ * <p>Registering the routes performs the same bookkeeping the binary
  * <code>MvcRouter.add</code> used to do: it registers the static controller
  * metadata (service, service meta, validator constructor, object class/type,
- * success view) that the Appilis base controllers read through their
+ * success view) that the base controllers read through their
  * <code>Controller.getService()</code>-style accessors, and it resolves CRUD
  * controllers without an explicit path through <code>getDefaultPath()</code>,
  * exactly like <code>MvcRouter.add</code> did.</p>
@@ -48,8 +52,8 @@ public final class PolywikiRoutes
 {
   private static final Logger _log = LoggerFactory.getLogger(PolywikiRoutes.class);
 
-  /** The registry resource, in the webapp's WEB-INF/classes. */
-  public static final String ROUTES_RESOURCE = "/routes.tsv";
+  /** The package scanned for @Controller classes. */
+  private static final String BASE_PACKAGE = "ch.epfl.kis.polywiki";
 
   /**
    * Short page URLs, e.g. https://wiki.epfl.ch/mywiki/mypage (formerly
@@ -74,6 +78,7 @@ public final class PolywikiRoutes
   private static final Pattern SHORT_URL_EXCLUSIONS =
       Pattern.compile("^/(favicon.ico|google675229eb60bebe2a.html|noindex/|private/|public/|robots.txt|rss/|static/).*|^/auth/.*|^/$");
 
+  private final List<Route> _routes = new ArrayList<>();
   private final List<Route> _patterns = new ArrayList<>();
   private final Map<String, Route> _exact = new LinkedHashMap<>();
   private final Route _notFound;
@@ -81,88 +86,70 @@ public final class PolywikiRoutes
   private final Route _pageView;
   private final Route _fileGet;
 
-  private PolywikiRoutes(List<Route> routes, String contextPath) throws Exception
+  private PolywikiRoutes(List<ScannedRoute> scanned, String contextPath) throws Exception
   {
-    register(routes, contextPath);
+    register(scanned, contextPath);
 
     _notFound = Route.bare(Page404Controller.class);
     _serverError = Route.bare(Page500Controller.class);
-    _pageView = byClass(routes, PageViewController.class);
-    _fileGet = byClass(routes, FileGetController.class);
+    _pageView = byClass(PageViewController.class);
+    _fileGet = byClass(FileGetController.class);
   }
 
-  /** Load and register the routes.tsv registry for the given servlet context. */
-  public static PolywikiRoutes load(String contextPath) throws Exception
+  /** Scan the @Controller classes and register their routes for the given servlet context. */
+  public static PolywikiRoutes scan(String contextPath) throws Exception
   {
-    List<Route> routes = new ArrayList<>();
+    List<ScannedRoute> scanned = scanControllers();
 
-    try (InputStream in = PolywikiRoutes.class.getResourceAsStream(ROUTES_RESOURCE))
+    _log.info("Loaded " + scanned.size() + " routes from the @Controller scan");
+
+    return new PolywikiRoutes(scanned, contextPath);
+  }
+
+  private static List<ScannedRoute> scanControllers()
+  {
+    ClassPathScanningCandidateComponentProvider scanner =
+        new ClassPathScanningCandidateComponentProvider(false);
+    scanner.addIncludeFilter(new AnnotationTypeFilter(org.springframework.stereotype.Controller.class));
+
+    List<ScannedRoute> scanned = new ArrayList<>();
+
+    for (BeanDefinition candidate : scanner.findCandidateComponents(BASE_PACKAGE))
     {
-      if (in == null)
+      try
       {
-        throw new IOException(ROUTES_RESOURCE + " not found in the webapp");
+        Class<? extends Controller> controller =
+            Class.forName(candidate.getBeanClassName()).asSubclass(Controller.class);
+        RequestMapping mapping = controller.getAnnotation(RequestMapping.class);
+        String declaredPath = mapping != null && mapping.value().length > 0 ? mapping.value()[0] : null;
+        scanned.add(new ScannedRoute(controller, declaredPath));
       }
-
-      List<String> columns = new ArrayList<>();
-
-      try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)))
+      catch (ClassNotFoundException e)
       {
-        String line;
-
-        while ((line = reader.readLine()) != null)
-        {
-          if (line.isBlank() || line.startsWith("#"))
-          {
-            continue;
-          }
-
-          String[] fields = line.split("\t", -1);
-
-          if (columns.isEmpty())
-          {
-            for (String column : fields)
-            {
-              columns.add(column.trim());
-            }
-
-            if (!"path".equals(columns.get(0)) || !"class".equals(columns.get(1)))
-            {
-              throw new IOException("routes.tsv: expected the column header line first, got: " + line);
-            }
-
-            continue;
-          }
-
-          Map<String, String> row = new LinkedHashMap<>();
-
-          for (int i = 0; i < columns.size() && i < fields.length; i++)
-          {
-            row.put(columns.get(i), fields[i]);
-          }
-
-          routes.add(Route.fromRow(row));
-        }
+        throw new IllegalStateException("Cannot load the scanned controller " + candidate.getBeanClassName(), e);
       }
     }
 
-    _log.info("Loaded " + routes.size() + " routes from " + ROUTES_RESOURCE);
-
-    return new PolywikiRoutes(routes, contextPath);
+    return scanned;
   }
 
   /**
    * Register the static controller metadata and file the routes into the exact
    * and pattern maps. Faithful port of MvcRouter.add().
    */
-  private void register(List<Route> routes, String contextPath) throws Exception
+  private void register(List<ScannedRoute> scanned, String contextPath) throws Exception
   {
-    for (Route route : routes)
+    for (ScannedRoute scannedRoute : scanned)
     {
-      Class<? extends Controller> controller = route.controller();
+      Class<? extends Controller> controller = scannedRoute.controller();
       String className = controller.getName();
 
-      // static metadata, consumed by the Appilis base controllers
-      Class<?> service = route.service();
+      // one instance per controller, to read the hooks from (MvcRouter.add
+      // instantiated one for the same purpose)
+      Controller probe = controller.getDeclaredConstructor().newInstance();
+
+      // static metadata, consumed by the base controllers
+      Class<?> service = probe.getDefaultService();
 
       if (service != null)
       {
@@ -197,37 +184,40 @@ public final class PolywikiRoutes
         }
       }
 
-      Class<?> metaValidator = route.validator();
+      Class<?> validator = probe.getDefaultValidator();
 
-      if (metaValidator != null && !Object.class.equals(metaValidator))
+      if (validator != null && !Object.class.equals(validator))
       {
-        registerValidatorConstructor(className, metaValidator);
+        registerValidatorConstructor(className, validator);
       }
 
-      Class<?> metaObjectClass = route.objectClass();
+      String objectType = probe.getDefaultObjectType();
 
-      if (metaObjectClass != null && !Object.class.equals(metaObjectClass))
+      if (objectType != null && !objectType.isEmpty())
       {
-        Controller.setObjectClass(className, metaObjectClass);
+        Controller.setObjectType(className, objectType);
       }
 
-      if (!route.objectType().isEmpty())
+      String success = probe.getDefaultSuccess();
+
+      if (success != null && !success.isEmpty())
       {
-        Controller.setObjectType(className, route.objectType());
+        Controller.setSuccess(className, success);
       }
 
-      if (!route.success().isEmpty())
-      {
-        Controller.setSuccess(className, route.success());
-      }
+      // the route itself, from the hooks (they read the object type registered
+      // just above), then the metadata the controllers read through meta()
+      Route route = Route.fromController(controller, scannedRoute.declaredPath(), probe);
+      Controller.setControllerMeta(className, MetaValues.of(route));
+      _routes.add(route);
 
       // the URI: explicit, or derived for the CRUD controllers (MvcRouter.add
-      // did the same by instantiating the controller and asking it)
+      // did the same by asking the controller)
       String path = route.path();
 
       if (path.isEmpty())
       {
-        path = controller.getDeclaredConstructor().newInstance().getDefaultPath();
+        path = probe.getDefaultPath();
       }
 
       if (path == null)
@@ -267,9 +257,9 @@ public final class PolywikiRoutes
     }
   }
 
-  private static Route byClass(List<Route> routes, Class<? extends Controller> controller)
+  private Route byClass(Class<? extends Controller> controller)
   {
-    for (Route route : routes)
+    for (Route route : _routes)
     {
       if (route.controller() == controller)
       {
@@ -277,7 +267,7 @@ public final class PolywikiRoutes
       }
     }
 
-    throw new IllegalStateException("routes.tsv must declare a route for " + controller.getName()
+    throw new IllegalStateException("No route registered for " + controller.getName()
         + " (the short URL support depends on it)");
   }
 
@@ -340,5 +330,28 @@ public final class PolywikiRoutes
   public Route serverError()
   {
     return _serverError;
+  }
+
+  /** A scanned controller: the class and the path declared on its @RequestMapping (null to derive). */
+  private static final class ScannedRoute
+  {
+    private final Class<? extends Controller> _controller;
+    private final String _declaredPath;
+
+    ScannedRoute(Class<? extends Controller> controller, String declaredPath)
+    {
+      _controller = controller;
+      _declaredPath = declaredPath;
+    }
+
+    Class<? extends Controller> controller()
+    {
+      return _controller;
+    }
+
+    String declaredPath()
+    {
+      return _declaredPath;
+    }
   }
 }

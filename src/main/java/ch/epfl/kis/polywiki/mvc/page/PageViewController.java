@@ -12,11 +12,15 @@ import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * PageViewController
  */
 
+@Controller
+@RequestMapping("/public/page/view.go")
 public class PageViewController extends PublicController
 {
   // security check is in getView()
@@ -123,5 +127,17 @@ public class PageViewController extends PublicController
     setAttribute("pages", pages);
 
     return "sitemap";
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "page/view";
+  }
+
+  @Override
+  public String getDefaultMenu()
+  {
+    return "wikiSidebar";
   }
 }

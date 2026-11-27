@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * ObjectRoleGroupSelectController
  */
 
+@Controller
+@RequestMapping("/private/objectRole/group/select.go")
 public class ObjectRoleGroupSelectController extends ListController
 {
   @Override
@@ -40,5 +44,23 @@ public class ObjectRoleGroupSelectController extends ListController
     List results = (List) getAttribute(ATTRIBUTE_OBJECTS);
 
     return results.size();
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "objectRole/group/select";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "objectRole.group.insert";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${objectRoleBusinessObject.objectType}.my:/private/${objectRoleBusinessObject.objectType}/my.go", "${objectRoleBusinessObject.name}:/private/${objectRoleBusinessObject.objectType}/manage.go?id=${objectRoleBusinessObject.id}", "objectRole.manage:/private/objectRole/list.go?objectId=${objectRoleBusinessObject.id}", "objectRole.group.insert" };
   }
 }

@@ -9,11 +9,16 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import ch.epfl.kis.polywiki.service.PageArchiveService;
 
 /**
  * PageArchiveRevertController
  */
 
+@Controller
+@RequestMapping("/private/pageArchive/revert.go")
 public class PageArchiveRevertController extends DeleteSingleController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -76,5 +81,23 @@ public class PageArchiveRevertController extends DeleteSingleController
     successMessageSession("pageArchive.revert.success");
 
     return redirectEl("/private/pageArchive/list.go?id=${page.id}");
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return PageArchiveService.class;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "pageArchive/revert";
+  }
+
+  @Override
+  public String getDefaultSuccess()
+  {
+    return "/private/pageArchive/list.go?id=${page.id}";
   }
 }

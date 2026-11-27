@@ -10,11 +10,11 @@ import org.springframework.web.servlet.HandlerExecutionChain;
 import org.springframework.web.servlet.HandlerMapping;
 
 /**
- * Maps requests to the controllers declared in <code>routes.tsv</code>, the
- * registry that replaced the <code>@ControllerMeta</code> annotations. Every
- * request resolves to a handler - unmatched URIs resolve to the 404 controller,
- * exactly like the binary MvcFilter used to - so this mapping is the only
- * {@link HandlerMapping} the {@link ch.epfl.kis.polywiki.system.MvcConfig}
+ * Maps requests to the controllers registered by {@link PolywikiRoutes}, which
+ * discovers them through their Spring <code>@Controller</code> annotation.
+ * Every request resolves to a handler - unmatched URIs resolve to the 404
+ * controller, exactly like the binary MvcFilter used to - so this mapping is
+ * the only {@link HandlerMapping} the {@link ch.epfl.kis.polywiki.system.MvcConfig}
  * context registers.
  */
 public class PolywikiHandlerMapping implements HandlerMapping

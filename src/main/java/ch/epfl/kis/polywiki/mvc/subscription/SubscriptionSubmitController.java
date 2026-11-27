@@ -9,11 +9,16 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import ch.epfl.kis.polywiki.service.SubscriptionService;
 
 /**
  * SubscriptionSubmitController
  */
 
+@Controller
+@RequestMapping("/public/subscription/submit.go")
 public class SubscriptionSubmitController extends InsertController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);
@@ -90,5 +95,29 @@ public class SubscriptionSubmitController extends InsertController
     successMessageSession(message);
 
     return VIEW_SUCCESS;
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return SubscriptionService.class;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "subscription/submit";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "subscription.insert";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${wiki.label}:${wiki.absoluteUrl}", "${page.title}:${page.absoluteUrl}", "subscription.insert" };
   }
 }

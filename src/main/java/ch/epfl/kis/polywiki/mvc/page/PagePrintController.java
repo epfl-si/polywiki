@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * PagePrintController
  */
 
+@Controller
+@RequestMapping("/public/page/print.go")
 public class PagePrintController extends PublicController
 {
   // security check is in getView()
@@ -46,10 +50,16 @@ public class PagePrintController extends PublicController
     setTemplate("basic");
 
     // no template override
-    setAttribute(Controller.ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
+    setAttribute(ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
 
     setAttribute("page", page);
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "page/print";
   }
 }

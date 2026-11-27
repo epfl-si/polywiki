@@ -9,11 +9,16 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import ch.epfl.kis.polywiki.service.PageArchiveService;
 
 /**
  * PageArchiveDiffController
  */
 
+@Controller
+@RequestMapping("/private/pageArchive/diff.go")
 public class PageArchiveDiffController extends PrivateNoTokenController
 {
   private static final DiffService _diffService = Factory.get(DiffService.class);
@@ -93,5 +98,23 @@ public class PageArchiveDiffController extends PrivateNoTokenController
     setAttributeUnescaped("result", result);
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return PageArchiveService.class;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "pageArchive/diff";
+  }
+
+  @Override
+  public String getDefaultMenu()
+  {
+    return "wikiSidebar";
   }
 }

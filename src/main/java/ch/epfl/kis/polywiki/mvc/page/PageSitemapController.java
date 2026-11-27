@@ -11,11 +11,15 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * PageSitemapController
  */
 
+@Controller
+@RequestMapping("/private/page/sitemap.go")
 public class PageSitemapController extends PrivateNoTokenController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -54,11 +58,17 @@ public class PageSitemapController extends PrivateNoTokenController
       setTemplate("basic");
 
       // no template override
-      setAttribute(Controller.ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
+      setAttribute(ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
 
       return "editor";
     }
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "page/sitemap";
   }
 }

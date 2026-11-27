@@ -10,11 +10,17 @@ import ch.epfl.kis.polywiki.validator.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import ch.epfl.kis.polywiki.service.WikiService;
+import ch.epfl.kis.polywiki.validator.WikiAdvancedValidator;
 
 /**
  * WikiAdvancedController
  */
 
+@Controller
+@RequestMapping("/private/wiki/advanced.go")
 public class WikiAdvancedController extends UpdateController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);
@@ -35,5 +41,41 @@ public class WikiAdvancedController extends UpdateController
   protected void update(Object object) throws Exception
   {
     _wikiService.update((Wiki) object);
+  }
+
+  @Override
+  public Class<?> getDefaultService()
+  {
+    return WikiService.class;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "wiki/advanced";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "wiki.advancedOptions";
+  }
+
+  @Override
+  public String getDefaultSuccess()
+  {
+    return "/private/wiki/manage.go?id=${a6Object.id}";
+  }
+
+  @Override
+  public Class<?> getDefaultValidator()
+  {
+    return WikiAdvancedValidator.class;
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.my:/private/wiki/my.go", "${wiki.label}:/private/wiki/manage.go?id=${wiki.id}", "wiki.advancedOptions" };
   }
 }

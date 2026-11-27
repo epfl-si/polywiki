@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * MaskedWikiInsertController
  */
 
+@Controller
+@RequestMapping("/private/maskedWiki/insert.go")
 public class MaskedWikiInsertController extends PrivateNoTokenController
 {
   private static final WikiService _wikiService = Factory.get(WikiService.class);

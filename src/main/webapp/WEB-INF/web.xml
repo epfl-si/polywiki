@@ -60,8 +60,9 @@
     </filter-mapping>
 
     <!-- DispatcherServlet (Spring Web MVC) - replaces the binary Appilis
-         MvcFilter. The routes live in /WEB-INF/classes/routes.tsv and are
-         dispatched by ch.epfl.kis.polywiki.system.mvc; short URLs
+         MvcFilter. The routes are declared on the controllers themselves
+         (@Controller/@RequestMapping + getDefault*() hooks) and dispatched by
+         ch.epfl.kis.polywiki.system.mvc; short URLs
          (/wiki/page) are served natively, no proxy rewrite needed. -->
     <servlet>
         <servlet-name>dispatcher</servlet-name>

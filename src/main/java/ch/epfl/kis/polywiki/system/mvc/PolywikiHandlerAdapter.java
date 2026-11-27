@@ -34,9 +34,9 @@ import java.util.Set;
 /**
  * Drives an Appilis {@link Controller} through its full lifecycle. This is a
  * faithful port of the decompiled <code>MvcRouter.handleController</code>, with
- * the rendering metadata read from the {@link Route} (routes.tsv) instead of the
- * former <code>@ControllerMeta</code> annotation, and the two fallbacks of
- * <code>MvcFilter.doFilter</code> (404 / 500 controllers) folded in.
+ * the rendering metadata read from the {@link Route} registered at boot instead
+ * of the former <code>@ControllerMeta</code> annotation, and the two fallbacks
+ * of <code>MvcFilter.doFilter</code> (404 / 500 controllers) folded in.
  *
  * <p>The one semantic difference: view type SKIP cannot continue a filter chain
  * from inside a servlet (the binary MvcFilter could). It forwards to the

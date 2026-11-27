@@ -7,11 +7,15 @@ package ch.epfl.kis.polywiki.mvc.file;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * FileDispatcherController
  */
 
+@Controller
+@RequestMapping("/private/file/dispatcher.go")
 public class FileDispatcherController extends PrivateNoTokenController
 {
   private static final Map<String, String> _actions = new HashMap<String, String>();

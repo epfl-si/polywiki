@@ -11,11 +11,15 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * CommentListController
  */
 
+@Controller
+@RequestMapping("/public/comment/list.go")
 public class CommentListController extends ListController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -66,5 +70,23 @@ public class CommentListController extends ListController
     Page page = (Page) getAttribute("page");
 
     return page.getNumComment();
+  }
+
+  @Override
+  public String getDefaultMenu()
+  {
+    return "wikiSidebar";
+  }
+
+  @Override
+  public String getDefaultObjectType()
+  {
+    return "comment";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${wiki.label}:${wiki.absoluteUrl}", "${page.title}:${page.absoluteUrl}", "comment.plural" };
   }
 }

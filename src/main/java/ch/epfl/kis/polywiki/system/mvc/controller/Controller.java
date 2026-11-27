@@ -18,7 +18,6 @@ import ch.epfl.kis.polywiki.model.UserOwnedObject;
 import ch.epfl.kis.polywiki.model.BaseUser;
 import com.appilis.core.mvc.controller.ControllerMeta;
 import com.appilis.core.service.ServiceMeta;
-import com.appilis.core.service.app.AnnotationService;
 import ch.epfl.kis.polywiki.service.BaseSecurityService;
 import ch.epfl.kis.polywiki.service.PermService;
 import ch.epfl.kis.polywiki.service.QuotaService;
@@ -58,9 +57,9 @@ import jakarta.servlet.jsp.PageContext;
  * {@link ch.epfl.kis.polywiki.util.Params} back-ends (NumberUtil/StringUtil).
  * Still riding on the jar until later phases: Factory/datastore and the
  * service/role layer (phase 2-3), Config/Message/ApplicationResources
- * (phase 4), and the @ControllerMeta annotation woven by the MetaWeaver build
- * task, which {@link #meta()} keeps reading through the jar's
- * AnnotationService.</p>
+ * (phase 4). The controller metadata is as code: {@link #meta()} reads the
+ * {@link ControllerMeta} values registered at boot by PolywikiRoutes from the
+ * Spring {@code @Controller} annotations and the getDefault*() hooks.</p>
  */
 public abstract class Controller {
 
@@ -145,13 +144,14 @@ public abstract class Controller {
   private static final Map<String, Class> _servicesCache = new HashMap<String, Class>();
   private static final Map<String, String> _objectTypesCache = new HashMap<String, String>();
   private static final Map<String, String> _successesCache = new HashMap<String, String>();
+  private static final Map<String, ControllerMeta> _controllerMetasCache = new HashMap<String, ControllerMeta>();
 
   protected HttpServletRequest _request;
   protected HttpServletResponse _response;
   protected int _viewType = 0;
 
   // -------------------------------------------------------------------------
-  // Static controller-metadata registry (populated from routes.tsv by
+  // Static controller-metadata registry (populated at boot by
   // PolywikiRoutes.register, exactly like MvcRouter.add used to)
   // -------------------------------------------------------------------------
 
@@ -228,6 +228,10 @@ public abstract class Controller {
 
   protected final ServiceMeta getServiceMeta() {
     return _serviceMetasCache.get(this.getClass().getName());
+  }
+
+  public static void setControllerMeta(String className, ControllerMeta controllerMeta) {
+    _controllerMetasCache.put(className, controllerMeta);
   }
 
   public final int getViewType() {
@@ -316,12 +320,15 @@ public abstract class Controller {
   }
 
   /**
-   * The controller metadata woven at build time by the MetaWeaver build task
-   * (jar <code>@ControllerMeta</code> annotation, read through the jar's
-   * AnnotationService until phase 2+).
+   * The controller metadata, as code: the {@link MetaValues} registered for
+   * this controller class at boot by PolywikiRoutes (from the Spring
+   * <code>@Controller</code>/<code>@RequestMapping</code> annotations and the
+   * getDefault*() hooks), or the pure ControllerMeta defaults for the
+   * controllers that have no route (the 404/500 fallbacks).
    */
   public final ControllerMeta meta() {
-    return AnnotationService.getControllerMeta(this.getClass());
+    ControllerMeta controllerMeta = _controllerMetasCache.get(this.getClass().getName());
+    return controllerMeta != null ? controllerMeta : MetaValues.defaults();
   }
 
   public abstract String execute() throws Exception;
@@ -1069,6 +1076,32 @@ public abstract class Controller {
 
   public String getDefaultViewBase() {
     return this.getObjectType() + "/" + this.getControllerType();
+  }
+
+  /** The service class of this controller (null for the pure view controllers). */
+  public Class<?> getDefaultService() {
+    return null;
+  }
+
+  public String getDefaultMenu() {
+    return "main";
+  }
+
+  public String getDefaultSuccess() {
+    return null;
+  }
+
+  public Class<?> getDefaultValidator() {
+    return null;
+  }
+
+  /** Overrides the object type the service's @ServiceMeta provides (the former tsv column). */
+  public String getDefaultObjectType() {
+    return null;
+  }
+
+  public boolean getDefaultUseMultipleTokens() {
+    return false;
   }
 
   public static void addFilter(ControllerFilter controllerFilter) {

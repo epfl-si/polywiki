@@ -16,11 +16,15 @@ import org.slf4j.*;
 
 import java.io.*;
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * FileListController
  */
 
+@Controller
+@RequestMapping("/private/file/list.go")
 public class FileListController extends PrivateNoTokenController
 {
   private static final Logger _log = LoggerFactory.getLogger(FileListController.class);
@@ -91,7 +95,7 @@ public class FileListController extends PrivateNoTokenController
     {
       if ("editor".equals(mode))
       {
-        setAttribute(Controller.ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
+        setAttribute(ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
 
         String uploaded = HttpUtil.getParameterUndecoded(_request, "uploaded");
 
@@ -119,5 +123,17 @@ public class FileListController extends PrivateNoTokenController
     {
       return viewPrefix + "empty";
     }
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "file/list";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "${wiki.label}:${wiki.absoluteUrl}", "file.plural" };
   }
 }

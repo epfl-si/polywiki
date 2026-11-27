@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * SubscriptionUnsubscribeController
  */
 
+@Controller
+@RequestMapping("/public/subscription/unsubscribe.go")
 public class SubscriptionUnsubscribeController extends PublicController
 {
   // no securityCheck(), it's a public Controller
@@ -47,5 +51,11 @@ public class SubscriptionUnsubscribeController extends PublicController
     successMessageRequest("subscription.unsubscribe.success");
 
     return VIEW_SUCCESS;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "subscription/unsubscribe";
   }
 }

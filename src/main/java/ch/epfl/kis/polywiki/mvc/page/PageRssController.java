@@ -12,11 +12,15 @@ import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * PageRssController
  */
 
+@Controller
+@RequestMapping("^/public/export/rss/(.*)")
 public class PageRssController extends PublicController
 {
   // security check : we only have rss from public Wikis
@@ -91,11 +95,17 @@ public class PageRssController extends PublicController
     setTemplate("xml");
 
     // no template override
-    setAttribute(Controller.ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
+    setAttribute(ATTRIBUTE_TEMPLATE_NO_OVERRIDE, "true");
 
     setAttribute("wiki", wiki);
     setAttribute("results", results);
 
     return model;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "page/rss";
   }
 }

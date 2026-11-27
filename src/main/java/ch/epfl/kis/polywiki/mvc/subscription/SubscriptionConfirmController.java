@@ -9,11 +9,15 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * SubscriptionConfirmController
  */
 
+@Controller
+@RequestMapping("/public/subscription/confirm.go")
 public class SubscriptionConfirmController extends PublicController
 {
   // no securityCheck(), it's a public Controller
@@ -54,5 +58,11 @@ public class SubscriptionConfirmController extends PublicController
     successMessageRequest("subscription.confirm.success");
 
     return VIEW_SUCCESS;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "subscription/confirm";
   }
 }

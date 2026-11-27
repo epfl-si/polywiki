@@ -6,15 +6,15 @@ package ch.epfl.kis.polywiki.system.mvc;
 
 import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
 
-import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * One row of <code>routes.tsv</code>: a controller class with the metadata that
- * used to sit in its <code>@ControllerMeta</code> annotation (removed from the
- * sources; see the MetaWeaver build task for the temporary binary shim).
+ * One route: a controller class with its dispatch metadata, as code. The
+ * former routes.tsv rows were transcribed onto the controllers as Spring
+ * <code>@Controller</code>/<code>@RequestMapping</code> annotations and
+ * getDefault*() hooks.
  *
- * Defaults mirror com.appilis.core.mvc.controller.ControllerMeta exactly.
+ * <p>Defaults mirror com.appilis.core.mvc.controller.ControllerMeta exactly.</p>
  */
 public final class Route
 {
@@ -81,88 +81,43 @@ public final class Route
         _tokenCheck, _useMultipleTokens, _hasPreview, _mobileSupport);
   }
 
-  /** Build a route from one routes.tsv row (column name -> cell value, TAB split). */
-  public static Route fromRow(Map<String, String> row) throws ClassNotFoundException
+  /**
+   * Build the route of one controller: the declared path comes from its
+   * <code>@RequestMapping</code> (null for the CRUD controllers that derive it
+   * through <code>getDefaultPath()</code>), the rest from the getDefault*()
+   * hooks, read on the probe instance PolywikiRoutes instantiated AFTER
+   * registering the static metadata (the hooks read getObjectType()).
+   */
+  public static Route fromController(Class<? extends Controller> controller, String declaredPath, Controller probe)
   {
-    String path = value(row, "path", "");
-    Class<? extends Controller> controller = loadController(row.get("class"));
-    Pattern pattern = path.startsWith("^") ? Pattern.compile(path) : null;
-    String[] navigation = value(row, "navigation", "").isEmpty()
-        ? new String[] { "" }
-        : row.get("navigation").split("\\|", -1);
+    String path = declaredPath == null ? "" : declaredPath;
+    String viewBase = probe.getDefaultViewBase();
+    String menu = probe.getDefaultMenu();
+    String objectType = probe.getDefaultObjectType();
+    String success = probe.getDefaultSuccess();
+    String title = probe.getDefaultTitle();
+    String[] navigation = probe.getDefaultNavigation();
 
     return new Route(
         path,
         controller,
-        pattern,
-        value(row, "viewBase", ""),
-        value(row, "menu", "main"),
-        value(row, "template", "main"),
-        value(row, "objectType", ""),
-        value(row, "success", ""),
-        value(row, "title", ""),
-        value(row, "perm", ""),
-        value(row, "quota", ""),
-        navigation,
-        loadClass(row.get("service")),
-        loadClass(row.get("validator")),
-        loadClass(row.get("objectClass")),
-        parseBoolean(row.get("tokenCheck"), true),
-        parseBoolean(row.get("useMultipleTokens"), false),
-        parseBoolean(row.get("hasPreview"), false),
-        parseInteger(row.get("mobileSupport"), 0));
-  }
-
-  /** An empty cell means "not set": fall back to the ControllerMeta default. */
-  private static String value(Map<String, String> row, String key, String defaultValue)
-  {
-    String value = row.get(key);
-
-    return value == null || value.isEmpty() ? defaultValue : value;
-  }
-
-  private static Class<? extends Controller> loadController(String fqcn)
-  {
-    try
-    {
-      return Class.forName(fqcn).asSubclass(Controller.class);
-    }
-    catch (ClassNotFoundException e)
-    {
-      throw new IllegalStateException("routes.tsv refers to an unknown controller " + fqcn, e);
-    }
-  }
-
-  private static Class<?> loadClass(String fqcn) throws ClassNotFoundException
-  {
-    if (fqcn == null || fqcn.isEmpty())
-    {
-      return null;
-    }
-
-    return Class.forName(fqcn);
-  }
-
-  private static boolean parseBoolean(String value, boolean defaultValue)
-  {
-    return value == null || value.isEmpty() ? defaultValue : Boolean.parseBoolean(value);
-  }
-
-  private static int parseInteger(String value, int defaultValue)
-  {
-    if (value == null || value.isEmpty())
-    {
-      return defaultValue;
-    }
-
-    try
-    {
-      return Integer.parseInt(value);
-    }
-    catch (NumberFormatException e)
-    {
-      return defaultValue;
-    }
+        path.startsWith("^") ? Pattern.compile(path) : null,
+        viewBase == null ? "" : viewBase,
+        menu == null ? "main" : menu,
+        "main",
+        objectType == null ? "" : objectType,
+        success == null ? "" : success,
+        title == null ? "" : title,
+        "",
+        "",
+        navigation == null ? new String[] { "" } : navigation,
+        probe.getDefaultService(),
+        probe.getDefaultValidator(),
+        null,
+        true,
+        probe.getDefaultUseMultipleTokens(),
+        false,
+        0);
   }
 
   public String path()

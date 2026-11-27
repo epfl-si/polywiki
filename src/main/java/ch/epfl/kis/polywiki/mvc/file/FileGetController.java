@@ -15,11 +15,15 @@ import org.slf4j.*;
 
 import java.io.*;
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * FileGetController
  */
 
+@Controller
+@RequestMapping("^/public/documents/.*")
 public class FileGetController extends PublicController
 {
   // security check is in getView() method

@@ -10,11 +10,13 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
 
 /**
  * DeletedPageListController
  */
 
+@Controller
 public class DeletedPageListController extends ListController
 {
   private static final DeletedPageService _deletedPageService = Factory.get(DeletedPageService.class);
@@ -35,5 +37,17 @@ public class DeletedPageListController extends ListController
   protected long count() throws Exception
   {
     return _deletedPageService.countByWiki(getIntParameter("wikiId"));
+  }
+
+  @Override
+  public String getDefaultObjectType()
+  {
+    return "deletedPage";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.my:/private/wiki/my.go", "${wiki.label}:/private/wiki/manage.go?id=${wiki.id}", "deletedPage.list" };
   }
 }

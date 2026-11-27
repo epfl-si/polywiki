@@ -12,11 +12,15 @@ import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.system.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * PageSearchByUserController
  */
 
+@Controller
+@RequestMapping("/private/page/search/byUser.go")
 public class PageSearchByUserController extends ListController
 {
   private static final PageService _pageService = Factory.get(PageService.class);
@@ -69,5 +73,23 @@ public class PageSearchByUserController extends ListController
     params.put(SearchService.PARAMETER_WORDS, q);
 
     return SearchService.fullTextQuery(params, wikis, countQuery);
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "page/search/byUser";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "wiki.my.search";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.my:/private/wiki/my.go", "wiki.my.search" };
   }
 }

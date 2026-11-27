@@ -15,11 +15,15 @@ import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.util.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * WikiAccessController
  */
 
+@Controller
+@RequestMapping("/private/wiki/access.go")
 public class WikiAccessController extends PrivateNoTokenController
 {
   private static final UserService _userService = Factory.get(UserService.class);
@@ -134,5 +138,23 @@ public class WikiAccessController extends PrivateNoTokenController
     setAttribute("count", roles.size());
 
     return VIEW_INDEX;
+  }
+
+  @Override
+  public String getDefaultViewBase()
+  {
+    return "wiki/access";
+  }
+
+  @Override
+  public String getDefaultTitle()
+  {
+    return "wiki.access.list";
+  }
+
+  @Override
+  public String[] getDefaultNavigation()
+  {
+    return new String[] { "wiki.my:/private/wiki/my.go", "wiki.access.list" };
   }
 }
