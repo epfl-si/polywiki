@@ -11,15 +11,16 @@ import com.appilis.core.cache.ICacheService;
 import com.appilis.core.datastore.IDatastoreService;
 import com.appilis.core.mail.IMailService;
 import com.appilis.core.payment.IPaymentService;
-import com.appilis.core.role.IRoleService;
 import com.appilis.core.system.Config;
+
+import ch.epfl.kis.polywiki.role.IRoleService;
 
 /**
  * The service locator. Phase 3 of the Appilis ejection: this registry is now
  * polywiki-owned and no longer delegates to the jar Factory. The property keys
  * still drive implementation selection (renamed in Phase 6), and the jar
- * Factory remains for the jar-internal callers (taglib, jar Controller
- * statics) until Phase 5 - it resolves the same properties to the same
+ * Factory remains for the remaining jar-internal callers (jar Controller
+ * statics) until Phase 6 - it resolves the same properties to the same
  * polywiki classes, and the heavy services (SessionFactory, CacheManager)
  * are static, so the two registries share all real resources.
  */

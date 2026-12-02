@@ -11,18 +11,17 @@ import java.util.List;
 import java.util.Map;
 
 import com.appilis.core.datastore.IDatastoreService;
-import com.appilis.core.role.IRoleService;
-import com.appilis.core.role.RoleEntry;
 
+import ch.epfl.kis.polywiki.role.IRoleService;
+import ch.epfl.kis.polywiki.role.RoleEntry;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.ArrayUtil;
 
 /**
  * The datastore-backed global role service with a full in-memory cache loaded
- * once at class initialization. The {@link IRoleService} interface and
- * {@link RoleEntry} stay on the jar as API types (jar Factory.roleService()
- * and the jar RoleTag cast to them) until Phase 5. Phase 3 of the Appilis
- * ejection: faithful port of
+ * once at class initialization. Phase 5 of the Appilis ejection: the role
+ * API types are now polywiki's ({@link IRoleService}, {@link RoleEntry}).
+ * Phase 3 of the Appilis ejection: faithful port of
  * com.appilis.core.role.impl.datastore.DatastoreRoleService.
  */
 public class DatastoreRoleService implements IRoleService {

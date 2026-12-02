@@ -6,10 +6,9 @@ package ch.epfl.kis.polywiki.service;
 
 import java.security.Principal;
 
-import com.appilis.core.role.IRoleService;
-
 import ch.epfl.kis.polywiki.model.BaseUser;
 import ch.epfl.kis.polywiki.model.UserOwnedObject;
+import ch.epfl.kis.polywiki.role.IRoleService;
 import ch.epfl.kis.polywiki.security.ISecurityContext;
 import ch.epfl.kis.polywiki.security.SecurityContextService;
 import ch.epfl.kis.polywiki.security.SystemSecurityContext;

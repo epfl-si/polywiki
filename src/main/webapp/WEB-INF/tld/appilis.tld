@@ -10,63 +10,13 @@
     <tlib-version>2.0</tlib-version>
     <short-name>a</short-name>
 
-    <!-- RoleTag -->
-    <tag>
-        <description>
-            Prints the tag body only if the logged user is in the given role.
-        </description>
-        <name>role</name>
-        <tag-class>com.appilis.core.jsp.taglib.RoleTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>name</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
-    <!-- PermTag -->
-    <tag>
-        <description>
-            Prints the tag body only if the logged user is in the given Perm.
-        </description>
-        <name>perm</name>
-        <tag-class>com.appilis.core.jsp.taglib.PermTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>name</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
-    <!-- ConfigTag -->
-    <tag>
-        <description>
-            Prints the tag body only if the given config property name has the given value.
-        </description>
-        <name>config</name>
-        <tag-class>com.appilis.core.jsp.taglib.ConfigTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>name</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>value</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
     <!-- BoxMessageTag -->
     <tag>
         <description>
             Prints a message of type "info", "success", "warning" or "error".
         </description>
         <name>boxMessage</name>
-        <tag-class>com.appilis.core.jsp.taglib.BoxMessageTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.BoxMessageTag</tag-class>
         <body-content>JSP</body-content>
         <attribute>
             <name>type</name>
@@ -85,66 +35,16 @@
         </attribute>
     </tag>
 
-    <!-- ConfirmationMessageTag -->
-    <tag>
-        <description>
-            Simple tag for printing a confirmation message, if any.
-        </description>
-        <name>confirmationMessage</name>
-        <tag-class>com.appilis.core.jsp.taglib.ConfirmationMessageTag</tag-class>
-        <body-content>JSP</body-content>
-    </tag>
-
     <!-- FlashMessageTag -->
     <tag>
         <description>
             Simple tag for printing a flash message, if any.
         </description>
         <name>flashMessage</name>
-        <tag-class>com.appilis.core.jsp.taglib.FlashMessageTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.FlashMessageTag</tag-class>
         <body-content>JSP</body-content>
         <attribute>
             <name>showType</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
-    <!-- LinkTag -->
-    <tag>
-        <description>
-            Prints a link.
-        </description>
-        <name>a</name>
-        <tag-class>com.appilis.core.jsp.taglib.LinkTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>id</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>perm</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>li</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>message</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>href</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>css</name>
             <required>false</required>
             <rtexprvalue>true</rtexprvalue>
         </attribute>
@@ -156,34 +56,7 @@
             Prints the appropriate count message
         </description>
         <name>countMessage</name>
-        <tag-class>com.appilis.core.jsp.taglib.CountMessageTag</tag-class>
-        <body-content>JSP</body-content>
-
-        <attribute>
-            <name>count</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>singular</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>plural</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
-    <!-- CountMessageInlineTag -->
-    <tag>
-        <description>
-            Like CountMessageTag, but prints the count message inline,
-            without the p html tag.
-        </description>
-        <name>countMessageInline</name>
-        <tag-class>com.appilis.core.jsp.taglib.CountMessageInlineTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.CountMessageTag</tag-class>
         <body-content>JSP</body-content>
 
         <attribute>
@@ -209,7 +82,7 @@
             Prints the message corresponding to the given key.
         </description>
         <name>message</name>
-        <tag-class>com.appilis.core.jsp.taglib.MessageTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.MessageTag</tag-class>
         <body-content>JSP</body-content>
 
         <!-- the message key -->
@@ -238,42 +111,11 @@
         </attribute>
     </tag>
 
-    <!-- TabsTag -->
-    <tag>
-        <description>Parent tag for the TabTag</description>
-        <name>tabs</name>
-        <tag-class>com.appilis.core.jsp.taglib.TabsTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>selected</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
-    <!-- TabTag -->
-    <tag>
-        <description>Tab tag</description>
-        <name>tab</name>
-        <tag-class>com.appilis.core.jsp.taglib.TabTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>label</name>
-            <required>true</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>url</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
     <!-- ListerTag -->
     <tag>
         <description>Value holder for his child tags</description>
         <name>lister</name>
-        <tag-class>com.appilis.core.jsp.taglib.ListerTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.ListerTag</tag-class>
         <body-content>JSP</body-content>
         <attribute>
             <name>sortDefault</name>
@@ -311,7 +153,7 @@
     <tag>
         <description>Print a lister column header</description>
         <name>listerHeader</name>
-        <tag-class>com.appilis.core.jsp.taglib.ListerHeaderTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.ListerHeaderTag</tag-class>
         <body-content>JSP</body-content>
         <attribute>
             <name>name</name>
@@ -347,7 +189,7 @@
             or uncheck all the column checkboxes with one click.
         </description>
         <name>listerSelectAllHeader</name>
-        <tag-class>com.appilis.core.jsp.taglib.ListerSelectAllHeaderTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.ListerSelectAllHeaderTag</tag-class>
         <body-content>JSP</body-content>
 
         <attribute>
@@ -371,44 +213,8 @@
     <tag>
         <description>Same as PagesTag, but for using inside a table lister</description>
         <name>listerPages</name>
-        <tag-class>com.appilis.core.jsp.taglib.ListerPagesTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.ListerPagesTag</tag-class>
         <body-content>JSP</body-content>
-    </tag>
-
-    <!-- ListerPagesSimpleTag -->
-    <tag>
-        <description>Same as ListerPagesTag, but with a simple output</description>
-        <name>listerPagesSimple</name>
-        <tag-class>com.appilis.core.jsp.taglib.ListerPagesSimpleTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>prefix</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>suffix</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-    </tag>
-
-    <!-- ListerPagesMobileTag -->
-    <tag>
-        <description>Same as ListerPagesTag, but for mobile clients</description>
-        <name>listerPagesMobile</name>
-        <tag-class>com.appilis.core.jsp.taglib.ListerPagesMobileTag</tag-class>
-        <body-content>JSP</body-content>
-        <attribute>
-            <name>prefix</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
-        <attribute>
-            <name>suffix</name>
-            <required>false</required>
-            <rtexprvalue>true</rtexprvalue>
-        </attribute>
     </tag>
 
     <!-- TokenTag -->
@@ -417,7 +223,7 @@
             This tag prints an hidden input form parameter containing a transaction key.
         </description>
         <name>token</name>
-        <tag-class>com.appilis.core.jsp.taglib.TokenTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.TokenTag</tag-class>
         <body-content>JSP</body-content>
     </tag>
 
@@ -427,7 +233,7 @@
             Puts the focus on the given input and sets the carret at the end.
         </description>
         <name>focus</name>
-        <tag-class>com.appilis.core.jsp.taglib.FocusTag</tag-class>
+        <tag-class>ch.epfl.kis.polywiki.jsp.taglib.FocusTag</tag-class>
         <body-content>JSP</body-content>
         <attribute>
             <description>If true (the default) show the page list (1, 2, 3, etc.), if false just show the Previous and Next links</description>

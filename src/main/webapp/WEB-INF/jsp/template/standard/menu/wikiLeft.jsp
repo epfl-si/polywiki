@@ -1,4 +1,4 @@
-<%@ page import="com.appilis.core.security.*"%>
+<%@ page import="ch.epfl.kis.polywiki.security.*"%>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <%@ taglib uri="/tags/appilis" prefix="a" %>
 
