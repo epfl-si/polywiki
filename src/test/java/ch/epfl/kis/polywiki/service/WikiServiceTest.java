@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.model.file.*;
 import ch.epfl.kis.polywiki.util.*;
@@ -44,7 +45,7 @@ public class WikiServiceTest extends BaseTest
 
     _wikiService.update(wiki);
 
-    List<Wiki> publicWikis = _wikiService.publicWikis("-id", 0, 100);
+    List<Wiki> publicWikis = _wikiService.publicWikis(Sort.desc("id"), 0, 100);
 
     for (Wiki publicWiki : publicWikis)
     {

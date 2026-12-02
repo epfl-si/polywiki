@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.validator.*;
@@ -116,6 +117,6 @@ public class CommentService extends BusinessObjectService
    */
   public Collection<Comment> lastByPageId(long pageId, int num)
   {
-    return _datastore.byAttribute(Comment.class, "pageId", pageId, "-id", 0, num);
+    return _datastore.byAttribute(Comment.class, "pageId", pageId, Sort.desc("id").toWire(), 0, num);
   }
 }

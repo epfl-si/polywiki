@@ -11,6 +11,7 @@ import java.util.List;
 import com.appilis.core.datastore.IDatastoreService;
 import com.appilis.core.service.ServiceMeta;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.BusinessObject;
 import ch.epfl.kis.polywiki.role.IObjectRoleService;
 import ch.epfl.kis.polywiki.role.ObjectRole;
@@ -97,9 +98,9 @@ public class DatastoreObjectRoleService extends BusinessObjectService implements
   }
 
   @Override
-  public List<ObjectRole> byBusinessObject(BusinessObject object, String sort, int offset, int limit) {
+  public List<ObjectRole> byBusinessObject(BusinessObject object, Sort sort, int offset, int limit) {
     Object[] attributesValues = new Object[] { object.getId(), object.getClass().getName() };
-    return _datastore.byAttributes(ObjectRole.class, BY_BUSINESS_OBJECT_ATTRIBUTES, attributesValues, sort, offset, limit);
+    return _datastore.byAttributes(ObjectRole.class, BY_BUSINESS_OBJECT_ATTRIBUTES, attributesValues, Sort.toWire(sort), offset, limit);
   }
 
   @Override

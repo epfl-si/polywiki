@@ -6,6 +6,7 @@ package ch.epfl.kis.polywiki.system.mvc.controller;
 
 import java.util.List;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.BaseUser;
 import ch.epfl.kis.polywiki.service.BaseSecurityService;
 
@@ -35,9 +36,9 @@ public class MyController extends ListController {
 
   @Override
   @SuppressWarnings("unchecked")
-  protected List find(String sort, int offset, int limit) throws Exception {
+  protected List find(Sort sort, int offset, int limit) throws Exception {
     BaseUser user = BaseSecurityService.getBaseUser();
-    return _datastore.byAttribute(this.getObjectClass(), "userId", user.getId(), sort, offset, limit);
+    return _datastore.byAttribute(this.getObjectClass(), "userId", user.getId(), Sort.toWire(sort), offset, limit);
   }
 
   @Override

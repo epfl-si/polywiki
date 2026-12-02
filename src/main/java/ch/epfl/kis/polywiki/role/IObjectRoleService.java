@@ -7,6 +7,7 @@ package ch.epfl.kis.polywiki.role;
 import java.security.Principal;
 import java.util.List;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.BusinessObject;
 
 /**
@@ -36,7 +37,7 @@ public interface IObjectRoleService {
 
   List<ObjectRole> all();
 
-  List<ObjectRole> byBusinessObject(BusinessObject object, String sort, int offset, int limit);
+  List<ObjectRole> byBusinessObject(BusinessObject object, Sort sort, int offset, int limit);
 
   long countByBusinessObject(BusinessObject object);
 

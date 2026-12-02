@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
@@ -398,9 +399,9 @@ public class PageService extends BusinessObjectService
    * @param limit the maximum number of objects to return.
    * @return the pages corresponding to the given query string and attributes.
    */
-  public List<Page> byQuery(String queryString, String[] queryAttributes, String sort, int offset, int limit)
+  public List<Page> byQuery(String queryString, String[] queryAttributes, Sort sort, int offset, int limit)
   {
-    return _datastore.byQuery(Page.class, queryString, queryAttributes, sort, offset, limit);
+    return _datastore.byQuery(Page.class, queryString, queryAttributes, Sort.toWire(sort), offset, limit);
   }
 
   /**

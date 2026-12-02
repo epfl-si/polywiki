@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.mvc.pageArchive;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
@@ -31,7 +32,7 @@ public class PageArchiveByWikiController extends ListController
   }
 
   @Override
-  protected List find(String sort, int offset, int limit) throws Exception
+  protected List find(Sort sort, int offset, int limit) throws Exception
   {
     return _pageArchiveService.byWiki(getIdParameter(), sort, offset, limit);
   }

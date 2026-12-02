@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
 import com.appilis.core.system.*;
@@ -50,7 +51,7 @@ public class DeletedPageServiceTest extends BaseWikiTest
       _pageService.delete(page);
     }
 
-    List<DeletedPage> _deletedPages = _deletedPageService.byWiki(wiki.getId(), "id desc", 0, 1000);
+    List<DeletedPage> _deletedPages = _deletedPageService.byWiki(wiki.getId(), Sort.desc("id"), 0, 1000);
 
     assertEquals(count, _deletedPages.size());
 

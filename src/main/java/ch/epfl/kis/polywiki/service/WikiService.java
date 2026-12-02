@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
@@ -237,9 +238,9 @@ public class WikiService extends BusinessObjectService
    * @param limit the maximum number of objects to return.
    * @return the public wikis.
    */
-  public List<Wiki> publicWikis(String sort, int offset, int limit)
+  public List<Wiki> publicWikis(Sort sort, int offset, int limit)
   {
-    return _datastore.byAttribute(Wiki.class, "isPublic", Boolean.TRUE, sort, offset, limit);
+    return _datastore.byAttribute(Wiki.class, "isPublic", Boolean.TRUE, Sort.toWire(sort), offset, limit);
   }
 
   /**
@@ -261,11 +262,11 @@ public class WikiService extends BusinessObjectService
    * @param limit the maximum number of objects to return.
    * @return the public Wikis matching the given query (search is done in label and description).
    */
-  public List<Wiki> byKeyword(String query, String sort, int offset, int limit)
+  public List<Wiki> byKeyword(String query, Sort sort, int offset, int limit)
   {
     String fullTextQuery = buildFullTextQuery(query, false);
 
-    return _datastore.byQuery(Wiki.class, fullTextQuery, null, sort, offset, limit);
+    return _datastore.byQuery(Wiki.class, fullTextQuery, null, Sort.toWire(sort), offset, limit);
   }
 
   /**

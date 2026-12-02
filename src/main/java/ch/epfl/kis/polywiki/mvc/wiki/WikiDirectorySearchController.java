@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.mvc.wiki;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
@@ -27,7 +28,7 @@ public class WikiDirectorySearchController extends ListController
   private static final WikiService _wikiService = Factory.get(WikiService.class);
 
   @Override
-  protected List find(String sort, int offset, int limit) throws Exception
+  protected List find(Sort sort, int offset, int limit) throws Exception
   {
     String keyword = getAlphanumericParameter("q", " '.-");
     String startsWith = getAlphaParameter("s");
@@ -49,9 +50,9 @@ public class WikiDirectorySearchController extends ListController
   }
 
   @Override
-  protected String getSortDefault()
+  protected Sort getSortDefault()
   {
-    return "label";
+    return Sort.asc("label");
   }
 
   @Override

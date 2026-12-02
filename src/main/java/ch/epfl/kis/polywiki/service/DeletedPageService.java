@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import com.appilis.core.service.*;
 import org.apache.commons.beanutils.*;
@@ -71,9 +72,9 @@ public class DeletedPageService extends BusinessObjectService
    * @param limit the number of objects to return.
    * @return the DeletedPages for the given wikiId.
    */
-  public List<DeletedPage> byWiki(long wikiId, String sort, int offset, int limit)
+  public List<DeletedPage> byWiki(long wikiId, Sort sort, int offset, int limit)
   {
-    return _datastore.byAttribute(DeletedPage.class, "wikiId", wikiId, sort, offset, limit);
+    return _datastore.byAttribute(DeletedPage.class, "wikiId", wikiId, Sort.toWire(sort), offset, limit);
   }
 
   /**

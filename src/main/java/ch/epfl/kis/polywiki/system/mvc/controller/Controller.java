@@ -16,7 +16,6 @@ import java.util.Map;
 import com.appilis.core.datastore.IDatastoreService;
 import ch.epfl.kis.polywiki.model.UserOwnedObject;
 import ch.epfl.kis.polywiki.model.BaseUser;
-import com.appilis.core.mvc.controller.ControllerMeta;
 import com.appilis.core.service.ServiceMeta;
 import ch.epfl.kis.polywiki.service.BaseSecurityService;
 import ch.epfl.kis.polywiki.service.PermService;
@@ -58,7 +57,7 @@ import jakarta.servlet.jsp.PageContext;
  * Still riding on the jar until later phases: Factory/datastore and the
  * service/role layer (phase 2-3), Config/Message/ApplicationResources
  * (phase 4). The controller metadata is as code: {@link #meta()} reads the
- * {@link ControllerMeta} values registered at boot by PolywikiRoutes from the
+ * {@link MetaValues} values registered at boot by PolywikiRoutes from the
  * Spring {@code @Controller} annotations and the getDefault*() hooks.</p>
  */
 public abstract class Controller {
@@ -144,7 +143,7 @@ public abstract class Controller {
   private static final Map<String, Class> _servicesCache = new HashMap<String, Class>();
   private static final Map<String, String> _objectTypesCache = new HashMap<String, String>();
   private static final Map<String, String> _successesCache = new HashMap<String, String>();
-  private static final Map<String, ControllerMeta> _controllerMetasCache = new HashMap<String, ControllerMeta>();
+  private static final Map<String, MetaValues> _controllerMetasCache = new HashMap<String, MetaValues>();
 
   protected HttpServletRequest _request;
   protected HttpServletResponse _response;
@@ -230,7 +229,7 @@ public abstract class Controller {
     return _serviceMetasCache.get(this.getClass().getName());
   }
 
-  public static void setControllerMeta(String className, ControllerMeta controllerMeta) {
+  public static void setControllerMeta(String className, MetaValues controllerMeta) {
     _controllerMetasCache.put(className, controllerMeta);
   }
 
@@ -323,11 +322,11 @@ public abstract class Controller {
    * The controller metadata, as code: the {@link MetaValues} registered for
    * this controller class at boot by PolywikiRoutes (from the Spring
    * <code>@Controller</code>/<code>@RequestMapping</code> annotations and the
-   * getDefault*() hooks), or the pure ControllerMeta defaults for the
+   * getDefault*() hooks), or the pure MetaValues defaults for the
    * controllers that have no route (the 404/500 fallbacks).
    */
-  public final ControllerMeta meta() {
-    ControllerMeta controllerMeta = _controllerMetasCache.get(this.getClass().getName());
+  public final MetaValues meta() {
+    MetaValues controllerMeta = _controllerMetasCache.get(this.getClass().getName());
     return controllerMeta != null ? controllerMeta : MetaValues.defaults();
   }
 

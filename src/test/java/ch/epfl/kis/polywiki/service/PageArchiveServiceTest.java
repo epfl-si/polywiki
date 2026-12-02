@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
 import com.appilis.core.system.*;
@@ -196,7 +197,7 @@ public class PageArchiveServiceTest extends BaseWikiTest
 
     Collection<Wiki> wikis = _wikiService.byUser(user, false);
 
-    Collection<PageArchive> pages = _pageArchiveService.byWikis(wikis, "created DESC", 0, 100);
+    Collection<PageArchive> pages = _pageArchiveService.byWikis(wikis, Sort.desc("created"), 0, 100);
 
     for (Page page : pages)
     {
@@ -212,7 +213,7 @@ public class PageArchiveServiceTest extends BaseWikiTest
 
     Collection<Wiki> wikis = _wikiService.byUser(user, false);
 
-    List<PageArchive> pages = _pageArchiveService.byWikis(wikis, "created DESC", 0, 100);
+    List<PageArchive> pages = _pageArchiveService.byWikis(wikis, Sort.desc("created"), 0, 100);
 
     long count = _pageArchiveService.countByWikis(wikis);
 

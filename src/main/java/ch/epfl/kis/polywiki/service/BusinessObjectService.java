@@ -11,6 +11,7 @@ import com.appilis.core.cache.ICacheService;
 import com.appilis.core.datastore.IDatastoreService;
 import com.appilis.core.service.app.AnnotationService;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.system.Factory;
 
 /**
@@ -97,8 +98,8 @@ public abstract class BusinessObjectService {
   }
 
   @SuppressWarnings("unchecked")
-  public List all(String sort, int offset, int limit) {
-    return _datastore.all(this.objectClass(), sort, offset, limit);
+  public List all(Sort sort, int offset, int limit) {
+    return _datastore.all(this.objectClass(), Sort.toWire(sort), offset, limit);
   }
 
   protected void checkPerm(String perm) {

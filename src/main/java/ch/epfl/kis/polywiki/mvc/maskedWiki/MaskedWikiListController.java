@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.mvc.maskedWiki;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
@@ -33,7 +34,7 @@ public class MaskedWikiListController extends ListController
   }
 
   @Override
-  protected List find(String sort, int offset, int limit) throws Exception
+  protected List find(Sort sort, int offset, int limit) throws Exception
   {
     List<MaskedWiki> objects = _maskedWikiService.byUser(SecurityService.getUser());
 

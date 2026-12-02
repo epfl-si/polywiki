@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.mvc.wiki;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.*;
@@ -128,7 +129,7 @@ public class WikiAccessController extends PrivateNoTokenController
     setAttribute("userRole", role);
 
     // wiki roles
-    List roles = _objectRoleService.byBusinessObject(wiki, "principalLabel", 0, 100);
+    List roles = _objectRoleService.byBusinessObject(wiki, Sort.asc("principalLabel"), 0, 100);
 
     // user role message
     String message = Message.format("wiki.access.yourLevel", locale, Message.format("user.role." + role + ".label.full", locale, wiki.getAbsoluteUrl()));

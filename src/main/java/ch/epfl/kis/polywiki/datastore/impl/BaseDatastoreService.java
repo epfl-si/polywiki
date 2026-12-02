@@ -11,6 +11,7 @@ import java.util.Map;
 import com.appilis.core.cache.ICacheService;
 import com.appilis.core.datastore.IDatastoreService;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.system.Factory;
 
 /**
@@ -43,11 +44,9 @@ public abstract class BaseDatastoreService implements IDatastoreService {
     if (sort == null) {
       return true;
     }
-    if (sort.startsWith("-")) {
-      sort = sort.substring(1);
-    }
+    Sort sortSpec = Sort.fromWire(sort);
     Map<String, String> allowed = _allowedSort.get(klass);
-    return allowed != null && allowed.containsKey(sort);
+    return sortSpec != null && allowed != null && allowed.containsKey(sortSpec.column());
   }
 
   @Override
@@ -106,13 +105,13 @@ public abstract class BaseDatastoreService implements IDatastoreService {
 
   @Override
   public <T> T first(Class<? extends T> klass) {
-    List<T> all = this.all(klass, "created", 0, 1);
+    List<T> all = this.all(klass, Sort.asc("created").toWire(), 0, 1);
     return all.get(0);
   }
 
   @Override
   public <T> T last(Class<? extends T> klass) {
-    List<T> all = this.all(klass, "-created", 0, 1);
+    List<T> all = this.all(klass, Sort.desc("created").toWire(), 0, 1);
     return all.get(0);
   }
 }

@@ -24,9 +24,8 @@ import org.slf4j.LoggerFactory;
 
 import com.appilis.core.datastore.IDatastoreService;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.datastore.impl.BaseDatastoreService;
-import ch.epfl.kis.polywiki.util.Check;
-import ch.epfl.kis.polywiki.util.StringUtil;
 
 /**
  * The Hibernate 4.2 datastore. Phase 2 of the Appilis ejection: faithful port
@@ -634,14 +633,15 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     }
   }
 
+  /**
+   * Renders the sort for an ORDER BY clause. The (binary-only) IDatastoreService
+   * members carry sorts as wire strings ({@code [-]column}), so this is the one
+   * place left where the wire format is decoded next to SQL — the format itself
+   * lives in {@link Sort}.
+   */
   public static String getCleanSort(String sort) {
-    if (Check.isEmpty(sort)) {
-      return null;
-    }
-    if ((sort = StringUtil.alphanumeric(sort, ".-, ")).startsWith("-")) {
-      sort = sort.substring(1) + " DESC";
-    }
-    return sort;
+    Sort sortSpec = Sort.fromWire(sort);
+    return sortSpec != null ? sortSpec.column() + " " + sortSpec.direction().name() : null;
   }
 
   static {

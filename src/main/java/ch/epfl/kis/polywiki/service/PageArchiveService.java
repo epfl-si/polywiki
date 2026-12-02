@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import com.appilis.core.service.*;
 import ch.epfl.kis.polywiki.system.Factory;
@@ -129,9 +130,9 @@ public class PageArchiveService extends BusinessObjectService
    * @param limit the maximum number of objects to return.
    * @return the PageArchive having the given page id.
    */
-  public List<PageArchive> byPage(long pageId, String sort, int offset, int limit)
+  public List<PageArchive> byPage(long pageId, Sort sort, int offset, int limit)
   {
-    return _datastore.byAttribute(PageArchive.class, "pageId", pageId, sort, offset, limit);
+    return _datastore.byAttribute(PageArchive.class, "pageId", pageId, Sort.toWire(sort), offset, limit);
   }
 
   /**
@@ -154,9 +155,9 @@ public class PageArchiveService extends BusinessObjectService
    * @param limit the maximum number of objects to return.
    * @return the PageArchives for the given Wiki.
    */
-  public List<PageArchive> byWiki(long wikiId, String sort, int offset, int limit)
+  public List<PageArchive> byWiki(long wikiId, Sort sort, int offset, int limit)
   {
-    return _datastore.byAttribute(PageArchive.class, "wikiId", wikiId, sort, offset, limit);
+    return _datastore.byAttribute(PageArchive.class, "wikiId", wikiId, Sort.toWire(sort), offset, limit);
   }
 
   /**
@@ -168,7 +169,7 @@ public class PageArchiveService extends BusinessObjectService
    * @param limit the maximum number of objects to return.
    * @return the PageArchives for the given Wikis.
    */
-  public List<PageArchive> byWikis(Collection<Wiki> wikis, String sort, int offset, int limit)
+  public List<PageArchive> byWikis(Collection<Wiki> wikis, Sort sort, int offset, int limit)
   {
     if (wikis == null || wikis.isEmpty())
     {
@@ -186,7 +187,7 @@ public class PageArchiveService extends BusinessObjectService
 
     query.append(")");
 
-    return _datastore.byQuery(PageArchive.class, query.toString(), null, sort, offset, limit);
+    return _datastore.byQuery(PageArchive.class, query.toString(), null, Sort.toWire(sort), offset, limit);
   }
 
   /**
@@ -235,7 +236,7 @@ public class PageArchiveService extends BusinessObjectService
    */
   public PageArchive getLastRevision(Page page)
   {
-    Collection result = _datastore.byAttribute(PageArchive.class, "pageId", page.getId(), "-id", 0, 1);
+    Collection result = _datastore.byAttribute(PageArchive.class, "pageId", page.getId(), Sort.desc("id").toWire(), 0, 1);
 
     if (result.isEmpty())
     {
@@ -254,7 +255,7 @@ public class PageArchiveService extends BusinessObjectService
    */
   public List<PageArchive> lastByWikiId(long wikiId, int num)
   {
-    return _datastore.byAttribute(PageArchive.class, "wikiId", wikiId, "-id", 0, num);
+    return _datastore.byAttribute(PageArchive.class, "wikiId", wikiId, Sort.desc("id").toWire(), 0, num);
   }
 
   /**
@@ -266,6 +267,6 @@ public class PageArchiveService extends BusinessObjectService
    */
   public List<PageArchive> lastByPageId(long pageId, int num)
   {
-    return _datastore.byAttribute(PageArchive.class, "pageId", pageId, "-id", 0, num);
+    return _datastore.byAttribute(PageArchive.class, "pageId", pageId, Sort.desc("id").toWire(), 0, num);
   }
 }

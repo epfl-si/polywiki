@@ -4,27 +4,25 @@
 
 package ch.epfl.kis.polywiki.system.mvc.controller;
 
-import com.appilis.core.mvc.controller.ControllerMeta;
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.system.mvc.Route;
 
-import java.lang.annotation.Annotation;
-
 /**
- * The controller metadata, as code: an immutable implementation of the
- * (binary-only) Appilis {@code @ControllerMeta} annotation interface, built
- * from a {@link Route} at registration time instead of an annotation woven
- * into the compiled classes.
+ * The controller metadata, as code: the immutable values that the woven
+ * <code>@ControllerMeta</code> annotation used to carry, built from a
+ * {@link Route} at registration time.
  *
  * <p>Instances are registered per controller class by PolywikiRoutes and read
  * back through {@link Controller#meta()}. {@link #defaults()} answers for the
  * controllers that have no route (the 404/500 fallbacks); it mirrors the
- * annotation member defaults exactly. {@link #sort()} is the annotation
- * default: the route registry never carried a sort column, the list controllers
- * expose their sort through {@code getSortDefault()} overrides.</p>
+ * former annotation member defaults exactly. {@link #sort()} is the former
+ * annotation default as a typed {@link Sort}: the route registry never carried
+ * a sort column, the list controllers expose their sort through
+ * {@code getSortDefault()} overrides.</p>
  */
-public final class MetaValues implements ControllerMeta {
+public final class MetaValues {
 
-  private static final String SORT_DEFAULT = "-created";
+  private static final Sort SORT_DEFAULT = Sort.desc("created");
 
   private final String _template;
   private final String _menu;
@@ -95,98 +93,76 @@ public final class MetaValues implements ControllerMeta {
         "", "", new String[] { "" }, "", true, false, 0, false);
   }
 
-  @Override
   public String template() {
     return _template;
   }
 
-  @Override
   public String menu() {
     return _menu;
   }
 
-  @Override
   public String viewBase() {
     return _viewBase;
   }
 
-  @Override
   public Class<?> objectClass() {
     return _objectClass;
   }
 
-  @Override
   public String objectType() {
     return _objectType;
   }
 
-  @Override
-  public String sort() {
+  /** The default sort of the list controllers, as a typed {@link Sort}. */
+  public Sort sort() {
     return SORT_DEFAULT;
   }
 
-  @Override
   public String path() {
     return _path;
   }
 
-  @Override
   public String perm() {
     return _perm;
   }
 
-  @Override
   public Class<?> validator() {
     return _validator;
   }
 
-  @Override
   public Class<?> service() {
     return _service;
   }
 
-  @Override
   public String title() {
     return _title;
   }
 
-  @Override
   public String success() {
     return _success;
   }
 
-  @Override
   public String[] navigation() {
     return _navigation;
   }
 
-  @Override
   public String quota() {
     return _quota;
   }
 
-  @Override
   public boolean tokenCheck() {
     return _tokenCheck;
   }
 
-  @Override
   public boolean useMultipleTokens() {
     return _useMultipleTokens;
   }
 
-  @Override
   public int mobileSupport() {
     return _mobileSupport;
   }
 
-  @Override
   public boolean hasPreview() {
     return _hasPreview;
-  }
-
-  @Override
-  public Class<? extends Annotation> annotationType() {
-    return ControllerMeta.class;
   }
 }

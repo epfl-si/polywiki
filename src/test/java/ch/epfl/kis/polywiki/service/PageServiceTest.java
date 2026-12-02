@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
 import com.appilis.core.system.*;
@@ -81,7 +82,7 @@ public class PageServiceTest extends BaseWikiTest
     assertNull(_pageService.get(page.getId()));
 
     // archived page, test that we have the last version with a "delete" action
-    List<PageArchive> archivedPages = _pageArchiveService.byPage(page.getId(), "-id", 0, 100);
+    List<PageArchive> archivedPages = _pageArchiveService.byPage(page.getId(), Sort.desc("id"), 0, 100);
     assertEquals(2, archivedPages.size());
     PageArchive archive = archivedPages.iterator().next();
     assertEquals("delete", archive.getAction());
@@ -245,7 +246,7 @@ public class PageServiceTest extends BaseWikiTest
     assertNull(_deletedPageService.byPageId(id));
 
     // the archives, should have one instance of type insert
-    Collection<PageArchive> archives = _pageArchiveService.byPage(id, "-id", 0, 100);
+    Collection<PageArchive> archives = _pageArchiveService.byPage(id, Sort.desc("id"), 0, 100);
     assertEquals(1, archives.size());
     PageArchive archive = archives.iterator().next();
     assertEquals("insert", archive.getAction());
@@ -266,7 +267,7 @@ public class PageServiceTest extends BaseWikiTest
     assertNotNull(_deletedPageService.byPageId(id));
 
     // the archives, should now have 2 instances, last of type "delete"
-    archives = _pageArchiveService.byPage(id, "-id", 0, 100);
+    archives = _pageArchiveService.byPage(id, Sort.desc("id"), 0, 100);
     assertEquals(2, archives.size());
     archive = archives.iterator().next();
     assertEquals("delete", archive.getAction());
@@ -289,7 +290,7 @@ public class PageServiceTest extends BaseWikiTest
     assertEquals(id, restored.getId());
 
     // the archives, should now have 3 instances, last of type "restore"
-    archives = _pageArchiveService.byPage(id, "-id", 0, 100);
+    archives = _pageArchiveService.byPage(id, Sort.desc("id"), 0, 100);
     assertEquals(3, archives.size());
     archive = archives.iterator().next();
     assertEquals("restore", archive.getAction());

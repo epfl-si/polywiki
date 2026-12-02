@@ -6,14 +6,17 @@ package ch.epfl.kis.polywiki.system.mvc.controller;
 
 import java.util.List;
 
+import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.util.Check;
 import ch.epfl.kis.polywiki.util.NumberUtil;
-import ch.epfl.kis.polywiki.util.StringUtil;
 
 /**
  * Paginated listing backed by the datastore (phase 1 of the Appilis ejection:
- * faithful port of com.appilis.core.mvc.controller.ListController; the
- * datastore and meta().sort() stay on the jar until phases 2+).
+ * faithful port of com.appilis.core.mvc.controller.ListController). Sorts
+ * travel as {@link Sort} tuples, from {@link #getSort()} down to the services.
+ * The {@code ?sort=} request parameter and the (binary-only) IDatastoreService
+ * members still speak the legacy {@code -column} wire format; {@link Sort}
+ * owns its parsing and rendering.
  */
 public class ListController extends Controller {
 
@@ -45,7 +48,7 @@ public class ListController extends Controller {
     if (securityCheck != null) {
       return securityCheck;
     }
-    String sort = this.getSort();
+    Sort sort = this.getSort();
     int limit = this.getLimit();
     int offset = (NumberUtil.parseInt(this._request.getParameter(PARAMETER_PAGE), 1) - 1) * limit;
     List results = this.find(sort, offset, limit);
@@ -61,7 +64,9 @@ public class ListController extends Controller {
       count = this.count();
     }
     this.setAttribute(ATTRIBUTE_LIMIT, limit);
-    this.setAttributeUnescaped(ATTRIBUTE_SORT, sort);
+    // the (binary-only) ListerTag reads this attribute and renders it through
+    // toString(), i.e. the wire format
+    this.setAttribute(ATTRIBUTE_SORT, sort);
     this.setAttribute("a6Objects", results);
     this.setAttribute("a6Count", count);
     return this.getIndexView();
@@ -71,13 +76,13 @@ public class ListController extends Controller {
     return VIEW_EMPTY;
   }
 
-  protected String getSortDefault() {
+  protected Sort getSortDefault() {
     return this.meta().sort();
   }
 
   @SuppressWarnings("unchecked")
-  protected List find(String sort, int offset, int limit) throws Exception {
-    return _datastore.all(this.getObjectClass(), sort, offset, limit);
+  protected List find(Sort sort, int offset, int limit) throws Exception {
+    return _datastore.all(this.getObjectClass(), Sort.toWire(sort), offset, limit);
   }
 
   protected long count() throws Exception {
@@ -88,15 +93,15 @@ public class ListController extends Controller {
     return 20;
   }
 
-  public String getSort() {
+  public Sort getSort() {
     String unsafeSort = this.getUnsafeParameter(PARAMETER_SORT);
     if (Check.isEmpty(unsafeSort)) {
       return this.getSortDefault();
     }
-    String safeSort = StringUtil.alphanumeric(unsafeSort, "+-,");
-    if (!safeSort.equals(unsafeSort)) {
+    Sort sort = Sort.fromWire(unsafeSort);
+    if (sort == null) {
       return this.getSortDefault();
     }
-    return safeSort;
+    return sort;
   }
 }
