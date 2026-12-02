@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.form.*" %>
-<%@ page import="com.appilis.core.form.*" %>
+<%@ page import="ch.epfl.kis.polywiki.form.*" %>
 <%@ taglib uri="/tags/appilis" prefix="a" %>
 <a:flashMessage/>
 <%

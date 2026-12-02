@@ -4,19 +4,18 @@
 
 package ch.epfl.kis.polywiki.model;
 
-import java.io.Serializable;
-
 import ch.epfl.kis.polywiki.util.StringUtil;
 
+import java.io.Serializable;
+
 /**
- * The base of every persisted business object. Phase 2 of the Appilis
- * ejection: faithful port of com.appilis.core.model.BusinessObject. Living in
- * the model package means every polywiki model rebases onto it without any
- * source change (same-package classes win over wildcard imports). The
- * {@link Attribute} field-validation annotation stays on the jar while the jar
- * Validator reads it reflectively.
+ * Base class of the persistent business objects: synthetic id plus the
+ * equals/hashCode contract on it. Phase 8 of the Appilis ejection: faithful
+ * port of com.appilis.core.model.BusinessObject.
  */
-public abstract class BusinessObject implements Cloneable, Serializable {
+public abstract class BusinessObject
+  implements Cloneable,
+  Serializable {
 
   public static final int TYPE_TEXT = 0;
   public static final int TYPE_BIG_TEXT = 1;
@@ -36,18 +35,17 @@ public abstract class BusinessObject implements Cloneable, Serializable {
   private long _id;
 
   public long getId() {
-    return this._id;
+    return _id;
   }
 
   public void setId(long id) {
-    this._id = id;
+    _id = id;
   }
 
   public final String getObjectType() {
     return StringUtil.lowerCaseFirstChar(this.getClass().getSimpleName());
   }
 
-  @Override
   public boolean equals(Object other) {
     if (other == null) {
       return false;
@@ -58,21 +56,18 @@ public abstract class BusinessObject implements Cloneable, Serializable {
     if (other.getClass() != this.getClass()) {
       return false;
     }
-    long otherId = ((BusinessObject) other).getId();
-    return this._id == otherId;
+    long otherId = ((BusinessObject)other).getId();
+    return _id == otherId;
   }
 
-  @Override
   public int hashCode() {
-    return Long.valueOf(this._id).hashCode();
+    return Long.valueOf(_id).hashCode();
   }
 
-  @Override
   public String toString() {
-    return "[id = " + this._id + ", class = " + this.getClass().getName() + "]";
+    return "[id = " + _id + ", class = " + this.getClass().getName() + "]";
   }
 
-  @Override
   public Object clone() throws CloneNotSupportedException {
     return super.clone();
   }

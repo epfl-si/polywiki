@@ -10,7 +10,7 @@ import ch.epfl.kis.polywiki.validator.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.*;
-import com.appilis.core.validator.*;
+import ch.epfl.kis.polywiki.validator.*;
 
 import java.util.*;
 import org.springframework.stereotype.Controller;

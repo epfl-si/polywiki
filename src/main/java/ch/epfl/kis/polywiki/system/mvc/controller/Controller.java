@@ -24,7 +24,7 @@ import ch.epfl.kis.polywiki.system.ApplicationResources;
 import ch.epfl.kis.polywiki.system.Config;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.Message;
-import com.appilis.core.validator.Validator;
+import ch.epfl.kis.polywiki.validator.Validator;
 
 import org.apache.commons.lang.StringEscapeUtils;
 import org.slf4j.Logger;

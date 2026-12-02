@@ -5,7 +5,6 @@
 package ch.epfl.kis.polywiki.form;
 
 import ch.epfl.kis.polywiki.model.*;
-import com.appilis.core.form.*;
 import ch.epfl.kis.polywiki.system.*;
 
 import jakarta.servlet.jsp.*;

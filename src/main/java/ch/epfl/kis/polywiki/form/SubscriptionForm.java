@@ -4,8 +4,7 @@
 
 package ch.epfl.kis.polywiki.form;
 
-import com.appilis.core.form.*;
-import com.appilis.core.form.field.*;
+import ch.epfl.kis.polywiki.form.field.*;
 
 import jakarta.servlet.jsp.*;
 

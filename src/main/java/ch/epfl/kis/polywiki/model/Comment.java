@@ -5,7 +5,6 @@
 package ch.epfl.kis.polywiki.model;
 
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.model.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.*;
 

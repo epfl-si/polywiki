@@ -7,41 +7,43 @@ package ch.epfl.kis.polywiki.model;
 import java.util.Date;
 
 /**
- * A business object owned by a user. Phase 2 of the Appilis ejection: faithful
- * port of com.appilis.core.model.UserOwnedObject.
+ * A {@link BusinessObject} owned by a user, with creation tracking.
+ * Phase 8 of the Appilis ejection: faithful port of
+ * com.appilis.core.model.UserOwnedObject.
  */
-public class UserOwnedObject extends BusinessObject {
+public class UserOwnedObject
+  extends BusinessObject {
 
   private long _userId;
   private Date _created;
   private String _createdFootprint;
 
   public long getUserId() {
-    return this._userId;
+    return _userId;
   }
 
   public void setUserId(long userId) {
-    this._userId = userId;
+    _userId = userId;
   }
 
   public Date getCreated() {
-    return this._created;
+    return _created;
   }
 
   public void setCreated(Date created) {
-    this._created = created;
+    _created = created;
   }
 
   public String getCreatedFootprint() {
-    return this._createdFootprint;
+    return _createdFootprint;
   }
 
   public void setCreatedFootprint(String createdFootprint) {
-    this._createdFootprint = createdFootprint;
+    _createdFootprint = createdFootprint;
   }
 
   @Override
   public String toString() {
-    return "[id = " + this.getId() + ", userId = " + this._userId + ", class = " + this.getClass() + "]";
+    return "[id = " + getId() + ", userId = " + _userId + ", class = " + this.getClass() + "]";
   }
 }

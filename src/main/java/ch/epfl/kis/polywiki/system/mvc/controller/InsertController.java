@@ -9,7 +9,7 @@ import java.util.Map;
 
 import ch.epfl.kis.polywiki.service.ServiceMeta;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.validator.Validator;
+import ch.epfl.kis.polywiki.validator.Validator;
 
 import ch.epfl.kis.polywiki.util.HttpUtil;
 import ch.epfl.kis.polywiki.util.JspUtil;

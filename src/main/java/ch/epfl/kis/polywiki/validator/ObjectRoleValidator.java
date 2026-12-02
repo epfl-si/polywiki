@@ -11,7 +11,6 @@ import ch.epfl.kis.polywiki.role.ObjectRole;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.*;
-import com.appilis.core.validator.*;
 
 import java.util.*;
 

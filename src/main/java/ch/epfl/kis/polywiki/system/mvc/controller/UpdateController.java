@@ -9,7 +9,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.validator.Validator;
+import ch.epfl.kis.polywiki.validator.Validator;
 
 import org.apache.commons.beanutils.BeanUtils;
 

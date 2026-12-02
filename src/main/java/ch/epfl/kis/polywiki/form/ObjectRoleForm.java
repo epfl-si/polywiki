@@ -6,8 +6,7 @@ package ch.epfl.kis.polywiki.form;
 
 import ch.epfl.kis.polywiki.model.Group;
 import ch.epfl.kis.polywiki.service.SecurityService;
-import com.appilis.core.form.*;
-import com.appilis.core.form.field.*;
+import ch.epfl.kis.polywiki.form.field.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.role.ObjectRole;
 

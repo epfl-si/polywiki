@@ -4,7 +4,6 @@
 
 package ch.epfl.kis.polywiki.model;
 
-import com.appilis.core.model.*;
 
 import java.util.*;
 

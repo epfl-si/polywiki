@@ -4,7 +4,6 @@
 
 package ch.epfl.kis.polywiki.validator;
 
-import com.appilis.core.validator.*;
 
 import java.util.*;
 
