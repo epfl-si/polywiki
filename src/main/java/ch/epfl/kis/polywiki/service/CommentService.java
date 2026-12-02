@@ -118,4 +118,27 @@ public class CommentService extends BusinessObjectService
   {
     return _datastore.byAttribute(Comment.class, "pageId", pageId, Sort.desc("id").toWire(), 0, num);
   }
+
+  /**
+   * Returns the last Comments of the given wiki id. Comments are attached
+   * to pages, so the wiki's pages are resolved first.
+   *
+   * @param wikiId the wiki id.
+   * @param num the number of Comments to return.
+   * @return the last Comments of the given wiki id.
+   */
+  public Collection<Comment> lastByWikiId(long wikiId, int num)
+  {
+    List<Page> pages = _datastore.byAttribute(Page.class, "wikiId", wikiId);
+    if (pages.isEmpty())
+    {
+      return new ArrayList<Comment>();
+    }
+    Object[] pageIds = new Object[pages.size()];
+    for (int i = 0; i < pages.size(); i++)
+    {
+      pageIds[i] = pages.get(i).getId();
+    }
+    return _datastore.byAttributeOr(Comment.class, "pageId", pageIds, Sort.desc("id").toWire(), 0, num);
+  }
 }

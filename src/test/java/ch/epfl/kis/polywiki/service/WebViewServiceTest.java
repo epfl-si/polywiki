@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
-import com.appilis.core.test.*;
+import ch.epfl.kis.polywiki.test.*;
 import org.junit.*;
 
 /**

@@ -7,8 +7,8 @@ package ch.epfl.kis.polywiki.service;
 import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
-import com.appilis.core.system.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.system.*;
+import ch.epfl.kis.polywiki.util.*;
 import org.junit.*;
 
 import java.util.*;

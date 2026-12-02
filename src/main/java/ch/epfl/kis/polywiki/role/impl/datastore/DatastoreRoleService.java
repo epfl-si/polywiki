@@ -23,14 +23,6 @@ import ch.epfl.kis.polywiki.util.ArrayUtil;
  * API types are now polywiki's ({@link IRoleService}, {@link RoleEntry}).
  * Phase 3 of the Appilis ejection: faithful port of
  * com.appilis.core.role.impl.datastore.DatastoreRoleService.
- *
- * Unlike the cache and mail services, this class CANNOT also implement the
- * jar's com.appilis.core.role.IRoleService: the two interfaces use the two
- * distinct RoleEntry classes in their signatures, so the implementations
- * would clash on erasure. The jar Factory would throw a ClassCastException
- * if anything ever resolved "appilis.factory.roleService" through the jar -
- * today nothing does (the jar classes calling Factory.roleService() are
- * never loaded), and the whole concern dies with the jar in phase 9.
  */
 public class DatastoreRoleService implements IRoleService {
 

@@ -6,10 +6,10 @@ package ch.epfl.kis.polywiki.service;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
-import com.appilis.core.role.*;
-import com.appilis.core.role.impl.datastore.*;
-import com.appilis.core.security.*;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.role.*;
+import ch.epfl.kis.polywiki.role.impl.datastore.*;
+import ch.epfl.kis.polywiki.security.*;
+import ch.epfl.kis.polywiki.system.*;
 import org.junit.*;
 
 import java.util.List;

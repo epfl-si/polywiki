@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.util;
 
 import java.util.Properties;
 
-import com.appilis.core.system.ApplicationResources;
+import ch.epfl.kis.polywiki.system.ApplicationResources;
 
 import junit.framework.TestCase;
 

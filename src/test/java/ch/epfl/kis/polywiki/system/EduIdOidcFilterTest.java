@@ -8,7 +8,7 @@ import ch.epfl.kis.polywiki.system.oidc.EduIdConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderType;
 import ch.epfl.kis.polywiki.util.*;
-import com.appilis.core.system.Config;
+import ch.epfl.kis.polywiki.system.Config;
 import org.junit.*;
 import static org.junit.Assert.*;
 
@@ -113,7 +113,7 @@ public class EduIdOidcFilterTest extends BaseWikiTest
     // Skip this test if properties are not configured
     if (clientId == null || clientSecret == null || redirectUri == null)
     {
-      _log.debug("edu-ID properties not configured, skipping initialization test");
+      _log.fine("edu-ID properties not configured, skipping initialization test");
       return;
     }
 
@@ -129,7 +129,7 @@ public class EduIdOidcFilterTest extends BaseWikiTest
     {
       // Initialization may fail if edu-ID endpoints are not accessible
       // This is not a problem in a test environment
-      _log.debug("Filter initialization failed (expected in test environment): " + e.getMessage());
+      _log.fine("Filter initialization failed (expected in test environment): " + e.getMessage());
     }
   }
 

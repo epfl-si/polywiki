@@ -8,7 +8,7 @@ import ch.epfl.kis.polywiki.system.oidc.EntraIdConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderType;
 import ch.epfl.kis.polywiki.util.*;
-import com.appilis.core.system.Config;
+import ch.epfl.kis.polywiki.system.Config;
 import org.junit.*;
 import static org.junit.Assert.*;
 
@@ -114,7 +114,7 @@ public class EntraIdOidcFilterTest extends BaseWikiTest
     // Skip this test if properties are not configured
     if (tenantId == null || clientId == null || clientSecret == null || redirectUri == null)
     {
-      _log.debug("EntraID properties not configured, skipping initialization test");
+      _log.fine("EntraID properties not configured, skipping initialization test");
       return;
     }
 
@@ -130,7 +130,7 @@ public class EntraIdOidcFilterTest extends BaseWikiTest
     {
       // Initialization may fail if Entra ID endpoints are not accessible
       // This is not a problem in a test environment
-      _log.debug("Filter initialization failed (expected in test environment): " + e.getMessage());
+      _log.fine("Filter initialization failed (expected in test environment): " + e.getMessage());
     }
   }
 

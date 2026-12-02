@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.system.oidc;
 
 import ch.epfl.kis.polywiki.util.*;
-import com.appilis.core.system.Config;
+import ch.epfl.kis.polywiki.system.Config;
 import org.junit.*;
 import static org.junit.Assert.*;
 

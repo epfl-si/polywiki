@@ -6,8 +6,8 @@ package ch.epfl.kis.polywiki.util;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.system.*;
-import com.appilis.core.test.*;
+import ch.epfl.kis.polywiki.system.*;
+import ch.epfl.kis.polywiki.test.*;
 import org.junit.*;
 
 /**

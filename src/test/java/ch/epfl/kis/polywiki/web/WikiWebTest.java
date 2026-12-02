@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.web;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 import org.junit.*;
 
 /**

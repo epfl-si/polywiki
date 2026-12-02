@@ -5,7 +5,7 @@
 package ch.epfl.kis.core;
 
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.test.*;
+import ch.epfl.kis.polywiki.test.*;
 import com.novell.ldap.*;
 import org.junit.*;
 

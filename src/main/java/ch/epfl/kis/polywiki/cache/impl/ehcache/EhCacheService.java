@@ -19,17 +19,10 @@ import net.sf.ehcache.Element;
  * port of com.appilis.core.cache.impl.ehcache.EhCacheService. Phase 7 of the
  * Appilis ejection: the ICacheService API type is polywiki's now. Configured
  * in appilis.application.properties (appilis.factory.cache); reads
- * /ehcache.xml exactly like the jar version.
- *
- * Also implements the jar's ICacheService while the jar remains on the
- * classpath: the jar Factory resolves this class from the shared
- * "appilis.factory.cache" property and casts it to
- * com.appilis.core.cache.ICacheService (jar PermService/Controller static
- * init) - without the second interface that cast throws ClassCastException
- * on every authenticated form page. The two interfaces are method-identical,
- * so no bridge code is needed. Bridge dies with the jar in phase 9.
+ * /ehcache.xml exactly like the jar version. Phase 9: the jar is gone and
+ * the dual-interface bridge with it.
  */
-public class EhCacheService implements ICacheService, com.appilis.core.cache.ICacheService {
+public class EhCacheService implements ICacheService {
 
   private static Cache _cache;
 

@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.web;
 
 import ch.epfl.kis.polywiki.system.*;
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 import org.junit.*;
 import org.openqa.selenium.*;
 

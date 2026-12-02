@@ -38,10 +38,10 @@ configurations.all {
 // ---------------------------------------------------------------------------
 // commons-fileupload needs a jakarta build that Apache does not publish: the
 // 1.x line only speaks the legacy javax.servlet API, while this webapp runs on
-// Tomcat 10 (jakarta.*). Moving to commons-fileupload2 is not an option either,
-// because the binary-only libs/appilis-latest.jar is compiled against the 1.x
-// API (see com.appilis.core.servlet.FileUploadRequest). The upstream 1.6.0 jar
-// (fixes GHSA-7x9j-7223-rg5m / CVE-2016-1000031) is therefore fetched from
+// Tomcat 10 (jakarta.*). Moving to commons-fileupload2 is not an option
+// either: the polywiki upload code (ported from the appilis servlet classes)
+// is written against the 1.x API. The upstream 1.6.0 jar (fixes
+// GHSA-7x9j-7223-rg5m / CVE-2016-1000031) is therefore fetched from
 // Maven Central and bytecode-transformed javax->jakarta at build time with the
 // Eclipse Transformer (https://github.com/eclipse-transformer/transformer).
 // The transformed jar is generated in build/generated/, so no jar needs to be
@@ -105,8 +105,9 @@ dependencies {
     // libs required at runtime
     /////////////////////////////////////
 
-    // local libs
-    implementation fileTree(dir: 'libs', include: ['*.jar'], exclude: ['commons-fileupload-1.3.2.jar'])
+    // local libs (jrcs-diff: JRCS text diff, used by DiffService; the appilis
+    // jar was removed in phase 9 of the ejection)
+    implementation fileTree(dir: 'libs', include: ['jrcs-diff.jar'])
     // http://mvnrepository.com/artifact/org.owasp.antisamy/antisamy-project
     implementation 'org.owasp.antisamy:antisamy:1.5.3'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
@@ -116,7 +117,7 @@ dependencies {
     // http://mvnrepository.com/artifact/commons-fileupload/commons-fileupload
     // Built by the transformCommonsFileupload task: upstream 1.6.0 bytecode-
     // transformed javax.servlet -> jakarta.servlet for Tomcat 10, with the 1.x
-    // API kept intact for the binary-only libs/appilis-latest.jar
+    // API kept intact for the polywiki upload code
     // (fixes GHSA-7x9j-7223-rg5m / CVE-2016-1000031). No vendored jar in libs/.
     implementation files(commonsFileuploadJakartaJar) { builtBy 'transformCommonsFileupload' }
     // http://mvnrepository.com/artifact/commons-codec/commons-codec

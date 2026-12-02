@@ -6,9 +6,9 @@ package ch.epfl.kis.polywiki.util;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.test.*;
-import com.appilis.core.security.*;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.test.*;
+import ch.epfl.kis.polywiki.security.*;
+import ch.epfl.kis.polywiki.system.*;
 
 /**
  * Base test case for all the polywiki application test cases, providing

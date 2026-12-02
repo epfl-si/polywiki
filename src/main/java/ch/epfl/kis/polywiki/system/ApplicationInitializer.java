@@ -13,12 +13,11 @@ import java.util.Properties;
  * Loads the application properties and hands initialization to the class
  * named by the "appilis.applicationInitializer" property. Phase 6 of the
  * Appilis ejection: faithful port of
- * com.appilis.core.system.ApplicationInitializer, with two temporary bridges
- * until the remaining jar consumers leave: the properties are also published
- * to the jar ApplicationResources (the jar Validator and form classes still
- * read the jar Config at runtime), and the file / key names stay
- * "appilis.*" because the jar ApplicationInitializer and Factory (the live
- * tests bootstrap through them) read them literally.
+ * com.appilis.core.system.ApplicationInitializer. Phase 9: the jar bridge
+ * is gone - the properties are published only to the polywiki
+ * ApplicationResources. The file and key names keep their "appilis.*"
+ * names per the ejection decision (historical continuity, message keys
+ * likewise).
  */
 public class ApplicationInitializer {
 
@@ -37,7 +36,6 @@ public class ApplicationInitializer {
       Properties properties = new Properties();
       properties.load(ApplicationInitializer.class.getResourceAsStream("/" + PROPERTIES_FILE_NAME));
       ApplicationResources.setProperties(properties);
-      com.appilis.core.system.ApplicationResources.setProperties(properties);
       implementationClass = properties.getProperty(INITIALIZER_CLASS);
       if (implementationClass == null) {
         throw new RuntimeException("The property 'appilis.applicationInitializer' must be set in the properties file 'appilis.application.properties' to the class used for initialization");

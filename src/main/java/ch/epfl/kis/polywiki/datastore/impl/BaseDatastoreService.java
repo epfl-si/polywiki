@@ -19,11 +19,10 @@ import ch.epfl.kis.polywiki.system.Factory;
  * the Appilis ejection: faithful port of
  * com.appilis.core.datastore.impl.BaseDatastoreService. Phase 7 of the
  * Appilis ejection: the IDatastoreService/ICacheService API types are now
- * polywiki's; the class also still implements the jar IDatastoreService -
- * the live tests' jar BaseTest resolves the datastore through the jar
- * Factory, which casts to it (bridge until the jar leaves the classpath).
+ * polywiki's. Phase 9: the jar is gone and the dual-interface bridge
+ * with it.
  */
-public abstract class BaseDatastoreService implements IDatastoreService, com.appilis.core.datastore.IDatastoreService {
+public abstract class BaseDatastoreService implements IDatastoreService {
 
   protected static final ICacheService _cache = Factory.cache();
   private static final Map<String, Map<String, String>> _allowedSort = new HashMap<String, Map<String, String>>();

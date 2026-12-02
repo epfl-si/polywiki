@@ -20,17 +20,14 @@ import ch.epfl.kis.polywiki.system.mvc.controller.*;
 /**
  * ApplicationInitializer
  *
- * Phase 6 of the Appilis ejection: the bootstrap now runs on the polywiki
- * Config / ApplicationResources / Factory. Two temporary bridges keep the
- * jar-side consumers alive until their phases: this class also implements
- * the jar Initializer (the live tests bootstrap through the jar
- * ApplicationInitializer, which casts to it), and the locales are also
- * registered on the jar ApplicationResources (the jar initializer checks the
- * jar default locale, and the jar Validator / form classes read the jar
- * registry). When the properties are not published yet (jar-driven
- * bootstrap), they are loaded here.
+ * Phase 6 of the Appilis ejection: the bootstrap runs on the polywiki
+ * Config / ApplicationResources / Factory. Phase 9: the last jar bridges
+ * are gone - the properties live only in the polywiki ApplicationResources,
+ * and the initializer class is resolved against the polywiki Initializer.
+ * The properties file and key names keep their "appilis.*" names per the
+ * ejection decision (historical continuity, message keys likewise).
  */
-public class Init implements ch.epfl.kis.polywiki.system.Initializer, com.appilis.core.system.Initializer
+public class Init implements Initializer
 {
   @Override
   public void initialize(Map<String, String> params)
@@ -40,10 +37,6 @@ public class Init implements ch.epfl.kis.polywiki.system.Initializer, com.appili
     // register the Locales
     ApplicationResources.addLocale(Locale.FRENCH, true);
     ApplicationResources.addLocale(Locale.ENGLISH, false);
-    // bridge: the jar ApplicationInitializer checks the jar default locale,
-    // and the jar Validator / form classes read the jar registry
-    com.appilis.core.system.ApplicationResources.addLocale(Locale.FRENCH, true);
-    com.appilis.core.system.ApplicationResources.addLocale(Locale.ENGLISH, false);
 
     // email config
     IMailService mailService = Factory.get("appilis.factory.mail");

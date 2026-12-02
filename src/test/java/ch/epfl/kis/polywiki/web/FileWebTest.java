@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.web;
 
-import com.appilis.core.util.*;
+import ch.epfl.kis.polywiki.util.*;
 import org.junit.*;
 
 import java.net.*;
