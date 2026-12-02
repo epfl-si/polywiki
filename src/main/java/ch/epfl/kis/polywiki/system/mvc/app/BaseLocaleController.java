@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.system.mvc.app;
 
 import java.util.Locale;
 
-import com.appilis.core.system.ApplicationResources;
+import ch.epfl.kis.polywiki.system.ApplicationResources;
 
 import ch.epfl.kis.polywiki.system.mvc.controller.PublicController;
 

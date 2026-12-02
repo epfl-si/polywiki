@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.system.oidc;
 
-import com.appilis.core.system.Config;
+import ch.epfl.kis.polywiki.system.Config;
 
 import java.net.URI;
 import org.apache.logging.log4j.LogManager;

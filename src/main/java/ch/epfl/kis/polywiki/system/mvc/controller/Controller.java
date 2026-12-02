@@ -20,10 +20,10 @@ import com.appilis.core.service.ServiceMeta;
 import ch.epfl.kis.polywiki.service.BaseSecurityService;
 import ch.epfl.kis.polywiki.service.PermService;
 import ch.epfl.kis.polywiki.service.QuotaService;
-import com.appilis.core.system.ApplicationResources;
-import com.appilis.core.system.Config;
+import ch.epfl.kis.polywiki.system.ApplicationResources;
+import ch.epfl.kis.polywiki.system.Config;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.Message;
+import ch.epfl.kis.polywiki.system.Message;
 import com.appilis.core.validator.Validator;
 
 import org.apache.commons.lang.StringEscapeUtils;

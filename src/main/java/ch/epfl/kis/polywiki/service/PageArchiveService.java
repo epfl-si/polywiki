@@ -8,7 +8,7 @@ import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import com.appilis.core.service.*;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 
 import java.util.*;
 

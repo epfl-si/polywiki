@@ -2,7 +2,7 @@
 <?xml-stylesheet type="text/xsl" href="${pageContext.request.contextPath}/static/rss.xsl"?>
 <%@ page import="ch.epfl.kis.polywiki.model.*"%>
 <%@ page import="ch.epfl.kis.polywiki.service.*"%>
-<%@ page import="com.appilis.core.util.*"%>
+<%@ page import="ch.epfl.kis.polywiki.util.*"%>
 <%@ page import="org.apache.commons.lang.*"%>
 <%@ page import="java.util.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>

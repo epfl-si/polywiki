@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.model.*"%>
-<%@ page import="com.appilis.core.system.*" %>
+<%@ page import="ch.epfl.kis.polywiki.system.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <%
   Page archive = (Page) pageContext.findAttribute("archive");

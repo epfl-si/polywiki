@@ -9,7 +9,6 @@ import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 import org.apache.commons.fileupload.*;
 import org.apache.commons.fileupload.disk.*;

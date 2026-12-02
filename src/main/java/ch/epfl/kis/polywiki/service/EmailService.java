@@ -9,8 +9,7 @@ import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.Formatter;
 import com.appilis.core.mail.*;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
-import com.appilis.core.system.Message;
+import ch.epfl.kis.polywiki.system.Message;
 import org.slf4j.*;
 
 import jakarta.mail.*;

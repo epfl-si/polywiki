@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.system;
 
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 
 /**
  * Constants.

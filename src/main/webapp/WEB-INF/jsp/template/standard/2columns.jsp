@@ -1,4 +1,4 @@
-<%@ page import="com.appilis.core.mvc.controller.*" %>
+<%@ page import="ch.epfl.kis.polywiki.system.mvc.controller.*" %>
 <%
   Controller.setLocaleAttribute(request);
 

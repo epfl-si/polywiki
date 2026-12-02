@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.service.*,
-                 com.appilis.core.system.*"%>
+                 ch.epfl.kis.polywiki.system.*"%>
 <%@ page import="java.util.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <%@ taglib uri="/tags/appilis" prefix="a" %>

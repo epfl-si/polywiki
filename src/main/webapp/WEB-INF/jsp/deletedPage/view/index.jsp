@@ -1,6 +1,6 @@
 <%@ page import="ch.epfl.kis.polywiki.model.*" %>
-<%@ page import="com.appilis.core.mvc.controller.*" %>
-<%@ page import="com.appilis.core.system.*" %>
+<%@ page import="ch.epfl.kis.polywiki.system.mvc.controller.*" %>
+<%@ page import="ch.epfl.kis.polywiki.system.*" %>
 <%@ taglib uri="/tags/appilis" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <div style="font-weight: bold;font-size: 1.1em; background: #cccccc;padding: 1em; margin-bottom: 1em">

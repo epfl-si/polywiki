@@ -11,7 +11,6 @@ import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.validator.*;
 import com.appilis.core.service.*;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
 import org.apache.commons.beanutils.*;
 import org.slf4j.*;
 

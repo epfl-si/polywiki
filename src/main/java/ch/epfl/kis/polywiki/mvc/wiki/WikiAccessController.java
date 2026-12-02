@@ -12,7 +12,6 @@ import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.role.IObjectRoleService;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.util.*;

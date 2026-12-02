@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.service.*" %>
-<%@ page import="com.appilis.core.mvc.controller.*" %>
+<%@ page import="ch.epfl.kis.polywiki.system.mvc.controller.*" %>
 <%@ taglib uri="/tags/appilis" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <%

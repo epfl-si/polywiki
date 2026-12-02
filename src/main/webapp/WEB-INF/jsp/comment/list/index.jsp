@@ -1,6 +1,6 @@
 <%@ page import="ch.epfl.kis.polywiki.model.*"%>
 <%@ page import="ch.epfl.kis.polywiki.service.*"%>
-<%@ page import="com.appilis.core.system.Config" %>
+<%@ page import="ch.epfl.kis.polywiki.system.Config" %>
 <%@ page import="jakarta.servlet.jsp.jstl.core.*" %>
 <%@ taglib uri="/tags/appilis" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>

@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.jsp.taglib;
 
 import java.io.IOException;
 
-import com.appilis.core.system.Message;
+import ch.epfl.kis.polywiki.system.Message;
 
 import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
 import ch.epfl.kis.polywiki.util.Check;

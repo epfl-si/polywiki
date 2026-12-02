@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.model.file;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 
 import java.nio.file.*;
 import java.io.*;

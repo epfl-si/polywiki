@@ -7,17 +7,15 @@ package ch.epfl.kis.polywiki.system;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.appilis.core.system.Application;
-
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 
 /**
  * The servlet-context bootstrap: starts the application (properties, Config,
- * services) when the webapp deploys and stops it on undeploy. The Application
- * class itself stays on the jar until Phase 6. Phase 3 of the Appilis
- * ejection: faithful port of com.appilis.core.system.ApplicationListener, so
- * web.xml no longer references the jar.
+ * services) when the webapp deploys and stops it on undeploy. Phase 6 of the
+ * Appilis ejection: the Application class is now polywiki's. Phase 3 of the
+ * Appilis ejection: faithful port of com.appilis.core.system.ApplicationListener,
+ * so web.xml no longer references the jar.
  */
 public class ApplicationListener implements ServletContextListener {
 

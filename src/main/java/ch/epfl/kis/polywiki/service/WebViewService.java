@@ -8,7 +8,7 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.Formatter;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.role.ObjectRole;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
 import org.apache.commons.lang.*;
 

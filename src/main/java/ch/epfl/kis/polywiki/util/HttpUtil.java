@@ -21,6 +21,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
+import ch.epfl.kis.polywiki.system.Config;
+
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -44,7 +46,7 @@ public class HttpUtil {
 
   public static String encode(String string) {
     try {
-      return URLEncoder.encode(string, com.appilis.core.system.Config.get("appilis.site.encoding"));
+      return URLEncoder.encode(string, Config.get("appilis.site.encoding"));
     }
     catch (UnsupportedEncodingException e) {
       throw new RuntimeException(e);
@@ -98,7 +100,7 @@ public class HttpUtil {
   }
 
   public static String decode(String string) {
-    return HttpUtil.decode(string, com.appilis.core.system.Config.get("appilis.site.encoding"));
+    return HttpUtil.decode(string, Config.get("appilis.site.encoding"));
   }
 
   public static String decode(String string, String encoding) {

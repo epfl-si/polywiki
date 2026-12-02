@@ -11,7 +11,7 @@ import ch.epfl.kis.polywiki.role.IObjectRoleService;
 import ch.epfl.kis.polywiki.role.ObjectRole;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 import org.springframework.stereotype.Controller;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 

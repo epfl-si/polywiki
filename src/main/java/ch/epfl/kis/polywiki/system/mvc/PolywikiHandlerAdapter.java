@@ -6,8 +6,8 @@ package ch.epfl.kis.polywiki.system.mvc;
 
 import ch.epfl.kis.polywiki.system.MvcConfig;
 import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
-import com.appilis.core.system.Config;
-import com.appilis.core.system.Message;
+import ch.epfl.kis.polywiki.system.Config;
+import ch.epfl.kis.polywiki.system.Message;
 import ch.epfl.kis.polywiki.util.Check;
 import ch.epfl.kis.polywiki.util.HttpUtil;
 import ch.epfl.kis.polywiki.util.NumberUtil;

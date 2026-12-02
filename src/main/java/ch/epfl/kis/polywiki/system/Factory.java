@@ -11,18 +11,19 @@ import com.appilis.core.cache.ICacheService;
 import com.appilis.core.datastore.IDatastoreService;
 import com.appilis.core.mail.IMailService;
 import com.appilis.core.payment.IPaymentService;
-import com.appilis.core.system.Config;
 
 import ch.epfl.kis.polywiki.role.IRoleService;
 
 /**
  * The service locator. Phase 3 of the Appilis ejection: this registry is now
- * polywiki-owned and no longer delegates to the jar Factory. The property keys
- * still drive implementation selection (renamed in Phase 6), and the jar
- * Factory remains for the remaining jar-internal callers (jar Controller
- * statics) until Phase 6 - it resolves the same properties to the same
- * polywiki classes, and the heavy services (SessionFactory, CacheManager)
- * are static, so the two registries share all real resources.
+ * polywiki-owned and no longer delegates to the jar Factory. Phase 6 of the
+ * Appilis ejection: the polywiki code resolves services through this
+ * registry only; the jar Factory remains solely for jar-internal callers
+ * (the live tests' jar BaseTest bootstrap) and shares all real resources
+ * (the heavy services - SessionFactory, CacheManager - are static). The
+ * properties file and the appilis.* keys keep their names until the jar
+ * leaves the classpath: the jar ApplicationInitializer and Factory read
+ * them literally.
  */
 public class Factory {
 

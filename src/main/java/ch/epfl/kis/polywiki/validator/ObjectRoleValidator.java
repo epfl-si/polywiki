@@ -10,7 +10,7 @@ import ch.epfl.kis.polywiki.role.IObjectRoleService;
 import ch.epfl.kis.polywiki.role.ObjectRole;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 import com.appilis.core.validator.*;
 
 import java.util.*;

@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.listener;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.Factory;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 
 /**
  * Listeners for the CommentService regarding linked objects.

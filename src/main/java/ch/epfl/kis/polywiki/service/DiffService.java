@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.service;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
-import com.appilis.core.system.*;
+import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
 import org.apache.commons.jrcs.diff.*;
 import org.apache.commons.jrcs.diff.myers.*;

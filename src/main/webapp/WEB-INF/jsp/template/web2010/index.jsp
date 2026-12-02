@@ -2,8 +2,8 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <%@ page import="ch.epfl.kis.polywiki.model.*" %>
 <%@ page import="ch.epfl.kis.polywiki.service.*" %>
-<%@ page import="com.appilis.core.mvc.controller.*" %>
-<%@ page import="com.appilis.core.util.*" %>
+<%@ page import="ch.epfl.kis.polywiki.system.mvc.controller.*" %>
+<%@ page import="ch.epfl.kis.polywiki.util.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <%
   Controller.setLocaleAttribute(request);
