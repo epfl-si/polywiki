@@ -8,8 +8,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.appilis.core.cache.ICacheService;
-import com.appilis.core.datastore.IDatastoreService;
+import ch.epfl.kis.polywiki.cache.ICacheService;
+import ch.epfl.kis.polywiki.datastore.IDatastoreService;
 
 import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.system.Factory;
@@ -17,11 +17,13 @@ import ch.epfl.kis.polywiki.system.Factory;
 /**
  * Datastore base: cached query variants plus first/last helpers. Phase 2 of
  * the Appilis ejection: faithful port of
- * com.appilis.core.datastore.impl.BaseDatastoreService; the
- * IDatastoreService/ICacheService API types stay on the jar until the security
- * layer (phase 3) and taglib (phase 5) stop consuming them.
+ * com.appilis.core.datastore.impl.BaseDatastoreService. Phase 7 of the
+ * Appilis ejection: the IDatastoreService/ICacheService API types are now
+ * polywiki's; the class also still implements the jar IDatastoreService -
+ * the live tests' jar BaseTest resolves the datastore through the jar
+ * Factory, which casts to it (bridge until the jar leaves the classpath).
  */
-public abstract class BaseDatastoreService implements IDatastoreService {
+public abstract class BaseDatastoreService implements IDatastoreService, com.appilis.core.datastore.IDatastoreService {
 
   protected static final ICacheService _cache = Factory.cache();
   private static final Map<String, Map<String, String>> _allowedSort = new HashMap<String, Map<String, String>>();

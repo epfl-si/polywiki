@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.service;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.Formatter;
-import com.appilis.core.mail.*;
+import ch.epfl.kis.polywiki.mail.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.Message;
 import org.slf4j.*;

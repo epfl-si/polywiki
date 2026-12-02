@@ -6,7 +6,6 @@ package ch.epfl.kis.polywiki.service;
 
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.validator.*;
-import com.appilis.core.service.*;
 import ch.epfl.kis.polywiki.util.*;
 
 import jakarta.mail.*;

@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.service;
 
-import com.appilis.core.service.ServiceMeta;
+import ch.epfl.kis.polywiki.service.ServiceMeta;
 import ch.epfl.kis.polywiki.system.Config;
 
 import ch.epfl.kis.polywiki.model.Quota;

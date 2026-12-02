@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.cache.impl.ehcache;
 
 import java.io.Serializable;
 
-import com.appilis.core.cache.ICacheService;
+import ch.epfl.kis.polywiki.cache.ICacheService;
 
 import ch.epfl.kis.polywiki.util.FileUtil;
 
@@ -16,11 +16,20 @@ import net.sf.ehcache.Element;
 
 /**
  * The ehcache-backed cache service. Phase 2 of the Appilis ejection: faithful
- * port of com.appilis.core.cache.impl.ehcache.EhCacheService, implementing the
- * jar ICacheService API type. Configured in appilis.application.properties
- * (appilis.factory.cache); reads /ehcache.xml exactly like the jar version.
+ * port of com.appilis.core.cache.impl.ehcache.EhCacheService. Phase 7 of the
+ * Appilis ejection: the ICacheService API type is polywiki's now. Configured
+ * in appilis.application.properties (appilis.factory.cache); reads
+ * /ehcache.xml exactly like the jar version.
+ *
+ * Also implements the jar's ICacheService while the jar remains on the
+ * classpath: the jar Factory resolves this class from the shared
+ * "appilis.factory.cache" property and casts it to
+ * com.appilis.core.cache.ICacheService (jar PermService/Controller static
+ * init) - without the second interface that cast throws ClassCastException
+ * on every authenticated form page. The two interfaces are method-identical,
+ * so no bridge code is needed. Bridge dies with the jar in phase 9.
  */
-public class EhCacheService implements ICacheService {
+public class EhCacheService implements ICacheService, com.appilis.core.cache.ICacheService {
 
   private static Cache _cache;
 

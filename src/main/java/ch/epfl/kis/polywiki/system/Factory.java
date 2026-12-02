@@ -7,10 +7,10 @@ package ch.epfl.kis.polywiki.system;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.appilis.core.cache.ICacheService;
-import com.appilis.core.datastore.IDatastoreService;
-import com.appilis.core.mail.IMailService;
-import com.appilis.core.payment.IPaymentService;
+import ch.epfl.kis.polywiki.cache.ICacheService;
+import ch.epfl.kis.polywiki.datastore.IDatastoreService;
+import ch.epfl.kis.polywiki.mail.IMailService;
+import ch.epfl.kis.polywiki.payment.IPaymentService;
 
 import ch.epfl.kis.polywiki.role.IRoleService;
 

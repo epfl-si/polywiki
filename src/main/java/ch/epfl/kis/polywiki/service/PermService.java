@@ -8,9 +8,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.appilis.core.cache.ICacheService;
-import com.appilis.core.datastore.IDatastoreService;
-import com.appilis.core.service.ServiceMeta;
+import ch.epfl.kis.polywiki.cache.ICacheService;
+import ch.epfl.kis.polywiki.datastore.IDatastoreService;
+import ch.epfl.kis.polywiki.service.ServiceMeta;
 
 import ch.epfl.kis.polywiki.model.BaseUser;
 import ch.epfl.kis.polywiki.model.Perm;

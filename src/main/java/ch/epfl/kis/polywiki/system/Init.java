@@ -13,7 +13,7 @@ import ch.epfl.kis.polywiki.listener.*;
 import ch.epfl.kis.polywiki.mvc.*;
 import ch.epfl.kis.polywiki.service.*;
 
-import com.appilis.core.mail.*;
+import ch.epfl.kis.polywiki.mail.*;
 
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 

@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.system.mvc.controller;
 import java.util.Locale;
 import java.util.Map;
 
-import com.appilis.core.service.ServiceMeta;
+import ch.epfl.kis.polywiki.service.ServiceMeta;
 import ch.epfl.kis.polywiki.system.Factory;
 import com.appilis.core.validator.Validator;
 

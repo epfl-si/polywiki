@@ -7,9 +7,9 @@ package ch.epfl.kis.polywiki.service;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.appilis.core.cache.ICacheService;
-import com.appilis.core.datastore.IDatastoreService;
-import com.appilis.core.service.app.AnnotationService;
+import ch.epfl.kis.polywiki.cache.ICacheService;
+import ch.epfl.kis.polywiki.datastore.IDatastoreService;
+import ch.epfl.kis.polywiki.service.AnnotationService;
 
 import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.system.Factory;
@@ -18,9 +18,10 @@ import ch.epfl.kis.polywiki.system.Factory;
  * The base of the business-object services. Phase 2 of the Appilis ejection:
  * faithful port of com.appilis.core.service.BusinessObjectService. Living in
  * the service package means every polywiki service rebases onto it without any
- * source change (same-package classes win over wildcard imports). The
- * {@link com.appilis.core.service.ServiceMeta} annotation stays on the jar
- * until Phase 4; the security service moved to this package in Phase 3.
+ * source change (same-package classes win over wildcard imports). Phase 7 of
+ * the Appilis ejection: the {@link ServiceMeta} annotation and the
+ * {@link AnnotationService} reader are polywiki's now; the security service
+ * moved to this package in Phase 3.
  */
 public abstract class BusinessObjectService {
 

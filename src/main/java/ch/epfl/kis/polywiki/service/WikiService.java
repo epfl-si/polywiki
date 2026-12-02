@@ -10,7 +10,6 @@ import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.validator.*;
 import ch.epfl.kis.polywiki.role.ObjectRole;
-import com.appilis.core.service.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.*;
 

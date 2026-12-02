@@ -8,8 +8,8 @@ import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.appilis.core.datastore.IDatastoreService;
-import com.appilis.core.service.ServiceMeta;
+import ch.epfl.kis.polywiki.datastore.IDatastoreService;
+import ch.epfl.kis.polywiki.service.ServiceMeta;
 
 import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.BusinessObject;

@@ -8,7 +8,6 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.role.IObjectRoleService;
 import ch.epfl.kis.polywiki.role.ObjectRole;
 import ch.epfl.kis.polywiki.role.impl.datastore.DatastoreObjectRoleService;
-import com.appilis.core.service.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.*;
 
