@@ -85,12 +85,6 @@ public class PolywikiHandlerAdapter implements HandlerAdapter
     return null;
   }
 
-  @Override
-  public long getLastModified(HttpServletRequest request, Object handler)
-  {
-    return -1;
-  }
-
   /**
    * Faithful port of MvcRouter.handleController: encoding, controller lifecycle
    * (execute, afterExecute, executeFilters), then the view type switch.

@@ -83,6 +83,40 @@ tasks.register('transformCommonsFileupload', JavaExec) {
     args configurations.commonsFileuploadUpstream.singleFile, commonsFileuploadJakartaJar
 }
 
+// ---------------------------------------------------------------------------
+// net.sf.ehcache:ehcache 2.10.9.2 is the "uber" distribution: besides the
+// net.sf.ehcache classes the app uses, it embeds a complete REST-management
+// tier (jersey + jetty 9.4.39 + jackson 2.11.1) under
+// rest-management-private-classpath/, with every class renamed to a
+// "<name>.class_terracotta" blob so that only ehcache's own management
+// classloader could ever load it. Polywiki never enables the REST tier, but
+// vulnerability scanners (Clair/trivy) fingerprint the embedded classes
+// byte-for-byte and flag ~7 third-party CVEs that are unreachable dead weight.
+// The stripEhcacheRest task repacks the upstream jar without that tier; the
+// war uses the stripped jar (runtime-identical, ~5 MB lighter).
+configurations {
+    ehcacheUpstream {
+        transitive = false
+    }
+}
+
+dependencies {
+    ehcacheUpstream 'net.sf.ehcache:ehcache:2.10.9.2'
+}
+
+def ehcacheStrippedJar = new File(buildDir, 'generated/ehcache-2.10.9.2-stripped.jar')
+
+tasks.register('stripEhcacheRest', Jar) {
+    group = 'build'
+    description = 'Repack ehcache 2.10.9.2 without the unused Terracotta REST-management tier (inert jetty/jackson blobs flagged by scanners).'
+    inputs.files configurations.ehcacheUpstream
+    outputs.file ehcacheStrippedJar
+    from { zipTree(configurations.ehcacheUpstream.singleFile) }
+    exclude 'rest-management-private-classpath/**'
+    destinationDirectory = layout.buildDirectory.dir('generated')
+    archiveFileName = 'ehcache-2.10.9.2-stripped.jar'
+}
+
 dependencies {
 
     // libs required only for compilation
@@ -109,6 +143,12 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['jrcs-diff.jar'])
     // http://mvnrepository.com/artifact/org.owasp.antisamy/antisamy-project
     implementation 'org.owasp.antisamy:antisamy:1.5.3'
+    // http://mvnrepository.com/artifact/xerces/xercesImpl
+    // 2.12.2: overrides the 2.9.1 that antisamy 1.5.3 pulls in via batik 1.7
+    // (fixes GHSA-vmqm-g3vh-847m / CVE-2012-0881 and GHSA-7j4h-8wpf-rqfh /
+    // CVE-2013-4002, DoS via crafted XML — reachable, since antisamy/nekohtml
+    // sanitize user-submitted content).
+    implementation 'xerces:xercesImpl:2.12.2'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
     // http://mvnrepository.com/artifact/commons-lang/commons-lang
@@ -124,11 +164,16 @@ dependencies {
     // http://mvnrepository.com/artifact/commons-io/commons-io
     implementation 'commons-io:commons-io:2.22.0'
     // http://mvnrepository.com/artifact/net.sf.ehcache/ehcache
-    implementation 'net.sf.ehcache:ehcache:2.10.9.2'
+    // Built by the stripEhcacheRest task: upstream 2.10.9.2 repacked without
+    // the unused Terracotta REST-management tier (inert jetty 9.4.39 /
+    // jackson 2.11.1 blobs under rest-management-private-classpath/ that
+    // vulnerability scanners flag). See the block above.
+    implementation files(ehcacheStrippedJar) { builtBy 'stripEhcacheRest' }
     // http://mvnrepository.com/artifact/org.jsoup/jsoup
-    // 1.17.2: fixes GHSA-m72m-mhq2-9p6c / CVE-2021-37714 (DoS via crafted
-    // HTML); the webapp only uses Jsoup.parse()/text(), a stable API.
-    implementation 'org.jsoup:jsoup:1.17.2'
+    // 1.23.2: fixes GHSA-m72m-mhq2-9p6c / CVE-2021-37714 (DoS via crafted
+    // HTML) and CVE-2026-75140; the webapp only uses Jsoup.parse()/text(), a
+    // stable API.
+    implementation 'org.jsoup:jsoup:1.23.2'
     // http://mvnrepository.com/artifact/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api
     implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'
     // http://mvnrepository.com/artifact/org.glassfish.web/jakarta.servlet.jsp.jstl
@@ -152,7 +197,9 @@ dependencies {
     // http://mvnrepository.com/artifact/org.eclipse.angus/angus-mail (remplacement de com.sun.mail:jakarta.mail pour 2.1.x)
     implementation 'org.eclipse.angus:angus-mail:2.0.5'
     // http://mvnrepository.com/artifact/org.freemarker/freemarker
-    implementation 'org.freemarker:freemarker:2.3.23'
+    // 2.3.35: fixes CVE-2026-84939; the 2.3.x line is backward-compatible by
+    // design, and the templates only use core built-ins.
+    implementation 'org.freemarker:freemarker:2.3.35'
     // http://mvnrepository.com/artifact/xmlrpc/xmlrpc
     implementation 'xmlrpc:xmlrpc:1.2'
     // http://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream
@@ -169,6 +216,12 @@ dependencies {
     implementation 'com.github.lookfirst:sardine:5.7'
     // https://mvnrepository.com/artifact/com.optimaize.languagedetector/language-detector
     implementation group: 'com.optimaize.languagedetector', name: 'language-detector', version: '0.6'
+    // http://mvnrepository.com/artifact/com.google.guava/guava
+    // 33.7.2-jre: fixes CVE-2026-102554 (GHSA flagged on the 18.0 that
+    // language-detector pulls in). Its only consumer: language-detector
+    // references a single guava class, com.google.common.base.Optional,
+    // whose API is unchanged in 33.x.
+    implementation 'com.google.guava:guava:33.7.2-jre'
     // OpenID Connect / OAuth 2.0 for Entra ID integration
     // https://mvnrepository.com/artifact/com.nimbusds/oauth2-oidc-sdk
     implementation 'com.nimbusds:oauth2-oidc-sdk:9.43.3'
@@ -181,7 +234,11 @@ dependencies {
     // container is gone). Plain framework jars on Tomcat: no Spring Boot, no
     // auto-configuration.
     // https://mvnrepository.com/artifact/org.springframework/spring-webmvc
-    implementation 'org.springframework:spring-webmvc:6.2.19'
+    // 7.0.9: fixes CVE-2026-47884 and CVE-2026-47890, both patched only on
+    // the 7.0.x line (6.2 is past OSS EOL, no 6.2.x release carries the
+    // fixes). The app's spring surface is narrow: @Controller/@RequestMapping
+    // plus the HandlerMapping/HandlerAdapter implementations in system.mvc.
+    implementation 'org.springframework:spring-webmvc:7.0.9'
     // https://mvnrepository.com/artifact/org.hibernate.validator/hibernate-validator
     implementation 'org.hibernate.validator:hibernate-validator:8.0.6.Final'
     // https://mvnrepository.com/artifact/org.glassfish.expressly/expressly
