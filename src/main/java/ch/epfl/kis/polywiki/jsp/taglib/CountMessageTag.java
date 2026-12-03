@@ -16,11 +16,8 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints the "N item(s)" message for the count attribute, or for the
- * "a6Count" / "count" request attribute when the attribute is not set. The
- * jar {@link Message} class stays on the jar until Phase 6. Phase 5 of the
- * Appilis ejection: faithful port of com.appilis.core.jsp.taglib.CountMessageTag,
- * including the jar's unguarded longValue() when no count attribute exists.
+ * Prints the "N item(s)" message for the count attribute, or for the "a6Count" / "count" request
+attribute when the attribute is not set.
  */
 public class CountMessageTag extends AbstractTag {
 

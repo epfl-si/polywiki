@@ -22,7 +22,7 @@ public class EmailService
 {
   private static final SubscriptionService _subscriptionService = Factory.get(SubscriptionService.class);
 
-  private static final IMailService _mailService = Factory.get("appilis.factory.mail");
+  private static final IMailService _mailService = Factory.get("polywiki.factory.mail");
 
   /**
    * The log.

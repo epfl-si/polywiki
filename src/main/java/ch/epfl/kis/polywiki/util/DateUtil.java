@@ -11,9 +11,7 @@ import java.util.GregorianCalendar;
 import java.util.Locale;
 
 /**
- * Date helpers: RFC-822 formatting for the RSS feeds, ISO parsing for the
- * archives, day arithmetic. Phase 7 of the Appilis ejection: faithful port
- * of com.appilis.core.util.DateUtil (the rss JSPs consume formatRfc822Date).
+ * Date helpers: RFC-822 formatting for the RSS feeds, ISO parsing for the archives, day arithmetic.
  */
 public class DateUtil {
 

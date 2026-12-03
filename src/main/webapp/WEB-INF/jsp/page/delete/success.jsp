@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <a:boxMessage type="success" message="page.delete.confirmation.singular"/>
 <ul>
   <li><a href="${wiki.absoluteUrl}"><a:message key="common.backToHomepage"/></a></li>

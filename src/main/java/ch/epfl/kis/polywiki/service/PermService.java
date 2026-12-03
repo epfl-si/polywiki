@@ -17,10 +17,7 @@ import ch.epfl.kis.polywiki.model.Perm;
 import ch.epfl.kis.polywiki.system.Factory;
 
 /**
- * The perm flags of users, cached per user in ehcache. Phase 3 of the Appilis
- * ejection: faithful port of com.appilis.core.service.app.PermService. The
- * {@link ServiceMeta} annotation stays on the jar until Phase 4 (read by
- * PolywikiRoutes through the jar AnnotationService).
+ * The perm flags of users, cached per user in ehcache.
  */
 @ServiceMeta(objectType = "perm", objectClass = Perm.class)
 public class PermService {

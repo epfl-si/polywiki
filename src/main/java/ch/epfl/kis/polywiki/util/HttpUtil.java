@@ -31,13 +31,6 @@ import jakarta.servlet.jsp.PageContext;
 
 /**
  * HTTP/servlet helpers: URL building, request inspection, cookies.
- *
- * Phase 0 of the Appilis ejection: faithful port of
- * com.appilis.core.util.HttpUtil (binary-only libs/appilis-latest.jar),
- * API-identical so call sites can be migrated mechanically. The one remaining
- * Appilis dependency is com.appilis.core.system.Config for the site encoding
- * (appilis.site.encoding = ISO-8859-1); it is swapped to the polywiki Config
- * facade in phase 4, together with every other Config call site.
  */
 public class HttpUtil {
 
@@ -46,7 +39,7 @@ public class HttpUtil {
 
   public static String encode(String string) {
     try {
-      return URLEncoder.encode(string, Config.get("appilis.site.encoding"));
+      return URLEncoder.encode(string, Config.get("polywiki.site.encoding"));
     }
     catch (UnsupportedEncodingException e) {
       throw new RuntimeException(e);
@@ -100,7 +93,7 @@ public class HttpUtil {
   }
 
   public static String decode(String string) {
-    return HttpUtil.decode(string, Config.get("appilis.site.encoding"));
+    return HttpUtil.decode(string, Config.get("polywiki.site.encoding"));
   }
 
   public static String decode(String string, String encoding) {

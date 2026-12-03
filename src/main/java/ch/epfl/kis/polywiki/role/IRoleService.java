@@ -7,10 +7,7 @@ package ch.epfl.kis.polywiki.role;
 import java.util.List;
 
 /**
- * The global role service API. Phase 5 of the Appilis ejection: faithful
- * port of com.appilis.core.role.IRoleService (implemented by
- * {@link ch.epfl.kis.polywiki.role.impl.datastore.DatastoreRoleService},
- * resolved by Factory.roleService()).
+ * The global role service API.
  */
 public interface IRoleService {
 

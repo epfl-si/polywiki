@@ -32,24 +32,19 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Drives an Appilis {@link Controller} through its full lifecycle. This is a
- * faithful port of the decompiled <code>MvcRouter.handleController</code>, with
- * the rendering metadata read from the {@link Route} registered at boot instead
- * of the former <code>@ControllerMeta</code> annotation, and the two fallbacks
- * of <code>MvcFilter.doFilter</code> (404 / 500 controllers) folded in.
- *
- * <p>The one semantic difference: view type SKIP cannot continue a filter chain
- * from inside a servlet (the binary MvcFilter could). It forwards to the
- * container's default servlet instead, which is the same servlet the chain used
- * to end on - static files under <code>/static/</code> and robots.txt keep
- * being served by Tomcat.</p>
+ * Drives a {@link Controller} through its full lifecycle. The rendering metadata is read from the
+{@link Route} registered at boot, and the two fallbacks of <code>MvcFilter.doFilter</code> (404 /
+500 controllers) are folded in. <p>View type SKIP cannot continue a filter chain from inside a
+servlet. It forwards to the container's default servlet instead, which is the same servlet the chain
+used to end on - static files under <code>/static/</code> and robots.txt keep being served by
+Tomcat.</p>
  */
 public class PolywikiHandlerAdapter implements HandlerAdapter
 {
   private static final Logger _log = LoggerFactory.getLogger(PolywikiHandlerAdapter.class);
 
-  private static final String SITE_ENCODING = Config.get("appilis.site.encoding");
-  private static final boolean SITE_SUPPORT_MOBILE = Config.getBoolean("appilis.site.supportMobile");
+  private static final String SITE_ENCODING = Config.get("polywiki.site.encoding");
+  private static final boolean SITE_SUPPORT_MOBILE = Config.getBoolean("polywiki.site.supportMobile");
 
   private final PolywikiRoutes _routes;
 

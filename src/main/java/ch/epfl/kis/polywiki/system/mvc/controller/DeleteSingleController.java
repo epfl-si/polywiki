@@ -11,9 +11,7 @@ import ch.epfl.kis.polywiki.util.JspUtil;
 import jakarta.servlet.ServletRequest;
 
 /**
- * Deletes one object, with a confirmation screen and CSRF token (phase 1 of
- * the Appilis ejection: faithful port of
- * com.appilis.core.mvc.controller.DeleteSingleController).
+ * Deletes one object, with a confirmation screen and CSRF token.
  */
 public abstract class DeleteSingleController extends Controller {
 

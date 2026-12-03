@@ -11,12 +11,10 @@ import ch.epfl.kis.polywiki.util.Check;
 import ch.epfl.kis.polywiki.util.NumberUtil;
 
 /**
- * Paginated listing backed by the datastore (phase 1 of the Appilis ejection:
- * faithful port of com.appilis.core.mvc.controller.ListController). Sorts
- * travel as {@link Sort} tuples, from {@link #getSort()} down to the services.
- * The {@code ?sort=} request parameter and the (binary-only) IDatastoreService
- * members still speak the legacy {@code -column} wire format; {@link Sort}
- * owns its parsing and rendering.
+ * Paginated listing backed by the datastore. Sorts travel as {@link Sort} tuples, from {@link
+#getSort()} down to the services. The {@code ?sort=} request parameter and the IDatastoreService
+members still speak the legacy {@code -column} wire format; {@link Sort} owns its parsing and
+rendering.
  */
 public class ListController extends Controller {
 

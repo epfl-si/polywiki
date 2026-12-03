@@ -13,8 +13,6 @@ import java.util.Set;
 
 /**
  * A select box; option labels go through Message.get at print time.
- * Phase 8 of the Appilis ejection: faithful port of
- * com.appilis.core.form.field.SelectField.
  */
 public class SelectField
   extends Field {

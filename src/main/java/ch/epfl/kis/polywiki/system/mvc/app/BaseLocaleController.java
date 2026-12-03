@@ -15,9 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
- * Saves the requested locale in the session + cookie, then redirects back
- * (phase 1 of the Appilis ejection: faithful port of
- * com.appilis.core.mvc.app.BaseLocaleController).
+ * Saves the requested locale in the session + cookie, then redirects back.
  */
 @Controller
 @RequestMapping("/noindex/locale.go")

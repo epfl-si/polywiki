@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <form name="groupSearch" action="${pageContext.request.contextPath}/private/objectRole/group/search.go">
   <input type="hidden" name="objectId" value="${objectRoleBusinessObject.id}"/>
   <p>

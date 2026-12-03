@@ -11,11 +11,9 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * The service metadata annotation: declares the business object type a
- * service manages (read at boot by PolywikiRoutes through
- * {@link AnnotationService#getServiceMeta} and cached per controller on
- * {@link ch.epfl.kis.polywiki.system.mvc.controller.Controller}). Phase 7 of
- * the Appilis ejection: faithful port of com.appilis.core.service.ServiceMeta.
+ * The service metadata annotation: declares the business object type a service manages (read at boot
+by PolywikiRoutes through {@link AnnotationService#getServiceMeta} and cached per controller on
+{@link ch.epfl.kis.polywiki.system.mvc.controller.Controller}).
  */
 @Inherited
 @Target(ElementType.TYPE)

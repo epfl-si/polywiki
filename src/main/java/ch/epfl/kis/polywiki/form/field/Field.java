@@ -18,9 +18,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Base class of the form fields: label/error/help-text table rendering
- * around an abstract printBody(). Phase 8 of the Appilis ejection: faithful
- * port of com.appilis.core.form.field.Field.
+ * Base class of the form fields: label/error/help-text table rendering around an abstract printBody().
  */
 public abstract class Field {
 

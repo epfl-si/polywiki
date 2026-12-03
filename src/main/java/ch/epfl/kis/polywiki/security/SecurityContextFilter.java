@@ -16,13 +16,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Installs a {@link ServletSecurityContext} for every request and removes it
- * afterwards; also sets the X-Frame-Options header. Phase 5 of the Appilis
- * ejection: the dual jar-SecurityContext ThreadLocal bridge is gone - with
- * the taglib ported, nothing reads the jar SecurityContextService anymore.
- * Phase 3 of the Appilis ejection: faithful port of
- * com.appilis.core.security.SecurityContextFilter (registered in
- * web.xml since Phase 1).
+ * Installs a {@link ServletSecurityContext} for every request and removes it afterwards; also sets the
+X-Frame-Options header.
  */
 public class SecurityContextFilter implements Filter {
 

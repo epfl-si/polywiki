@@ -19,8 +19,7 @@ import ch.epfl.kis.polywiki.util.JspUtil;
 import jakarta.servlet.ServletRequest;
 
 /**
- * Object update with validator + CSRF token (phase 1 of the Appilis ejection:
- * faithful port of com.appilis.core.mvc.controller.UpdateController).
+ * Object update with validator + CSRF token.
  */
 public abstract class UpdateController extends Controller {
 

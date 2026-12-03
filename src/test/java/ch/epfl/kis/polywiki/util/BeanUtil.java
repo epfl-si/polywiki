@@ -15,11 +15,8 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.beanutils.PropertyUtils;
 
 /**
- * Bean introspection helpers.
- *
- * Port of the jar com.appilis.core.util.BeanUtil during the Appilis ejection
- * (phase 9). Only tests ever called it, so it lives in the test sources;
- * behavior unchanged.
+ * Bean introspection helpers. Only tests ever called it, so it lives in the test sources; behavior
+unchanged.
  */
 public class BeanUtil {
 

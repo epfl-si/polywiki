@@ -13,12 +13,9 @@ import java.util.Properties;
 import java.util.ResourceBundle;
 
 /**
- * The registry of the application locales, message bundles and configuration
- * properties: the backing store of {@link Config} and {@link Message}.
- * Phase 6 of the Appilis ejection: faithful port of
- * com.appilis.core.system.ApplicationResources, plus the isInitialized()
- * helper used by {@link Init} to self-bootstrap when the tests bring the
- * application up through the jar initializer.
+ * The registry of the application locales, message bundles and configuration properties: the backing
+store of {@link Config} and {@link Message}. Also provides the isInitialized() helper used by {@link
+Init} to self-bootstrap when the tests bring the application up.
  */
 public class ApplicationResources {
 

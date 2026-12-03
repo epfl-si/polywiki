@@ -5,8 +5,7 @@
 package ch.epfl.kis.polywiki.model;
 
 /**
- * One quota counter of one user for one action. Phase 3 of the Appilis
- * ejection: faithful port of com.appilis.core.model.app.Quota.
+ * One quota counter of one user for one action.
  */
 public class Quota extends BusinessObject {
 

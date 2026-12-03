@@ -11,9 +11,7 @@ import org.apache.commons.lang.StringEscapeUtils;
 import ch.epfl.kis.polywiki.model.BusinessObject;
 
 /**
- * An object-level role (ACL entry), Hibernate-mapped in
- * hibernate/objectRole.hbm.xml. Phase 2 of the Appilis ejection: faithful port
- * of com.appilis.core.role.ObjectRole, extending the polywiki model base.
+ * An object-level role (ACL entry), Hibernate-mapped in hibernate/objectRole.hbm.xml.
  */
 public class ObjectRole extends BusinessObject {
 

@@ -15,12 +15,7 @@ import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.system.Factory;
 
 /**
- * Datastore base: cached query variants plus first/last helpers. Phase 2 of
- * the Appilis ejection: faithful port of
- * com.appilis.core.datastore.impl.BaseDatastoreService. Phase 7 of the
- * Appilis ejection: the IDatastoreService/ICacheService API types are now
- * polywiki's. Phase 9: the jar is gone and the dual-interface bridge
- * with it.
+ * Datastore base: cached query variants plus first/last helpers.
  */
 public abstract class BaseDatastoreService implements IDatastoreService {
 

@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.util.*"%>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <form action="${pageContext.request.contextPath}/private/page/search/byUser.go" id="searchByUserForm">
   <p>

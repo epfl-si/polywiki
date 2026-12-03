@@ -28,12 +28,8 @@ import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.datastore.impl.BaseDatastoreService;
 
 /**
- * The Hibernate 4.2 datastore. Phase 2 of the Appilis ejection: faithful port
- * of com.appilis.core.datastore.impl.hibernate.HibernateDatastoreService,
- * implementing the jar IDatastoreService API type (still consumed by the jar
- * security/role layer until phase 3). Configured in
- * appilis.application.properties (appilis.factory.datastore); reads
- * hibernate.cfg.xml from the classpath exactly like the jar version.
+ * The Hibernate 4.2 datastore. Configured in polywiki.application.properties
+(polywiki.factory.datastore); reads hibernate.cfg.xml from the classpath.
  */
 @SuppressWarnings({"unchecked", "rawtypes"})
 public class HibernateDatastoreService extends BaseDatastoreService {
@@ -634,11 +630,10 @@ public class HibernateDatastoreService extends BaseDatastoreService {
   }
 
   /**
-   * Renders the sort for an ORDER BY clause. The (binary-only) IDatastoreService
-   * members carry sorts as wire strings ({@code [-]column}), so this is the one
-   * place left where the wire format is decoded next to SQL — the format itself
-   * lives in {@link Sort}.
-   */
+ * Renders the sort for an ORDER BY clause. The IDatastoreService members carry sorts as wire strings
+({@code [-]column}), so this is the one place left where the wire format is decoded next to SQL —
+the format itself lives in {@link Sort}.
+ */
   public static String getCleanSort(String sort) {
     Sort sortSpec = Sort.fromWire(sort);
     return sortSpec != null ? sortSpec.column() + " " + sortSpec.direction().name() : null;

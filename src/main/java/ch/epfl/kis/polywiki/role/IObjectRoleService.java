@@ -11,9 +11,7 @@ import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.BusinessObject;
 
 /**
- * The object-level ACL service API. Phase 2 of the Appilis ejection: faithful
- * port of com.appilis.core.role.IObjectRoleService, retyped onto the polywiki
- * model base (the jar interface had no consumers left outside the role layer).
+ * The object-level ACL service API.
  */
 public interface IObjectRoleService {
 

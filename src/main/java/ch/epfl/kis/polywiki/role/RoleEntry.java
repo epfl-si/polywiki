@@ -5,10 +5,7 @@
 package ch.epfl.kis.polywiki.role;
 
 /**
- * A global role assignment: one role name for one user, mapped by
- * hibernate/roleEntry.hbm.xml. Phase 5 of the Appilis ejection: faithful
- * port of com.appilis.core.role.RoleEntry (the jar kept setId
- * package-private; Hibernate gets a public one here).
+ * A global role assignment: one role name for one user, mapped by hibernate/roleEntry.hbm.xml.
  */
 public class RoleEntry {
 

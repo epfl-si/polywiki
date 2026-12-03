@@ -9,8 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
- * The home page (phase 1 of the Appilis ejection: faithful port of
- * com.appilis.core.mvc.app.BaseIndexController).
+ * The home page.
  */
 @Controller
 @RequestMapping("^/$")

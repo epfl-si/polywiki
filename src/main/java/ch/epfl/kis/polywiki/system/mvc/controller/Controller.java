@@ -45,26 +45,20 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.jsp.PageContext;
 
 /**
- * The webapp's controller base: parameter extraction, view-type machinery,
- * CSRF tokens, flash messages, locale/client-type resolution and the static
- * controller-metadata registry (service, validator, object class, ...).
- *
- * <p>Phase 1 of the Appilis ejection: faithful port of
- * com.appilis.core.mvc.controller.Controller (binary-only
- * libs/appilis-latest.jar), API-identical so the controller hierarchy can be
- * migrated mechanically. Parameter extraction now goes through the polywiki
- * {@link ch.epfl.kis.polywiki.util.Params} back-ends (NumberUtil/StringUtil).
- * Still riding on the jar until later phases: Factory/datastore and the
- * service/role layer (phase 2-3), Config/Message/ApplicationResources
- * (phase 4). The controller metadata is as code: {@link #meta()} reads the
- * {@link MetaValues} values registered at boot by PolywikiRoutes from the
- * Spring {@code @Controller} annotations and the getDefault*() hooks.</p>
+ * The webapp's controller base: parameter extraction, view-type machinery, CSRF tokens, flash
+messages, locale/client-type resolution and the static controller-metadata registry (service,
+validator, object class,...). Parameter extraction now goes through the polywiki {@link
+ch.epfl.kis.polywiki.util.Params} back-ends (NumberUtil/StringUtil). Still riding on the jar until
+later phases: Factory/datastore and the service/role layer (phase 2-3),
+Config/Message/ApplicationResources (phase 4). The controller metadata is as code: {@link #meta()}
+reads the {@link MetaValues} values registered at boot by PolywikiRoutes from the Spring {@code
+@Controller} annotations and the getDefault*() hooks.</p>
  */
 public abstract class Controller {
 
   private static final Logger _log = LoggerFactory.getLogger(Controller.class);
 
-  public static final String STATIC_PATH = Config.get("appilis.staticPath");
+  public static final String STATIC_PATH = Config.get("polywiki.staticPath");
 
   public static final int VIEW_TYPE_JSP = 0;
   public static final int VIEW_TYPE_REDIRECT = 1;

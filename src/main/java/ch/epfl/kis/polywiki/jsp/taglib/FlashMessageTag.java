@@ -15,11 +15,8 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints the flash message ("type:key" in the "a6FlashMessage" attribute) and
- * consumes it from the session. The jar {@link Message} class stays on the
- * jar until Phase 6. Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.FlashMessageTag, including the raw (String)
- * cast of the flash object and the session attribute removal.
+ * Prints the flash message ("type:key" in the "a6FlashMessage" attribute) and consumes it from the
+session.
  */
 public class FlashMessageTag extends AbstractTag {
 

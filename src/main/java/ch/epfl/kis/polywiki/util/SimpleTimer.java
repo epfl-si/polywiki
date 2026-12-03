@@ -6,10 +6,6 @@ package ch.epfl.kis.polywiki.util;
 
 /**
  * Minimal wall-clock stopwatch.
- *
- * Phase 0 of the Appilis ejection: faithful port of
- * com.appilis.core.util.SimpleTimer (binary-only libs/appilis-latest.jar),
- * API-identical so call sites can be migrated mechanically.
  */
 public class SimpleTimer {
 

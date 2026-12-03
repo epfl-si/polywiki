@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <div id="footer">
 <c:if test="${wiki != null}"><a href="${wiki.sitemapUrl}"><a:message key="common.sitemap"/></a> &middot; </c:if>

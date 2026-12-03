@@ -12,7 +12,7 @@ import org.apache.logging.log4j.Logger;
 
 /**
  * Configuration for the edu-ID provider (Switch).
- * Reads configuration from appilis.application.properties (prefix "eduid.").
+ * Reads configuration from polywiki.application.properties (prefix "eduid.").
  */
 public class EduIdConfig implements OidcProviderConfig
 {
@@ -33,7 +33,7 @@ public class EduIdConfig implements OidcProviderConfig
    */
   public EduIdConfig()
   {
-    // Load configuration from appilis.application.properties
+    // Load configuration from polywiki.application.properties
     this.clientId = Config.get("eduid.clientId");
     this.clientSecret = Config.get("eduid.clientSecret");
     this.redirectUri = Config.get("eduid.redirectUri");

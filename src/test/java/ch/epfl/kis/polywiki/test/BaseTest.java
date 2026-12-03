@@ -32,25 +32,16 @@ import ch.epfl.kis.polywiki.util.StringUtil;
 import junit.framework.TestCase;
 
 /**
- * Base test case: application bootstrap, security-context helpers and a
- * handful of assert / output helpers.
- *
- * Port of the jar com.appilis.core.test.BaseTest during the Appilis ejection
- * (phase 9): the bootstrap now runs on the polywiki ApplicationInitializer
- * and Factory. Deviations from the jar original, all on helpers no test
- * ever called:
- * <ul>
- * <li>assertMaxEllapsed uses java.time instead of joda-time, which reached
- * the classpath only transitively through the jar.</li>
- * <li>assertAbstract instantiates through getDeclaredConstructor() instead
- * of the deprecated Class.newInstance(); the assertion semantics are
- * unchanged (any exception means the class could not be instantiated).</li>
- * <li>populate() inlines the jar BeanUtil.populate behavior, using this
- * test's seeded _random instead of the jar utility's static SecureRandom;
- * the jar BeanUtil had no other polywiki consumer and was not ported.</li>
- * <li>the setSecurityContext overload that took the jar BaseUser takes the
- * polywiki User, which plays the same role (Principal with getId/getName).</li>
- * </ul>
+ * Base test case: application bootstrap, security-context helpers and a handful of assert / output
+helpers. Deviations from the jar original, all on helpers no test ever called: <ul>
+<li>assertMaxEllapsed uses java.time instead of joda-time, which reached the classpath only
+transitively through the jar.</li> <li>assertAbstract instantiates through getDeclaredConstructor()
+instead of the deprecated Class.newInstance(); the assertion semantics are unchanged (any exception
+means the class could not be instantiated).</li> <li>populate() inlines the jar BeanUtil.populate
+behavior, using this test's seeded _random instead of the jar utility's static SecureRandom; the jar
+BeanUtil had no other polywiki consumer and was not ported.</li> <li>the setSecurityContext overload
+that took the jar BaseUser takes the polywiki User, which plays the same role (Principal with
+getId/getName).</li> </ul>
  */
 public abstract class BaseTest {
 

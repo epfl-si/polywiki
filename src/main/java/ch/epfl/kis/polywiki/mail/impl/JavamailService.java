@@ -18,12 +18,9 @@ import ch.epfl.kis.polywiki.mail.IMailService;
 import ch.epfl.kis.polywiki.system.Config;
 
 /**
- * The javamail-backed mail service, selected by the "appilis.factory.mail"
- * property. The session and the system properties are JVM-singletons; the
- * smtp host defaults to localhost until {@link #setSmtpHost} runs at boot.
- * Phase 7 of the Appilis ejection: faithful port of
- * com.appilis.core.mail.impl.JavamailService (the Config reads moved to the
- * polywiki registry).
+ * The javamail-backed mail service, selected by the "polywiki.factory.mail" property. The session and
+the system properties are JVM-singletons; the smtp host defaults to localhost until {@link
+#setSmtpHost} runs at boot.
  */
 public class JavamailService extends BaseMailService {
 
@@ -70,7 +67,7 @@ public class JavamailService extends BaseMailService {
   @Override
   public void sendTextEmail(InternetAddress from, InternetAddress to, String subject, String text) {
     try {
-      String encoding = Config.get("appilis.site.encoding");
+      String encoding = Config.get("polywiki.site.encoding");
       MimeMessage message = new MimeMessage(_session);
       message.setFrom(from);
       message.addRecipient(Message.RecipientType.TO, to);
@@ -96,7 +93,7 @@ public class JavamailService extends BaseMailService {
   @Override
   public MimeMessage getTextMimeMessage(String fromEmail, String fromLabel, String toEmail, String toLabel, String subject, String text) {
     try {
-      String encoding = Config.get("appilis.site.encoding");
+      String encoding = Config.get("polywiki.site.encoding");
       MimeMessage message = new MimeMessage(_session);
       message.setFrom(new InternetAddress(fromEmail, fromLabel));
       message.addRecipient(Message.RecipientType.TO, new InternetAddress(toEmail, toLabel));

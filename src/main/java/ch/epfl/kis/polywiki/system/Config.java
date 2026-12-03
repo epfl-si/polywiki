@@ -9,10 +9,8 @@ import java.util.ArrayList;
 import java.util.Properties;
 
 /**
- * The static configuration reader over the properties loaded by
- * {@link ApplicationInitializer}: the snapshot is taken once at
- * class-initialization, so the initializer must have run first. Phase 6 of
- * the Appilis ejection: faithful port of com.appilis.core.system.Config.
+ * The static configuration reader over the properties loaded by {@link ApplicationInitializer}: the
+snapshot is taken once at class-initialization, so the initializer must have run first.
  */
 public abstract class Config {
 

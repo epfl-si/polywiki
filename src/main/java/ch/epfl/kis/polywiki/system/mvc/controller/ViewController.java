@@ -5,8 +5,7 @@
 package ch.epfl.kis.polywiki.system.mvc.controller;
 
 /**
- * Displays one object owned by the logged-in user (phase 1 of the Appilis
- * ejection: faithful port of com.appilis.core.mvc.controller.ViewController).
+ * Displays one object owned by the logged-in user.
  */
 public abstract class ViewController extends Controller {
 

@@ -12,10 +12,6 @@ import java.util.Map;
 
 /**
  * String predicates and format checks.
- *
- * Phase 0 of the Appilis ejection: faithful port of
- * com.appilis.core.util.Check (binary-only libs/appilis-latest.jar),
- * API-identical so call sites can be migrated mechanically.
  */
 public class Check {
 

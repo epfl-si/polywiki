@@ -97,11 +97,9 @@ public class EduIdOidcFilterTest extends BaseWikiTest
   }
 
   /**
-   * Test l'initialisation du filtre avec la configuration.
-   * 
-   * Note: Ce test nécessite que les propriétés edu-ID soient configurées
-   * dans appilis.application.properties pour l'environnement de test.
-   */
+ * Test l'initialisation du filtre avec la configuration. Note: Ce test nécessite que les propriétés
+edu-ID soient configurées dans polywiki.application.properties pour l'environnement de test.
+ */
   @Test
   public void testFilterInitialization()
   {

@@ -10,13 +10,10 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Value holder for the child lister tags: reads the count, limit and sort
- * (the "a6Sort" attribute, a {@link ch.epfl.kis.polywiki.datastore.Sort}
- * since the typed-sort refactor, rendered through toString()) from the page
- * context and exposes them plus the paging parameters to
- * {@link ListerHeaderTag}, {@link ListerSelectAllHeaderTag} and
- * {@link ListerPagesTag}. Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.ListerTag.
+ * Value holder for the child lister tags: reads the count, limit and sort (the "a6Sort" attribute, a
+{@link ch.epfl.kis.polywiki.datastore.Sort} since the typed-sort refactor, rendered through
+toString()) from the page context and exposes them plus the paging parameters to {@link
+ListerHeaderTag}, {@link ListerSelectAllHeaderTag} and {@link ListerPagesTag}.
  */
 public class ListerTag extends AbstractBodyTag {
 

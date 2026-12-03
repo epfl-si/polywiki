@@ -5,10 +5,8 @@
 package ch.epfl.kis.polywiki.security;
 
 /**
- * Holds the {@link ISecurityContext} for the current thread. The
- * {@link SecurityContextFilter} installs a {@link ServletSecurityContext} for
- * every request. Phase 3 of the Appilis ejection: faithful port of
- * com.appilis.core.security.SecurityContextService.
+ * Holds the {@link ISecurityContext} for the current thread. The {@link SecurityContextFilter}
+installs a {@link ServletSecurityContext} for every request.
  */
 public final class SecurityContextService {
 

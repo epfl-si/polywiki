@@ -7,8 +7,7 @@ package ch.epfl.kis.polywiki.system.mvc.controller;
 import ch.epfl.kis.polywiki.util.StringUtil;
 
 /**
- * Serves the flat <code>/page/&lt;name&gt;</code> views (phase 1 of the Appilis
- * ejection: faithful port of com.appilis.core.mvc.controller.PageController).
+ * Serves the flat <code>/page/&lt;name&gt;</code> views.
  */
 public class PageController extends PublicController {
 

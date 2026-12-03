@@ -1,5 +1,5 @@
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <script type="text/javascript">
   function setUrl(url)
   {

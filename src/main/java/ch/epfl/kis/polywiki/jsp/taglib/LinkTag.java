@@ -16,11 +16,8 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints an HTML anchor, optionally wrapped in a list item, hidden when the
- * session user lacks the given permission, with a message-key body and an
- * href prefixed by the context path when absolute. Tag omitted from the
- * Phase 5 port and restored after the portal pages surfaced its absence:
- * faithful port of com.appilis.core.jsp.taglib.LinkTag.
+ * Prints an HTML anchor, optionally wrapped in a list item, hidden when the session user lacks the
+given permission, with a message-key body and an href prefixed by the context path when absolute.
  */
 public class LinkTag extends AbstractBodyTag {
 

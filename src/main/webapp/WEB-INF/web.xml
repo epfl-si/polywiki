@@ -59,10 +59,9 @@
         <url-pattern>/static/*</url-pattern>
     </filter-mapping>
 
-    <!-- DispatcherServlet (Spring Web MVC) - replaces the binary Appilis
-         MvcFilter. The routes are declared on the controllers themselves
-         (@Controller/@RequestMapping + getDefault*() hooks) and dispatched by
-         ch.epfl.kis.polywiki.system.mvc; short URLs
+    <!-- DispatcherServlet (Spring Web MVC). The routes are declared on the
+         controllers themselves (@Controller/@RequestMapping + getDefault*()
+         hooks) and dispatched by ch.epfl.kis.polywiki.system.mvc; short URLs
          (/wiki/page) are served natively, no proxy rewrite needed. -->
     <servlet>
         <servlet-name>dispatcher</servlet-name>
@@ -97,8 +96,8 @@
     <jsp-config>
 
         <taglib>
-            <taglib-uri>/tags/appilis</taglib-uri>
-            <taglib-location>/WEB-INF/tld/appilis.tld</taglib-location>
+            <taglib-uri>/tags/polywiki</taglib-uri>
+            <taglib-location>/WEB-INF/tld/polywiki.tld</taglib-location>
         </taglib>
 
         <taglib>

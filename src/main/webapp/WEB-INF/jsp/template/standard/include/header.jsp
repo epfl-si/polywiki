@@ -1,6 +1,6 @@
 <%@ page import="ch.epfl.kis.polywiki.model.*" %>
 <%@ page import="ch.epfl.kis.polywiki.service.*" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>

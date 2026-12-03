@@ -15,13 +15,8 @@ import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.system.Factory;
 
 /**
- * The base of the business-object services. Phase 2 of the Appilis ejection:
- * faithful port of com.appilis.core.service.BusinessObjectService. Living in
- * the service package means every polywiki service rebases onto it without any
- * source change (same-package classes win over wildcard imports). Phase 7 of
- * the Appilis ejection: the {@link ServiceMeta} annotation and the
- * {@link AnnotationService} reader are polywiki's now; the security service
- * moved to this package in Phase 3.
+ * The base of the business-object services. Living in the service package means every polywiki service
+rebases onto it without any source change (same-package classes win over wildcard imports).
  */
 public abstract class BusinessObjectService {
 

@@ -9,12 +9,9 @@ import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
 import java.util.regex.Pattern;
 
 /**
- * One route: a controller class with its dispatch metadata, as code. The
- * former routes.tsv rows were transcribed onto the controllers as Spring
- * <code>@Controller</code>/<code>@RequestMapping</code> annotations and
- * getDefault*() hooks.
- *
- * <p>Defaults mirror com.appilis.core.mvc.controller.ControllerMeta exactly.</p>
+ * One route: a controller class with its dispatch metadata, as code. The former routes.tsv rows were
+transcribed onto the controllers as Spring <code>@Controller</code>/<code>@RequestMapping</code>
+annotations and getDefault*() hooks.
  */
 public final class Route
 {

@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <a:flashMessage/>
 
 <ul>

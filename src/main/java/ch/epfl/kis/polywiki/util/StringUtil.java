@@ -9,17 +9,11 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * String manipulation and charset-restricted filtering.
- *
- * The alphanumeric/alpha/numeric/email/url(...) family is the backbone of
- * query-parameter sanitising in this webapp: characters outside
- * [letterOrDigit + additionalChars] are dropped, the result is trimmed.
- *
- * Phase 0 of the Appilis ejection: faithful port of
- * com.appilis.core.util.StringUtil (binary-only libs/appilis-latest.jar),
- * API-identical so call sites can be migrated mechanically. The only change
- * is getDomainFromEmail(String), which upstream is an instance method on a
- * final class with a private constructor (i.e. dead code); it is static here.
+ * String manipulation and charset-restricted filtering. The alphanumeric/alpha/numeric/email/url(...)
+family is the backbone of query-parameter sanitising in this webapp: characters outside
+[letterOrDigit + additionalChars] are dropped, the result is trimmed. The only change is
+getDomainFromEmail(String), which upstream is an instance method on a final class with a private
+constructor (i.e. dead code); it is static here.
  */
 public class StringUtil {
 

@@ -5,8 +5,7 @@
 package ch.epfl.kis.polywiki.system.mvc.controller;
 
 /**
- * The 404 page (phase 1 of the Appilis ejection: faithful port of
- * com.appilis.core.mvc.controller.Page404Controller).
+ * The 404 page.
  */
 public class Page404Controller extends PublicController {
 

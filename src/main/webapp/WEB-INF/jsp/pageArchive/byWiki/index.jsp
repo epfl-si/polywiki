@@ -2,7 +2,7 @@
 <%@ page import="ch.epfl.kis.polywiki.model.*" %>
 <%@ page import="ch.epfl.kis.polywiki.service.*" %>
 <%@ page import="ch.epfl.kis.polywiki.system.mvc.controller.*" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <a:countMessage singular="pageArchive.byWiki.singular" plural="pageArchive.byWiki.plural"/>
 <a:lister>

@@ -12,8 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * A radio group with one-line or multiple-lines layout. Phase 8 of the
- * Appilis ejection: faithful port of com.appilis.core.form.field.RadioField.
+ * A radio group with one-line or multiple-lines layout.
  */
 public class RadioField
   extends Field {

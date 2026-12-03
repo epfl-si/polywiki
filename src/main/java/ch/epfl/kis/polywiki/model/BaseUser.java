@@ -7,12 +7,10 @@ package ch.epfl.kis.polywiki.model;
 import java.security.Principal;
 
 /**
- * The base of the user hierarchy: username/password plus the failed-login
- * counter, and the Principal contract for the security contexts. Polywiki's
- * concrete {@link User} extends BusinessObject directly (it always has), so
- * this class serves the security layer (SystemSecurityContext principal,
- * PermService/QuotaService APIs). Phase 3 of the Appilis ejection: faithful
- * port of com.appilis.core.model.app.BaseUser.
+ * The base of the user hierarchy: username/password plus the failed-login counter, and the Principal
+contract for the security contexts. Polywiki's concrete {@link User} extends BusinessObject directly
+(it always has), so this class serves the security layer (SystemSecurityContext principal,
+PermService/QuotaService APIs).
  */
 public class BaseUser extends BusinessObject implements Principal {
 

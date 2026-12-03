@@ -12,9 +12,7 @@ import java.io.IOException;
 import org.apache.commons.lang.StringEscapeUtils;
 
 /**
- * A multi-line text input with mobile-specific rendering. Phase 8 of the
- * Appilis ejection: faithful port of
- * com.appilis.core.form.field.TextAreaField.
+ * A multi-line text input with mobile-specific rendering.
  */
 public class TextAreaField
   extends Field {

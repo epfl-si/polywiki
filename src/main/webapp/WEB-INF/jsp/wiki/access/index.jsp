@@ -1,6 +1,6 @@
 <%@ page import="ch.epfl.kis.polywiki.service.*" %>
 <%@ page import="ch.epfl.kis.polywiki.system.*" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <a:flashMessage/>
 <c:if test="${empty wikiName}">

@@ -1,7 +1,7 @@
 <%@ page import="ch.epfl.kis.polywiki.util.*" %>
 <%@ page import="org.apache.commons.lang.*" %>
 <%@ page import="ch.epfl.kis.polywiki.model.file.*" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <script type="text/javascript">
   function setUrl(url)

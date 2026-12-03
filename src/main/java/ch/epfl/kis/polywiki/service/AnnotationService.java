@@ -12,12 +12,8 @@ import java.util.Map;
 import ch.epfl.kis.polywiki.model.Attribute;
 
 /**
- * The reflection cache over {@link ServiceMeta} and the model
- * {@link Attribute} annotations: one lookup per class, then served from
- * memory. The ControllerMeta reader died with its annotation in the
- * controller ejection. Phase 7 of the Appilis ejection: port of
- * com.appilis.core.service.app.AnnotationService; phase 8 restored the
- * Attribute readers the form/validator base classes need.
+ * The reflection cache over {@link ServiceMeta} and the model {@link Attribute} annotations: one
+lookup per class, then served from memory.
  */
 public class AnnotationService {
 

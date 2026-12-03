@@ -16,10 +16,7 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints the localized message for the given key, optionally formatted with
- * up to three arguments. The jar {@link Message} class stays on the jar until
- * Phase 6. Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.MessageTag.
+ * Prints the localized message for the given key, optionally formatted with up to three arguments.
  */
 public class MessageTag extends AbstractTag {
 

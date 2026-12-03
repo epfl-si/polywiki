@@ -12,11 +12,7 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints the select-all checkbox column header. The jar {@link Message}
- * class stays on the jar until Phase 6. Phase 5 of the Appilis ejection:
- * faithful port of com.appilis.core.jsp.taglib.ListerSelectAllHeaderTag,
- * including the jar's use of the raw servlet request locale (not the
- * controller locale) for the help text.
+ * Prints the select-all checkbox column header.
  */
 public class ListerSelectAllHeaderTag extends AbstractTag {
 

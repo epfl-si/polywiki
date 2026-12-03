@@ -8,14 +8,11 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * The persistence contract: implemented by
- * {@link ch.epfl.kis.polywiki.datastore.impl.hibernate.HibernateDatastoreService}
- * and resolved by the Factory from the "appilis.factory.datastore" property.
- * Phase 7 of the Appilis ejection: faithful port of
- * com.appilis.core.datastore.IDatastoreService. The class also still
- * implements the jar interface: the live tests' jar BaseTest resolves the
- * datastore through the jar Factory, which casts to it - the bridge dies
- * when the jar leaves the classpath.
+ * The persistence contract: implemented by {@link
+ch.epfl.kis.polywiki.datastore.impl.hibernate.HibernateDatastoreService} and resolved by the Factory
+from the "polywiki.factory.datastore" property. The class also still implements the jar interface:
+the live tests' jar BaseTest resolves the datastore through the jar Factory, which casts to it - the
+bridge dies when the jar leaves the classpath.
  */
 public interface IDatastoreService {
 

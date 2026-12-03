@@ -10,20 +10,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import ch.epfl.kis.polywiki.cache.ICacheService;
 import ch.epfl.kis.polywiki.datastore.IDatastoreService;
 import ch.epfl.kis.polywiki.mail.IMailService;
-import ch.epfl.kis.polywiki.payment.IPaymentService;
 
 import ch.epfl.kis.polywiki.role.IRoleService;
 
 /**
- * The service locator. Phase 3 of the Appilis ejection: this registry is now
- * polywiki-owned and no longer delegates to the jar Factory. Phase 6 of the
- * Appilis ejection: the polywiki code resolves services through this
- * registry only; the jar Factory remains solely for jar-internal callers
- * (the live tests' jar BaseTest bootstrap) and shares all real resources
- * (the heavy services - SessionFactory, CacheManager - are static). The
- * properties file and the appilis.* keys keep their names until the jar
- * leaves the classpath: the jar ApplicationInitializer and Factory read
- * them literally.
+ * The service locator.
  */
 public class Factory {
 
@@ -66,22 +57,18 @@ public class Factory {
   }
 
   public static IRoleService roleService() {
-    return (IRoleService) get("appilis.factory.roleService");
+    return (IRoleService) get("polywiki.factory.roleService");
   }
 
   public static IDatastoreService datastore() {
-    return (IDatastoreService) get("appilis.factory.datastore");
+    return (IDatastoreService) get("polywiki.factory.datastore");
   }
 
   public static IMailService mail() {
-    return (IMailService) get("appilis.factory.mail");
+    return (IMailService) get("polywiki.factory.mail");
   }
 
   public static ICacheService cache() {
-    return (ICacheService) get("appilis.factory.cache");
-  }
-
-  public static IPaymentService payment() {
-    return (IPaymentService) get("appilis.factory.payment");
+    return (ICacheService) get("polywiki.factory.cache");
   }
 }

@@ -8,8 +8,6 @@ import java.util.Date;
 
 /**
  * A {@link BusinessObject} owned by a user, with creation tracking.
- * Phase 8 of the Appilis ejection: faithful port of
- * com.appilis.core.model.UserOwnedObject.
  */
 public class UserOwnedObject
   extends BusinessObject {

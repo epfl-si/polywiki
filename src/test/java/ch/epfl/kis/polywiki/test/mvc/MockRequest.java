@@ -31,14 +31,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
 /**
- * Minimal HttpServletRequest, ported from the jar
- * com.appilis.core.mvc.test.MockRequest during the Appilis ejection
- * (phase 9); behavior unchanged. Most getters return null / 0: the tests
- * only set what they need (parameters, attributes, method, URI, query).
- *
- * The jar original predates the servlet 3.1 - 6.0 APIs; the no-op methods
- * they added to the interface (async, authenticate, upgrade, request ids,
- * ...) are implemented here so the mock compiles against servlet-api 6.0.
+ * Most getters return null / 0: the tests only set what they need (parameters, attributes, method,
+URI, query). The jar original predates the servlet 3.1 - 6.0 APIs; the no-op methods they added to
+the interface (async, authenticate, upgrade, request ids,...) are implemented here so the mock
+compiles against servlet-api 6.0.
  */
 public class MockRequest implements HttpServletRequest {
 

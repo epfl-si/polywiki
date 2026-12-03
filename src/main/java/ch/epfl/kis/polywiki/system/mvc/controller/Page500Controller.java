@@ -5,8 +5,7 @@
 package ch.epfl.kis.polywiki.system.mvc.controller;
 
 /**
- * The 500 page (phase 1 of the Appilis ejection: faithful port of
- * com.appilis.core.mvc.controller.Page500Controller).
+ * The 500 page.
  */
 public class Page500Controller extends PublicController {
 

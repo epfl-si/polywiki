@@ -13,11 +13,8 @@ import java.text.Normalizer;
 import org.apache.commons.io.IOUtils;
 
 /**
- * String helpers beyond the basics.
- *
- * Port of the jar com.appilis.core.util.StringAdvancedUtil during the
- * Appilis ejection (phase 9). Only tests ever called it, so it lives in the
- * test sources; behavior unchanged.
+ * String helpers beyond the basics. Only tests ever called it, so it lives in the test sources;
+behavior unchanged.
  */
 public class StringAdvancedUtil {
 

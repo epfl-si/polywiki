@@ -15,10 +15,8 @@ import ch.epfl.kis.polywiki.util.SimpleTimer;
 import jakarta.servlet.ServletContext;
 
 /**
- * The application lifecycle: boots the services through
- * {@link ApplicationInitializer} and timestamps the start. The boot log line
- * is a deployment-health marker; keep its exact format. Phase 6 of the
- * Appilis ejection: faithful port of com.appilis.core.system.Application.
+ * The application lifecycle: boots the services through {@link ApplicationInitializer} and timestamps
+the start. The boot log line is a deployment-health marker; keep its exact format.
  */
 public class Application {
 

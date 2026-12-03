@@ -7,8 +7,7 @@ package ch.epfl.kis.polywiki.form.field;
 import java.io.IOException;
 
 /**
- * A read-only label row printing its value as-is. Phase 8 of the Appilis
- * ejection: faithful port of com.appilis.core.form.field.LabelField.
+ * A read-only label row printing its value as-is.
  */
 public class LabelField
   extends Field {

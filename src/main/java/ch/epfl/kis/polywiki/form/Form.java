@@ -4,24 +4,13 @@
 
 package ch.epfl.kis.polywiki.form;
 
-import ch.epfl.kis.polywiki.form.field.BlankField;
-import ch.epfl.kis.polywiki.form.field.CaptchaField;
-import ch.epfl.kis.polywiki.form.field.CheckboxField;
-import ch.epfl.kis.polywiki.form.field.EmailField;
 import ch.epfl.kis.polywiki.form.field.Field;
-import ch.epfl.kis.polywiki.form.field.FileField;
-import ch.epfl.kis.polywiki.form.field.GroupField;
 import ch.epfl.kis.polywiki.form.field.HiddenField;
 import ch.epfl.kis.polywiki.form.field.LabelField;
-import ch.epfl.kis.polywiki.form.field.PasswordField;
-import ch.epfl.kis.polywiki.form.field.PriceField;
 import ch.epfl.kis.polywiki.form.field.RadioField;
-import ch.epfl.kis.polywiki.form.field.SectionField;
 import ch.epfl.kis.polywiki.form.field.SelectField;
-import ch.epfl.kis.polywiki.form.field.SelectWithCheckboxField;
 import ch.epfl.kis.polywiki.form.field.TextAreaField;
 import ch.epfl.kis.polywiki.form.field.TextField;
-import ch.epfl.kis.polywiki.form.field.YesOrNoField;
 import ch.epfl.kis.polywiki.model.Attribute;
 import ch.epfl.kis.polywiki.service.AnnotationService;
 import ch.epfl.kis.polywiki.system.Message;
@@ -37,7 +26,6 @@ import jakarta.servlet.jsp.PageContext;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -46,9 +34,6 @@ import java.util.Map;
  * Base class of the HTML forms: builds the field list (driven by the
  * model {@link Attribute} metadata through
  * {@link AnnotationService#getAttribute}), then renders it as a table.
- * The com.appilis.core.form.Form.* message keys keep their jar names.
- * Phase 8 of the Appilis ejection: faithful port of
- * com.appilis.core.form.Form.
  */
 public abstract class Form {
 
@@ -57,7 +42,6 @@ public abstract class Form {
   public static final int MODE_UPDATE = 1;
   public static final int MODE_ADMIN_INSERT = 2;
   public static final int MODE_ADMIN_UPDATE = 3;
-  public static final String ENCTYPE_MULTIPART_FORM_DATA = "multipart/form-data";
   public static final String CSS_BOX = "formBox";
   public static final String CSS_HELP_TEXT = "formHelp";
   public static final String CSS_HEADER = "formHeader";
@@ -78,7 +62,6 @@ public abstract class Form {
   private String _name;
   private String _method = "post";
   private String _action;
-  private String _enctype;
   private boolean _showRequiredString = false;
   private boolean _showHelpText = false;
   private boolean _showAdvice = true;
@@ -125,7 +108,7 @@ public abstract class Form {
     if (_isMobile) {
       _showHelpText = false;
     }
-    _submitButtonLabel = Message.get("com.appilis.core.form.Form.submitButtonLabel", _locale);
+    _submitButtonLabel = Message.get("ch.epfl.kis.polywiki.form.Form.submitButtonLabel", _locale);
   }
 
   public void print() throws IOException {
@@ -164,12 +147,6 @@ public abstract class Form {
       return;
     }
     setupField(field);
-    if (field instanceof GroupField) {
-      Collection subfields = ((GroupField)field).getFields();
-      for (Object subfield : subfields) {
-        add((Field)subfield);
-      }
-    }
     _fields.add(field);
   }
 
@@ -223,9 +200,6 @@ public abstract class Form {
     }
     if (_action != null) {
       _out.print(" action=\"" + _action + "\"");
-    }
-    if (_enctype != null) {
-      _out.print(" enctype=\"" + _enctype + "\"");
     }
     if (isMobile()) {
       _out.print(" data-ajax=\"false\"");
@@ -297,10 +271,10 @@ public abstract class Form {
     _out.print("<tr><td class=\"formErrorHeader\"");
     _out.print(" colspan=\"" + numColumns() + "\">");
     if (numErrors > 1) {
-      _out.print(Message.format("com.appilis.core.form.Form.errorHeader.plural", _locale, (Object)numErrors));
+      _out.print(Message.format("ch.epfl.kis.polywiki.form.Form.errorHeader.plural", _locale, (Object)numErrors));
     }
     else {
-      _out.print(Message.get("com.appilis.core.form.Form.errorHeader.singular", _locale));
+      _out.print(Message.get("ch.epfl.kis.polywiki.form.Form.errorHeader.singular", _locale));
     }
     _out.print("</td>");
     _out.print("</tr>\n");
@@ -405,14 +379,6 @@ public abstract class Form {
 
   public void setAction(String action) {
     _action = action;
-  }
-
-  public String getEnctype() {
-    return _enctype;
-  }
-
-  public void setEnctype(String enctype) {
-    _enctype = enctype;
   }
 
   public String getSubmitButtonLabel() {
@@ -582,18 +548,6 @@ public abstract class Form {
     return field;
   }
 
-  protected SectionField section(String label) {
-    SectionField field = new SectionField(StringUtil.randomString(8), label);
-    add(field);
-    return field;
-  }
-
-  protected YesOrNoField yesOrNo(String name, String label, boolean required) {
-    YesOrNoField field = new YesOrNoField(name, label, required);
-    add(field);
-    return field;
-  }
-
   public Field attribute(String attribute) {
     return attribute(modelClass(), attribute);
   }
@@ -603,15 +557,6 @@ public abstract class Form {
     switch (meta.type()) {
       case 1: {
         return textArea(klass, attribute);
-      }
-      case 12: {
-        return email(klass, attribute);
-      }
-      case 2: {
-        return checkbox(klass, attribute);
-      }
-      case 8: {
-        return price(klass, attribute);
       }
     }
     return text(klass, attribute);
@@ -638,54 +583,6 @@ public abstract class Form {
     return field;
   }
 
-  protected TextField price(String attribute) {
-    return price(modelClass(), attribute);
-  }
-
-  protected TextField price(Class klass, String attribute) {
-    Attribute meta = AnnotationService.getAttribute(klass, attribute);
-    return price(attribute, getAttributeLabel(klass, meta, attribute), meta.required(), meta.size(), meta.maxLength());
-  }
-
-  protected PriceField price(String name, String label, boolean required, int size, int maxLength) {
-    PriceField field = new PriceField(name, label, required, size, maxLength);
-    add(field);
-    return field;
-  }
-
-  protected PasswordField password(String name, String label, boolean required, int size, int maxLength) {
-    PasswordField field = new PasswordField(name, label, required, size, maxLength);
-    add(field);
-    return field;
-  }
-
-  protected EmailField email(String attribute) {
-    return email(modelClass(), attribute);
-  }
-
-  protected EmailField email(Class klass, String attribute) {
-    Attribute meta = AnnotationService.getAttribute(klass, attribute);
-    EmailField field = new EmailField(attribute, getAttributeLabel(klass, meta, attribute), meta.required(), meta.size(), meta.maxLength());
-    add(field);
-    return field;
-  }
-
-  protected EmailField email(String name, String label, boolean required, int size, int maxLength) {
-    EmailField field = new EmailField(name, label, required, size, maxLength);
-    add(field);
-    return field;
-  }
-
-  protected SelectWithCheckboxField selectWithCheckBox(String selectAttribute, String checkboxAttribute) {
-    Attribute selectMeta = AnnotationService.getAttribute(modelClass(), selectAttribute);
-    Attribute checkboxMeta = AnnotationService.getAttribute(_modelClass, checkboxAttribute);
-    String selectLabel = getAttributeLabel(_modelClass, selectMeta, selectAttribute);
-    String checkboxLabel = getAttributeLabel(_modelClass, checkboxMeta, checkboxAttribute);
-    SelectWithCheckboxField field = new SelectWithCheckboxField(selectAttribute, selectLabel, checkboxAttribute, checkboxLabel, selectMeta.required());
-    add(field);
-    return field;
-  }
-
   protected SelectField select(String attribute) {
     return select(modelClass(), attribute);
   }
@@ -703,13 +600,6 @@ public abstract class Form {
 
   protected RadioField radio(String name, String label, boolean required) {
     RadioField field = new RadioField(name, label, required);
-    add(field);
-    return field;
-  }
-
-  protected FileField file(String name, String label, boolean required, int size) {
-    setEnctype(ENCTYPE_MULTIPART_FORM_DATA);
-    FileField field = new FileField(name, label, required, size);
     add(field);
     return field;
   }
@@ -733,33 +623,6 @@ public abstract class Form {
 
   protected TextAreaField textArea(String name, String label, boolean required, int cols, int rows) {
     TextAreaField field = new TextAreaField(name, label, required, cols, rows);
-    add(field);
-    return field;
-  }
-
-  protected BlankField blank() {
-    BlankField field = new BlankField();
-    add(field);
-    return field;
-  }
-
-  protected CheckboxField checkbox(String attribute) {
-    return checkbox(modelClass(), attribute);
-  }
-
-  protected CheckboxField checkbox(Class klass, String attribute) {
-    Attribute meta = AnnotationService.getAttribute(klass, attribute);
-    return checkbox(attribute, getAttributeLabel(klass, meta, attribute), meta.required());
-  }
-
-  protected CaptchaField captcha() {
-    CaptchaField field = new CaptchaField();
-    add(field);
-    return field;
-  }
-
-  protected CheckboxField checkbox(String name, String label, boolean required) {
-    CheckboxField field = new CheckboxField(name, label, required);
     add(field);
     return field;
   }

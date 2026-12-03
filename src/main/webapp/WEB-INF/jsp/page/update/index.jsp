@@ -1,6 +1,6 @@
 <%@ page import="ch.epfl.kis.polywiki.form.*" %>
 <%@ page import="ch.epfl.kis.polywiki.form.*" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <a:flashMessage/>
 <%
   new PageForm(pageContext, Form.MODE_UPDATE).print();;

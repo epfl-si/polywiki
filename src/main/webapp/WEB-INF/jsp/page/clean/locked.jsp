@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <p>
   <a:message key="page.locked.by" arg0="${locker.firstName}" arg1="${locker.lastName}" arg2="${time}"/>.

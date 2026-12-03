@@ -17,10 +17,7 @@ import ch.epfl.kis.polywiki.util.JspUtil;
 import jakarta.servlet.ServletRequest;
 
 /**
- * Object creation with validator + CSRF token + optional preview (phase 1 of
- * the Appilis ejection: faithful port of
- * com.appilis.core.mvc.controller.InsertController; the service/validator
- * layer stays on the jar until phases 2+).
+ * Object creation with validator + CSRF token + optional preview.
  */
 public abstract class InsertController extends Controller {
 

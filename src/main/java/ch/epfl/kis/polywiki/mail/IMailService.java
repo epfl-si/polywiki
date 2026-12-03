@@ -9,10 +9,8 @@ import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 
 /**
- * The mail contract: implemented by
- * {@link ch.epfl.kis.polywiki.mail.impl.JavamailService} and resolved by the
- * Factory from the "appilis.factory.mail" property. Phase 7 of the Appilis
- * ejection: faithful port of com.appilis.core.mail.IMailService.
+ * The mail contract: implemented by {@link ch.epfl.kis.polywiki.mail.impl.JavamailService} and
+resolved by the Factory from the "polywiki.factory.mail" property.
  */
 public interface IMailService {
 

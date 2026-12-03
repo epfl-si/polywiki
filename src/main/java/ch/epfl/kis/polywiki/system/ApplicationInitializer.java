@@ -11,18 +11,13 @@ import java.util.Properties;
 
 /**
  * Loads the application properties and hands initialization to the class
- * named by the "appilis.applicationInitializer" property. Phase 6 of the
- * Appilis ejection: faithful port of
- * com.appilis.core.system.ApplicationInitializer. Phase 9: the jar bridge
- * is gone - the properties are published only to the polywiki
- * ApplicationResources. The file and key names keep their "appilis.*"
- * names per the ejection decision (historical continuity, message keys
- * likewise).
+ * named by the "polywiki.applicationInitializer" property. The properties
+ * are published to the polywiki ApplicationResources.
  */
 public class ApplicationInitializer {
 
-  public static final String PROPERTIES_FILE_NAME = "appilis.application.properties";
-  public static final String INITIALIZER_CLASS = "appilis.applicationInitializer";
+  public static final String PROPERTIES_FILE_NAME = "polywiki.application.properties";
+  public static final String INITIALIZER_CLASS = "polywiki.applicationInitializer";
 
   private ApplicationInitializer() {
   }
@@ -38,7 +33,7 @@ public class ApplicationInitializer {
       ApplicationResources.setProperties(properties);
       implementationClass = properties.getProperty(INITIALIZER_CLASS);
       if (implementationClass == null) {
-        throw new RuntimeException("The property 'appilis.applicationInitializer' must be set in the properties file 'appilis.application.properties' to the class used for initialization");
+        throw new RuntimeException("The property 'polywiki.applicationInitializer' must be set in the properties file 'polywiki.application.properties' to the class used for initialization");
       }
       Class<?> klass = Class.forName(implementationClass);
       Initializer initializer = (Initializer) klass.getDeclaredConstructor().newInstance();
@@ -48,10 +43,10 @@ public class ApplicationInitializer {
       }
     }
     catch (NullPointerException e) {
-      throw new RuntimeException("Can not find appilis.application.properties in the class path", e);
+      throw new RuntimeException("Can not find polywiki.application.properties in the class path", e);
     }
     catch (IOException e) {
-      throw new RuntimeException("Can not find appilis.application.properties in the class path", e);
+      throw new RuntimeException("Can not find polywiki.application.properties in the class path", e);
     }
     catch (ClassNotFoundException e) {
       throw new RuntimeException("Can not find initialize class " + implementationClass, e);

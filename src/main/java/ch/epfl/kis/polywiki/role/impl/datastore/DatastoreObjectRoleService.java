@@ -19,13 +19,9 @@ import ch.epfl.kis.polywiki.service.BusinessObjectService;
 import ch.epfl.kis.polywiki.system.Factory;
 
 /**
- * The datastore-backed object role service. Phase 2 of the Appilis ejection:
- * faithful port of
- * com.appilis.core.role.impl.datastore.DatastoreObjectRoleService, extending
- * the polywiki service base. Declared as the service of the objectRole
- * controllers (their getDefaultService() hooks); the {@link ServiceMeta}
- * annotation stays on the jar while the jar AnnotationService reads it in
- * PolywikiRoutes.
+ * The datastore-backed object role service. Declared as the service of the objectRole controllers
+(their getDefaultService() hooks); the {@link ServiceMeta} annotation stays on the jar while the jar
+AnnotationService reads it in PolywikiRoutes.
  */
 @ServiceMeta(objectType = "objectRole", objectClass = ObjectRole.class)
 public class DatastoreObjectRoleService extends BusinessObjectService implements IObjectRoleService {

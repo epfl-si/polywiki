@@ -7,9 +7,7 @@ package ch.epfl.kis.polywiki.mail.impl;
 import ch.epfl.kis.polywiki.mail.IMailService;
 
 /**
- * The mail service base. Phase 7 of the Appilis ejection: faithful port of
- * com.appilis.core.mail.impl.BaseMailService. Phase 9: the jar is gone and
- * the dual-interface bridge with it.
+ * The mail service base.
  */
 public abstract class BaseMailService implements IMailService {
 }

@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <p>
   <a:countMessage singular="objectRole.group.my.singular" plural="objectRole.group.my.plural"/>

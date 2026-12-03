@@ -6,8 +6,6 @@ package ch.epfl.kis.polywiki.model;
 
 /**
  * One perm flag of one user (the PermService cache is keyed by userId).
- * Phase 3 of the Appilis ejection: faithful port of
- * com.appilis.core.model.app.Perm.
  */
 public class Perm extends BusinessObject {
 

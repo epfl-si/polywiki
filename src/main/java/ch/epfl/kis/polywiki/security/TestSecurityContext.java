@@ -7,10 +7,8 @@ package ch.epfl.kis.polywiki.security;
 import java.security.Principal;
 
 /**
- * A programmable context for test cases (and for the OIDC filters, which set
- * the principal explicitly after a successful token validation). Phase 3 of
- * the Appilis ejection: faithful port of
- * com.appilis.core.security.TestSecurityContext.
+ * A programmable context for test cases (and for the OIDC filters, which set the principal explicitly
+after a successful token validation).
  */
 public class TestSecurityContext implements ISecurityContext {
 

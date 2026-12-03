@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <jsp:include page="/WEB-INF/jsp/content/search/box.jsp"/>
 <p>
   <a:message key="search.list.empty"/>

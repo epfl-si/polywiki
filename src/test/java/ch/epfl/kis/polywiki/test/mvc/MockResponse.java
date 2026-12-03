@@ -14,13 +14,9 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * No-op HttpServletResponse, ported from the jar
- * com.appilis.core.mvc.test.MockResponse during the Appilis ejection
- * (phase 9); behavior unchanged.
- *
- * The jar original predates the servlet 3.1 - 6.0 APIs; the no-op methods
- * they added to the interface (status / header getters, setContentLengthLong)
- * are implemented here so the mock compiles against servlet-api 6.0.
+ * The jar original predates the servlet 3.1 - 6.0 APIs; the no-op methods they added to the interface
+(status / header getters, setContentLengthLong) are implemented here so the mock compiles against
+servlet-api 6.0.
  */
 public class MockResponse implements HttpServletResponse {
 

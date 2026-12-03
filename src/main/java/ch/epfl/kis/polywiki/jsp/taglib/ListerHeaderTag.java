@@ -17,11 +17,8 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints a lister column header, with a sort link when the column is
- * sortable and more than one row exists. The jar {@link Message} class stays
- * on the jar until Phase 6. Phase 5 of the Appilis ejection: faithful port
- * of com.appilis.core.jsp.taglib.ListerHeaderTag, including the jar's
- * mutation of the pooled tag's _align and _label fields.
+ * Prints a lister column header, with a sort link when the column is sortable and more than one row
+exists.
  */
 public class ListerHeaderTag extends AbstractTag {
 

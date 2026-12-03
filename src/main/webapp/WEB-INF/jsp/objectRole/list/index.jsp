@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.service.*" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <a:flashMessage/>
 <a:countMessage singular="objectRole.list.singular" plural="objectRole.list.plural"/>

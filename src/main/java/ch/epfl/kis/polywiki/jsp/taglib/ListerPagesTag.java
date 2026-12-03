@@ -18,13 +18,8 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints the table footer with the previous / page number / next links of
- * the enclosing {@link ListerTag}. The message keys keep their original
- * "com.appilis.core.jsp.taglib" prefix: they address entries in the message
- * bundle, not classes. The jar {@link Message} class stays on the jar until
- * Phase 6. Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.ListerPagesTag, including the jar's float
- * arithmetic and its missing anchor on the previous and page-number links.
+ * Prints the table footer with the previous / page number / next links of the enclosing {@link
+ListerTag}. The message keys address entries in the message bundle, not classes.
  */
 public class ListerPagesTag extends AbstractTag {
 
@@ -55,11 +50,11 @@ public class ListerPagesTag extends AbstractTag {
     }
     out.print("<tfoot>\n");
     out.print("<tr><td colspan=\"" + parent.getHeaders() + "\">");
-    String pageLabel = Message.get("com.appilis.core.jsp.taglib.ListerPagesTag.page", locale);
+    String pageLabel = Message.get("ch.epfl.kis.polywiki.jsp.taglib.ListerPagesTag.page", locale);
     out.print(pageLabel + " : ");
     if (currentPage > 1) {
       String link = currentPage == 2 ? HttpUtil.removeParameterFromUrl(path, pageParameter, null, true) : HttpUtil.addParameterToUrl(path, pageParameter, String.valueOf(currentPage - 1), null, true);
-      String previousLabel = Message.get("com.appilis.core.jsp.taglib.ListerPagesTag.previous", locale);
+      String previousLabel = Message.get("ch.epfl.kis.polywiki.jsp.taglib.ListerPagesTag.previous", locale);
       out.print("<a id=\"linkPreviousPage\" href=\"" + link + "\">" + previousLabel + "</a> ");
     }
     int startPage = currentPage - 9;
@@ -79,7 +74,7 @@ public class ListerPagesTag extends AbstractTag {
     }
     if (currentPage != numPage) {
       String link = HttpUtil.addParameterToUrl(path, pageParameter, String.valueOf(currentPage + 1), anchor, true);
-      String nextLabel = Message.get("com.appilis.core.jsp.taglib.ListerPagesTag.next", locale);
+      String nextLabel = Message.get("ch.epfl.kis.polywiki.jsp.taglib.ListerPagesTag.next", locale);
       out.print("<a id=\"linkNextPage\" href=\"" + link + "\">" + nextLabel + "</a> ");
     }
     out.print("</td></tr>\n");

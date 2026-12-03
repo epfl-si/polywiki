@@ -6,8 +6,6 @@ package ch.epfl.kis.polywiki.validator;
 
 import ch.epfl.kis.polywiki.model.Attribute;
 import ch.epfl.kis.polywiki.service.AnnotationService;
-import ch.epfl.kis.polywiki.service.BaseFormatter;
-import ch.epfl.kis.polywiki.service.CaptchaService;
 import ch.epfl.kis.polywiki.system.Message;
 import ch.epfl.kis.polywiki.util.ArrayUtil;
 import ch.epfl.kis.polywiki.util.Check;
@@ -23,12 +21,10 @@ import java.util.TreeSet;
 import org.apache.commons.beanutils.BeanUtils;
 
 /**
- * Base class of the form validators: attribute-driven checks driven by the
- * {@link Attribute} metadata, collected errors and populated values. The
- * one-argument minLength() delegates to maxLength() exactly like the jar -
- * a quirk kept for behavioral identity (the two-argument overload is the
- * correct one and is what @Attribute minLength uses). Phase 8 of the
- * Appilis ejection: faithful port of com.appilis.core.validator.Validator.
+ * Base class of the form validators: attribute-driven checks driven by the {@link Attribute} metadata,
+collected errors and populated values. The one-argument minLength() delegates to maxLength() exactly
+like the jar - a quirk kept for behavioral identity (the two-argument overload is the correct one
+and is what @Attribute minLength uses).
  */
 public abstract class Validator {
 
@@ -64,10 +60,6 @@ public abstract class Validator {
     if (getErrors().size() == 0 && _object != null) {
       populateObject();
     }
-  }
-
-  protected final void captcha() {
-    CaptchaService.validate(this);
   }
 
   private void populateObject() {
@@ -117,15 +109,6 @@ public abstract class Validator {
       return 0L;
     }
     return NumberUtil.parseLong(value.toString(), 0L);
-  }
-
-  public final double getValueAsDouble(String key) {
-    Object value = _values.get(key);
-    if (value == null) {
-      return 0.0;
-    }
-    char[] decimalSeparators = Message.getCharArray("appilis.price.decimalSeparator.allowed", _locale);
-    return NumberUtil.parseDoubleLenient(value.toString(), decimalSeparators, 0.0);
   }
 
   public final String getValueAsString(String key) {
@@ -314,10 +297,6 @@ public abstract class Validator {
       }
       case 7: {
         isLong(meta.intExample());
-        break;
-      }
-      case 8: {
-        priceDouble(meta.doubleMinimum(), meta.doubleMaximum(), meta.doubleExample());
         break;
       }
       case 2: {
@@ -824,32 +803,6 @@ public abstract class Validator {
     if (!ArrayUtil.contains(value, values)) {
       return error("error.common.invalid");
     }
-    return null;
-  }
-
-  protected final String priceDouble(double minimum, double maximum, double example) {
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    char[] decimalSeparators = Message.getCharArray("appilis.price.decimalSeparator.allowed", _locale);
-    double valueDouble = NumberUtil.parseDoubleLenient(value, decimalSeparators, -1.0);
-    if (_validatingAttributeRequired && valueDouble == 0.0) {
-      return error("error.common.mandatory");
-    }
-    if (valueDouble == -1.0) {
-      return error("error.common.price.double.invalid", example);
-    }
-    if (minimum != 0.0 && valueDouble < minimum) {
-      return error("error.common.price.double.minimum", BaseFormatter.price(minimum, _locale));
-    }
-    if (maximum != 0.0 && valueDouble > maximum) {
-      return error("error.common.price.double.maximum", BaseFormatter.price(maximum, _locale));
-    }
-    setValue(String.valueOf(valueDouble));
     return null;
   }
 

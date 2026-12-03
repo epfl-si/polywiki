@@ -1,5 +1,5 @@
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 
 <form action="${pageContext.request.contextPath}/public/search.go">
 <div class="boxLevel2Header"><a:message key="common.search" /></div>

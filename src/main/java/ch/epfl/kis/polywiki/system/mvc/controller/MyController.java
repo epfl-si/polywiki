@@ -11,9 +11,7 @@ import ch.epfl.kis.polywiki.model.BaseUser;
 import ch.epfl.kis.polywiki.service.BaseSecurityService;
 
 /**
- * A {@link ListController} restricted to the objects owned by the logged-in
- * user (phase 1 of the Appilis ejection: faithful port of
- * com.appilis.core.mvc.controller.MyController).
+ * A {@link ListController} restricted to the objects owned by the logged-in user.
  */
 public class MyController extends ListController {
 

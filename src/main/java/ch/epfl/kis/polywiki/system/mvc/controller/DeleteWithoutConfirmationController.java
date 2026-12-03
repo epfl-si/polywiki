@@ -11,9 +11,7 @@ import ch.epfl.kis.polywiki.util.JspUtil;
 import jakarta.servlet.ServletRequest;
 
 /**
- * Deletes several objects in one POST, without confirmation screen (phase 1 of
- * the Appilis ejection: faithful port of
- * com.appilis.core.mvc.controller.DeleteWithoutConfirmationController).
+ * Deletes several objects in one POST, without confirmation screen.
  */
 public abstract class DeleteWithoutConfirmationController extends Controller {
 

@@ -12,10 +12,6 @@ import java.util.Collections;
 
 /**
  * Number parsing (with defaults), formatting and random generation.
- *
- * Phase 0 of the Appilis ejection: faithful port of
- * com.appilis.core.util.NumberUtil (binary-only libs/appilis-latest.jar),
- * API-identical so call sites can be migrated mechanically.
  */
 public class NumberUtil {
 

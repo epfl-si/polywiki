@@ -12,12 +12,9 @@ import jakarta.servlet.jsp.tagext.BodyContent;
 import jakarta.servlet.jsp.tagext.BodyTagSupport;
 
 /**
- * Base class of the body tags: wraps {@link #doStartTag(JspWriter)} and
- * {@link #doEndTag(JspWriter)} so that implementations never see the
- * IOException directly, and prints the evaluated body to the enclosing
- * writer exactly once. Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.AbstractBodyTag (doAfterBody returns 0, i.e.
- * SKIP_BODY, like the jar).
+ * Base class of the body tags: wraps {@link #doStartTag(JspWriter)} and {@link #doEndTag(JspWriter)}
+so that implementations never see the IOException directly, and prints the evaluated body to the
+enclosing writer exactly once. doAfterBody returns 0, i.e. SKIP_BODY.
  */
 public abstract class AbstractBodyTag extends BodyTagSupport {
 

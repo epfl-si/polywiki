@@ -7,8 +7,7 @@ package ch.epfl.kis.polywiki.service;
 import ch.epfl.kis.polywiki.model.BaseUser;
 
 /**
- * The base of the user services: the failed-login bookkeeping. Phase 3 of the
- * Appilis ejection: faithful port of com.appilis.core.service.app.BaseUserService.
+ * The base of the user services: the failed-login bookkeeping.
  */
 public class BaseUserService extends BusinessObjectService {
 

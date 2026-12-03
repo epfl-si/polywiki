@@ -11,10 +11,6 @@ import ch.epfl.kis.polywiki.test.BaseTest;
 
 /**
  * Reject/accept test harness for validators.
- *
- * Port of the jar com.appilis.core.validator.ValidatorTest during the
- * Appilis ejection (phase 9); behavior unchanged, it now extends the
- * polywiki BaseTest and exercises the polywiki Validator.
  */
 public abstract class ValidatorTest extends BaseTest {
 

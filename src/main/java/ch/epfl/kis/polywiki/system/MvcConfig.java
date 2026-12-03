@@ -27,10 +27,9 @@ import org.springframework.context.annotation.Configuration;
 public class MvcConfig
 {
   /**
-   * Scans the @Controller classes and performs the static controller
-   * registration. Runs on servlet startup, i.e. after the Appilis
-   * ApplicationListener has booted Config/Factory.
-   */
+ * Scans the @Controller classes and performs the static controller registration. Runs on servlet
+startup, i.e. after the ApplicationListener has booted Config/Factory.
+ */
   @Bean
   public PolywikiRoutes polywikiRoutes(ServletContext servletContext) throws Exception
   {

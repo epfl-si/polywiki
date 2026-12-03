@@ -6,11 +6,6 @@ package ch.epfl.kis.polywiki.test.mvc;
 
 import ch.epfl.kis.polywiki.system.mvc.controller.Controller;
 
-/**
- * Controller with a mock request / response, ported from the jar
- * com.appilis.core.mvc.test.MockController during the Appilis ejection
- * (phase 9); it now extends the polywiki Controller.
- */
 public class MockController extends Controller {
 
   public MockController() {

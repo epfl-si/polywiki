@@ -5,12 +5,8 @@
 package ch.epfl.kis.polywiki.util;
 
 /**
- * User-agent classification (mobile / tablet / smartphone detection), used by
- * the controller base to pick the client type.
- *
- * Phase 1 of the Appilis ejection: faithful port of
- * com.appilis.core.util.UAgentInfo (binary-only libs/appilis-latest.jar),
- * API-identical so the controller base can be migrated mechanically.
+ * User-agent classification (mobile / tablet / smartphone detection), used by the controller base to
+pick the client type.
  */
 public class UAgentInfo {
 

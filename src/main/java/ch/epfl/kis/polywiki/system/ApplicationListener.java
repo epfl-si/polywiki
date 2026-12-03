@@ -11,11 +11,8 @@ import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 
 /**
- * The servlet-context bootstrap: starts the application (properties, Config,
- * services) when the webapp deploys and stops it on undeploy. Phase 6 of the
- * Appilis ejection: the Application class is now polywiki's. Phase 3 of the
- * Appilis ejection: faithful port of com.appilis.core.system.ApplicationListener,
- * so web.xml no longer references the jar.
+ * The servlet-context bootstrap: starts the application (properties, Config, services) when the webapp
+deploys and stops it on undeploy.
  */
 public class ApplicationListener implements ServletContextListener {
 

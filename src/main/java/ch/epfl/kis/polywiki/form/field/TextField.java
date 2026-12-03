@@ -7,8 +7,7 @@ package ch.epfl.kis.polywiki.form.field;
 import java.io.IOException;
 
 /**
- * A single-line text input. Phase 8 of the Appilis ejection: faithful port
- * of com.appilis.core.form.field.TextField.
+ * A single-line text input.
  */
 public class TextField
   extends Field {

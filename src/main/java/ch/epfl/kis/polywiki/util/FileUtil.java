@@ -20,10 +20,6 @@ import java.util.Map;
 
 /**
  * File helpers and MIME-type to file-type mapping.
- *
- * Phase 0 of the Appilis ejection: faithful port of
- * com.appilis.core.util.FileUtil (binary-only libs/appilis-latest.jar),
- * API-identical so call sites can be migrated mechanically.
  */
 public class FileUtil {
 

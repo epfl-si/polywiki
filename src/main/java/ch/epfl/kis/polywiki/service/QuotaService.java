@@ -10,11 +10,8 @@ import ch.epfl.kis.polywiki.system.Config;
 import ch.epfl.kis.polywiki.model.Quota;
 
 /**
- * Per-user, per-action rate limiting, thresholded by application properties
- * (the action name is the property key). Phase 3 of the Appilis ejection:
- * faithful port of com.appilis.core.service.app.QuotaService. The
- * {@link ServiceMeta} annotation stays on the jar until Phase 4 (it feeds
- * BusinessObjectService.objectClass()).
+ * Per-user, per-action rate limiting, thresholded by application properties (the action name is the
+property key). The {@link ServiceMeta} annotation feeds BusinessObjectService.objectClass().
  */
 @ServiceMeta(objectClass = Quota.class)
 public class QuotaService extends BusinessObjectService {

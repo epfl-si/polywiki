@@ -7,8 +7,7 @@ package ch.epfl.kis.polywiki.security;
 import java.security.Principal;
 
 /**
- * The per-request security context. Phase 3 of the Appilis ejection: faithful
- * port of com.appilis.core.security.ISecurityContext.
+ * The per-request security context.
  */
 public interface ISecurityContext {
 

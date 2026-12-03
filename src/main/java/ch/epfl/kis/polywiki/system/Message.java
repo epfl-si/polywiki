@@ -10,10 +10,8 @@ import java.util.Locale;
 import java.util.MissingResourceException;
 
 /**
- * The localized message reader over the bundles registered by
- * {@link ApplicationResources#addLocale}: a missing key renders as the key
- * itself. Phase 6 of the Appilis ejection: faithful port of
- * com.appilis.core.system.Message.
+ * The localized message reader over the bundles registered by {@link ApplicationResources#addLocale}:
+a missing key renders as the key itself.
  */
 public abstract class Message {
 

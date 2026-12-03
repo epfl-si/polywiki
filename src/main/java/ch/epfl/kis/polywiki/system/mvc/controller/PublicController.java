@@ -5,8 +5,7 @@
 package ch.epfl.kis.polywiki.system.mvc.controller;
 
 /**
- * A controller reachable without authentication (phase 1 of the Appilis
- * ejection: faithful port of com.appilis.core.mvc.controller.PublicController).
+ * A controller reachable without authentication.
  */
 public abstract class PublicController extends Controller {
 

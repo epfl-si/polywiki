@@ -1,7 +1,7 @@
 <%@ page import="ch.epfl.kis.polywiki.util.*" %>
 <%@ page import="ch.epfl.kis.polywiki.service.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <h3><a:message key="file.moveTo"/> :</h3>
 
 <p>

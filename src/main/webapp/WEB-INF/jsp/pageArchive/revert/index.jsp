@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.util.*" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <form action="${pageContext.request.contextPath}/private/pageArchive/revert.go" method="post">
   <a:token />
   <input type="hidden" name="id" value="${archive.id}">

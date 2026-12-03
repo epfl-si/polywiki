@@ -11,10 +11,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Declares the validation and rendering metadata of a model attribute
- * (read by {@link ch.epfl.kis.polywiki.service.AnnotationService} and the
- * form/validator base classes). Phase 8 of the Appilis ejection: faithful
- * port of com.appilis.core.model.Attribute.
+ * Declares the validation and rendering metadata of a model attribute (read by {@link
+ch.epfl.kis.polywiki.service.AnnotationService} and the form/validator base classes).
  */
 @Inherited
 @Target(ElementType.FIELD)

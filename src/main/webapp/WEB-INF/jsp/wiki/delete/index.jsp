@@ -1,5 +1,5 @@
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <form action="${pageContext.request.contextPath}/private/wiki/delete.go" method="post">
   <input type="hidden" name="id" value="${wiki.id}"/>
   <a:token/>

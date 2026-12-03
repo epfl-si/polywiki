@@ -5,9 +5,8 @@
 package ch.epfl.kis.polywiki.system.mvc.controller;
 
 /**
- * An authenticated controller whose POST requests carry no CSRF token check
- * beyond the lifecycle below (phase 1 of the Appilis ejection: faithful port
- * of com.appilis.core.mvc.controller.PrivateNoTokenController).
+ * An authenticated controller whose POST requests carry no CSRF token check beyond the lifecycle
+below.
  */
 public abstract class PrivateNoTokenController extends Controller {
 

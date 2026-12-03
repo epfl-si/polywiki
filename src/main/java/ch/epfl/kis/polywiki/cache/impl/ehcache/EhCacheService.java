@@ -15,12 +15,8 @@ import net.sf.ehcache.CacheManager;
 import net.sf.ehcache.Element;
 
 /**
- * The ehcache-backed cache service. Phase 2 of the Appilis ejection: faithful
- * port of com.appilis.core.cache.impl.ehcache.EhCacheService. Phase 7 of the
- * Appilis ejection: the ICacheService API type is polywiki's now. Configured
- * in appilis.application.properties (appilis.factory.cache); reads
- * /ehcache.xml exactly like the jar version. Phase 9: the jar is gone and
- * the dual-interface bridge with it.
+ * The ehcache-backed cache service. Configured in polywiki.application.properties
+(polywiki.factory.cache); reads /ehcache.xml from the classpath.
  */
 public class EhCacheService implements ICacheService {
 

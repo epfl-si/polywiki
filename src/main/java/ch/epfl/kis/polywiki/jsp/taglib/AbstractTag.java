@@ -11,9 +11,8 @@ import jakarta.servlet.jsp.JspWriter;
 import jakarta.servlet.jsp.tagext.TagSupport;
 
 /**
- * Base class of the simple output tags: wraps {@link #doStartTag(JspWriter)}
- * so that implementations never see the IOException directly. Phase 5 of the
- * Appilis ejection: faithful port of com.appilis.core.jsp.taglib.AbstractTag.
+ * Base class of the simple output tags: wraps {@link #doStartTag(JspWriter)} so that implementations
+never see the IOException directly.
  */
 public class AbstractTag extends TagSupport {
 

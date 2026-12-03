@@ -12,9 +12,7 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints the hidden transaction-token input, creating the session token on
- * first use. Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.TokenTag.
+ * Prints the hidden transaction-token input, creating the session token on first use.
  */
 public class TokenTag extends AbstractTag {
 

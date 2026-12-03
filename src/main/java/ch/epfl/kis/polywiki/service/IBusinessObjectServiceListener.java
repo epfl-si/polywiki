@@ -4,10 +4,6 @@
 
 package ch.epfl.kis.polywiki.service;
 
-/**
- * Phase 2 of the Appilis ejection: faithful port of
- * com.appilis.core.service.IBusinessObjectServiceListener.
- */
 public interface IBusinessObjectServiceListener {
 
   void preInsert(BusinessObjectServiceEvent event);

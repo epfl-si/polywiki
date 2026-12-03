@@ -11,19 +11,15 @@ import ch.epfl.kis.polywiki.system.ApplicationResources;
 import junit.framework.TestCase;
 
 /**
- * Spot-checks of the phase 0 Appilis util ports (com.appilis.core.util.* ->
- * ch.epfl.kis.polywiki.util.*), pinning the semantics the webapp relies on.
- *
- * setUp() loads the application properties like the ApplicationListener boot
- * does, because HttpUtil.encode()/decode() read the site encoding through the
- * jar's Config (interim state until phase 4).
+ * Spot-checks of the util ports, pinning the semantics the webapp relies on. setUp() loads the
+application properties like the ApplicationListener boot does.
  */
 public class UtilPortsTest extends TestCase {
 
   @Override
   protected void setUp() throws Exception {
     Properties properties = new Properties();
-    properties.load(getClass().getResourceAsStream("/appilis.application.properties"));
+    properties.load(getClass().getResourceAsStream("/polywiki.application.properties"));
     ApplicationResources.setProperties(properties);
   }
 

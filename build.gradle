@@ -39,8 +39,8 @@ configurations.all {
 // commons-fileupload needs a jakarta build that Apache does not publish: the
 // 1.x line only speaks the legacy javax.servlet API, while this webapp runs on
 // Tomcat 10 (jakarta.*). Moving to commons-fileupload2 is not an option
-// either: the polywiki upload code (ported from the appilis servlet classes)
-// is written against the 1.x API. The upstream 1.6.0 jar (fixes
+// either: the polywiki upload code is written against the 1.x API. The
+// upstream 1.6.0 jar (fixes
 // GHSA-7x9j-7223-rg5m / CVE-2016-1000031) is therefore fetched from
 // Maven Central and bytecode-transformed javax->jakarta at build time with the
 // Eclipse Transformer (https://github.com/eclipse-transformer/transformer).
@@ -105,8 +105,7 @@ dependencies {
     // libs required at runtime
     /////////////////////////////////////
 
-    // local libs (jrcs-diff: JRCS text diff, used by DiffService; the appilis
-    // jar was removed in phase 9 of the ejection)
+    // local libs (jrcs-diff: JRCS text diff, used by DiffService)
     implementation fileTree(dir: 'libs', include: ['jrcs-diff.jar'])
     // http://mvnrepository.com/artifact/org.owasp.antisamy/antisamy-project
     implementation 'org.owasp.antisamy:antisamy:1.5.3'
@@ -175,7 +174,7 @@ dependencies {
     implementation 'com.nimbusds:oauth2-oidc-sdk:9.43.3'
     // https://mvnrepository.com/artifact/com.nimbusds/nimbus-jose-jwt
     implementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
-    // URI dispatch: Spring Web MVC replaces the binary Appilis MvcFilter/MvcRouter.
+    // URI dispatch: Spring Web MVC.
     // Routes are declared on the controllers (@Controller/@RequestMapping +
     // getDefault*() hooks) and dispatched by ch.epfl.kis.polywiki.system.mvc
     // (short URLs /wiki/page are now served natively - the Apache proxy
@@ -187,10 +186,8 @@ dependencies {
     implementation 'org.hibernate.validator:hibernate-validator:8.0.6.Final'
     // https://mvnrepository.com/artifact/org.glassfish.expressly/expressly
     implementation 'org.glassfish.expressly:expressly:5.0.0'
-    // Successor of the EOL commons-lang 2.6 (which the binary Appilis jar
-    // requires): HTML escaping in ch.epfl.kis.polywiki.util.Params and text
-    // helpers for the phase 1+ controller base. commons-lang 2.6 stays until
-    // phase 6 (Appilis bytecode links it directly).
+    // HTML escaping in ch.epfl.kis.polywiki.util.Params and text helpers for
+    // the controller base.
     // https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
     implementation 'org.apache.commons:commons-lang3:3.22.0'
 }

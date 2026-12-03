@@ -12,7 +12,7 @@ import org.apache.logging.log4j.Logger;
 
 /**
  * Configuration for the Microsoft Entra ID provider (Azure AD).
- * Reads configuration from appilis.application.properties (prefix "oidc.").
+ * Reads configuration from polywiki.application.properties (prefix "oidc.").
  */
 public class EntraIdConfig implements OidcProviderConfig
 {
@@ -33,7 +33,7 @@ public class EntraIdConfig implements OidcProviderConfig
    */
   public EntraIdConfig()
   {
-    // Load configuration from appilis.application.properties
+    // Load configuration from polywiki.application.properties
     String configBaseUrl = Config.get("entraid.baseUrl");
     this.baseUrl = (configBaseUrl != null && !configBaseUrl.isEmpty())
         ? configBaseUrl : "https://login.microsoftonline.com";

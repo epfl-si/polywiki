@@ -13,9 +13,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
- * Logs the user out: invalidate the session, keep the client type (phase 1 of
- * the Appilis ejection: faithful port of
- * com.appilis.core.mvc.app.BaseLogoutController).
+ * Logs the user out: invalidate the session, keep the client type.
  */
 @Controller
 @RequestMapping("/noindex/logout.go")

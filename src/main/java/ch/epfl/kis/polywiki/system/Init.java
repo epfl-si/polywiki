@@ -20,12 +20,9 @@ import ch.epfl.kis.polywiki.system.mvc.controller.*;
 /**
  * ApplicationInitializer
  *
- * Phase 6 of the Appilis ejection: the bootstrap runs on the polywiki
- * Config / ApplicationResources / Factory. Phase 9: the last jar bridges
- * are gone - the properties live only in the polywiki ApplicationResources,
- * and the initializer class is resolved against the polywiki Initializer.
- * The properties file and key names keep their "appilis.*" names per the
- * ejection decision (historical continuity, message keys likewise).
+ * The bootstrap runs on the polywiki Config / ApplicationResources /
+ * Factory; the initializer class is resolved against the polywiki
+ * Initializer.
  */
 public class Init implements Initializer
 {
@@ -39,7 +36,7 @@ public class Init implements Initializer
     ApplicationResources.addLocale(Locale.ENGLISH, false);
 
     // email config
-    IMailService mailService = Factory.get("appilis.factory.mail");
+    IMailService mailService = Factory.get("polywiki.factory.mail");
     mailService.setSmtpHost(Config.get("mail.smtp.host"));
 
     // check mandatory directories

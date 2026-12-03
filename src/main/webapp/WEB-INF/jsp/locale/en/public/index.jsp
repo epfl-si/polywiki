@@ -2,7 +2,7 @@
                  ch.epfl.kis.polywiki.system.*"%>
 <%@ page import="java.util.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <img src="/static/images/splash-en.jpg" alt=""/>
 
 <p>

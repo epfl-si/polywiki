@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 ${result}
 <ul>
   <li><a href="${page.absoluteUrl}"><a:message key="pageArchive.viewCurrentRevision"/></a></li>

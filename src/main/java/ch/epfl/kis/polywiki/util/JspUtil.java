@@ -15,12 +15,8 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.jsp.PageContext;
 
 /**
- * Minimal ${object.property} EL expansion inside strings held in request
- * attributes (used by the view layer, not the JSP EL engine itself).
- *
- * Phase 0 of the Appilis ejection: faithful port of
- * com.appilis.core.util.JspUtil (binary-only libs/appilis-latest.jar),
- * API-identical so call sites can be migrated mechanically.
+ * Minimal ${object.property} EL expansion inside strings held in request attributes (used by the view
+layer, not the JSP EL engine itself).
  */
 public class JspUtil {
 

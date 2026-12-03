@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a"%>
+<%@ taglib uri="/tags/polywiki" prefix="a"%>
 
 <h3><a:message key="search.public"/></h3>
 

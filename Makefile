@@ -1,6 +1,6 @@
 # Note that this is inteded for development only. 
 # Passwords are hardcoded here and must not to be used in production!
-# TODO: put build/classes/artifacts/polywiki/exploded/polywiki.war/WEB-INF/classes/{hibernate.cfg.xml,appilis.application.properties}
+# TODO: put build/classes/artifacts/polywiki/exploded/polywiki.war/WEB-INF/classes/{hibernate.cfg.xml,polywiki.application.properties}
 #       in keybase and remove them from the image.
 -include .env
 KEYBASE ?= /keybase
@@ -13,7 +13,7 @@ GRADLE_VERSION=4.9
 
 export
 
-CONF_APP=build/classes/artifacts/$(NAME)/exploded/$(NAME).war/WEB-INF/classes/appilis.application.properties
+CONF_APP=build/classes/artifacts/$(NAME)/exploded/$(NAME).war/WEB-INF/classes/polywiki.application.properties
 CONF_HIB=build/classes/artifacts/$(NAME)/exploded/$(NAME).war/WEB-INF/classes/hibernate.cfg.xml
 
 # ------------------------------------------------------------------------ utils

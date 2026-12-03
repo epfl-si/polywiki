@@ -10,9 +10,7 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints the script that puts the focus on the given form input and sets the
- * caret at the end. Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.FocusTag.
+ * Prints the script that puts the focus on the given form input and sets the caret at the end.
  */
 public class FocusTag extends AbstractTag {
 

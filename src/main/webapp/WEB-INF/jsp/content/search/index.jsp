@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <jsp:include page="/WEB-INF/jsp/content/search/box.jsp" />
 <a:countMessage singular="search.list.singular" plural="search.list.plural" />

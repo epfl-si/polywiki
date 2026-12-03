@@ -15,10 +15,7 @@ import jakarta.servlet.jsp.JspException;
 import jakarta.servlet.jsp.JspWriter;
 
 /**
- * Prints a message box of the given type ("info", "success", "warning" or
- * "error"). The jar {@link Message} class stays on the jar until Phase 6.
- * Phase 5 of the Appilis ejection: faithful port of
- * com.appilis.core.jsp.taglib.BoxMessageTag.
+ * Prints a message box of the given type ("info", "success", "warning" or "error").
  */
 public class BoxMessageTag extends AbstractTag {
 

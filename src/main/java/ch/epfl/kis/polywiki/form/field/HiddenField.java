@@ -7,8 +7,7 @@ package ch.epfl.kis.polywiki.form.field;
 import java.io.IOException;
 
 /**
- * A hidden input, never focusable. Phase 8 of the Appilis ejection:
- * faithful port of com.appilis.core.form.field.HiddenField.
+ * A hidden input, never focusable.
  */
 public class HiddenField
   extends Field {

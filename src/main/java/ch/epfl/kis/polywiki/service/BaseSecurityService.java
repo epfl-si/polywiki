@@ -17,10 +17,8 @@ import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.ArrayUtil;
 
 /**
- * The static facade over the thread's {@link ISecurityContext}: principal
- * access, perm and role checks. Phase 3 of the Appilis ejection: faithful
- * port of com.appilis.core.service.app.BaseSecurityService (including the
- * original remoteSecurityContext spelling).
+ * The static facade over the thread's {@link ISecurityContext}: principal access, perm and role
+checks.
  */
 public class BaseSecurityService {
 

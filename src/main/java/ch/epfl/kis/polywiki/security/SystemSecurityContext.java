@@ -9,9 +9,8 @@ import java.security.Principal;
 import ch.epfl.kis.polywiki.model.BaseUser;
 
 /**
- * The all-powerful context for background tasks (mail digests, quotas,
- * scheduled jobs): every role check passes. Phase 3 of the Appilis ejection:
- * faithful port of com.appilis.core.security.SystemSecurityContext.
+ * The all-powerful context for background tasks (mail digests, quotas, scheduled jobs): every role
+check passes.
  */
 public final class SystemSecurityContext implements ISecurityContext {
 

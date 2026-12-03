@@ -13,10 +13,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 /**
- * The request-backed context installed by the {@link SecurityContextFilter}:
- * the principal lives in the HTTP session (attribute "a6User", written by the
- * OIDC filters on login). Phase 3 of the Appilis ejection: faithful port of
- * com.appilis.core.security.ServletSecurityContext.
+ * The request-backed context installed by the {@link SecurityContextFilter}: the principal lives in
+the HTTP session (attribute "a6User", written by the OIDC filters on login).
  */
 public class ServletSecurityContext implements ISecurityContext {
 

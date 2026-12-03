@@ -18,11 +18,8 @@ import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.ArrayUtil;
 
 /**
- * The datastore-backed global role service with a full in-memory cache loaded
- * once at class initialization. Phase 5 of the Appilis ejection: the role
- * API types are now polywiki's ({@link IRoleService}, {@link RoleEntry}).
- * Phase 3 of the Appilis ejection: faithful port of
- * com.appilis.core.role.impl.datastore.DatastoreRoleService.
+ * The datastore-backed global role service with a full in-memory cache loaded once at class
+initialization.
  */
 public class DatastoreRoleService implements IRoleService {
 

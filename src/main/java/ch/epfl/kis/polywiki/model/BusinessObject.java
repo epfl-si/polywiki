@@ -9,9 +9,7 @@ import ch.epfl.kis.polywiki.util.StringUtil;
 import java.io.Serializable;
 
 /**
- * Base class of the persistent business objects: synthetic id plus the
- * equals/hashCode contract on it. Phase 8 of the Appilis ejection: faithful
- * port of com.appilis.core.model.BusinessObject.
+ * Base class of the persistent business objects: synthetic id plus the equals/hashCode contract on it.
  */
 public abstract class BusinessObject
   implements Cloneable,

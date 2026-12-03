@@ -58,7 +58,6 @@
           <element id="library" level="project" name="Gradle: xml-apis:xml-apis-ext:1.3.04" />
           <element id="library" level="project" name="Gradle: xerces:xercesImpl:2.9.1" />
           <element id="library" level="project" name="Gradle: javax.servlet:servlet-api:2.2" />
-          <element id="file-copy" path="$PROJECT_DIR$/libs/appilis-latest.jar" />
           <element id="file-copy" path="$PROJECT_DIR$/libs/tequila-client-2.0.2.jar" />
           <element id="file-copy" path="$PROJECT_DIR$/libs/jrcs-diff.jar" />
         </element>

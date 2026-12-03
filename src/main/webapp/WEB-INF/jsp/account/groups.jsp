@@ -1,5 +1,5 @@
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <c:if test="${isRoot}">
   <form action="${pageContext.request.contextPath}/private/account/groups.go" method="get">
     <a:message key="common.user"/> :

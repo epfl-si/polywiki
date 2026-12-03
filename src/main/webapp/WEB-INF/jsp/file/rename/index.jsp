@@ -1,6 +1,6 @@
 <%@ page import="ch.epfl.kis.polywiki.util.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <p>
   <a:message key="file.folder"/> : ${linkedPath}
 </p>

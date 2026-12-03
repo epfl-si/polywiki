@@ -1,5 +1,5 @@
 <%@ taglib uri="/tags/c" prefix="c" %>
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <p>
   <a href="${homepage.absoluteUrl}"><c:out value="${homepage.title}" escapeXml="true"/></a>
 </p>

@@ -1,4 +1,4 @@
-<%@ taglib uri="/tags/appilis" prefix="a" %>
+<%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <script type="text/javascript" src="${pageContext.request.contextPath}/public/tools.js"></script>
 <%@ include file="../common/search.jsp" %>

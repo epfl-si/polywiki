@@ -16,46 +16,20 @@ import jakarta.validation.ValidatorFactory;
 import org.apache.commons.lang3.StringEscapeUtils;
 
 /**
- * Query-parameter extraction and validation.
- *
- * <h2>Extraction</h2>
- *
- * The {@code get*} family mirrors the Appilis {@code Controller.getParameter*}
- * methods one-to-one (same semantics, same defaults), with the request passed
- * explicitly instead of being controller state. Phase 1 of the Appilis
- * ejection rebases the controllers onto this facade. Filtering is
- * charset-restricted, as everywhere in this webapp: the {@code getAlpha*},
- * {@code getNumeric*} and {@code getAlphanumeric*} variants drop every
- * character outside [letter/digit + additionalChars] and trim the result
- * (e.g. {@code getAlphanumeric(request, "wikiName", ".-")} accepts
- * {@code "Heig-vd!?"} as {@code "Heig-vd"}).
- *
- * <h2>Validation</h2>
- *
- * Bean validation is Jakarta Bean Validation 3.0 with the Hibernate Validator
- * reference implementation (org.hibernate.validator:hibernate-validator, with
- * org.glassfish.expressly:expressly providing the EL implementation required
- * for message interpolation). It validates annotated form objects:
- *
- * <pre>
- * public class WikiForm {
- *   &#64;NotBlank
- *   &#64;Pattern(regexp = "[a-zA-Z0-9][a-zA-Z0-9.-]*")
- *   &#64;Size(max = 80)
- *   private String name;
- *
- *   &#64;NotNull &#64;Min(0)
- *   private Integer access;
- * }
- *
- * WikiForm form = new WikiForm(Params.getAlphanumeric(request, "name", ".-"), Params.getInt(request, "access", 0));
- * Params.validated(form); // throws ConstraintViolationException when invalid
- * </pre>
- *
- * Note: {@link #getEscaped} HTML-escapes with commons-lang3
- * ({@code escapeHtml4}); the Appilis controller uses the EOL commons-lang 2.6
- * equivalent. New code should prefer validating/annotating and rendering
- * escaped values through the JSTL {@code c:out} instead of pre-escaping.
+ * Query-parameter extraction and validation. <h2>Extraction</h2> The {@code get*} family mirrors the
+{@code Controller.getParameter*} methods one-to-one (same semantics, same defaults), with the
+request passed explicitly instead of being controller state. Filtering is charset-restricted, as
+everywhere in this webapp: the {@code getAlpha*}, {@code getNumeric*} and {@code getAlphanumeric*}
+variants drop every character outside [letter/digit + additionalChars] and trim the result (e.g.
+{@code getAlphanumeric(request, "wikiName", ".-")} accepts {@code "Heig-vd!?"} as {@code
+"Heig-vd"}). <h2>Validation</h2> Bean validation is Jakarta Bean Validation 3.0 with the Hibernate
+Validator reference implementation (org.hibernate.validator:hibernate-validator, with
+org.glassfish.expressly:expressly providing the EL implementation required for message
+interpolation). It validates annotated form objects:
+ * <pre> public class WikiForm { &#64;NotBlank &#64;Pattern(regexp = "[a-zA-Z0-9][a-zA-Z0-9.-]*") &#64;Size(max = 80) private String name; &#64;NotNull &#64;Min(0) private Integer access; } WikiForm form = new WikiForm(Params.getAlphanumeric(request, "name", ".-"), Params.getInt(request, "access", 0)); Params.validated(form); // throws ConstraintViolationException when invalid </pre>
+ * Note: {@link #getEscaped} HTML-escapes with commons-lang3 ({@code escapeHtml4}). New code should
+prefer validating/annotating and rendering escaped values through the JSTL {@code c:out} instead of
+pre-escaping.
  */
 public class Params {
 
@@ -68,7 +42,7 @@ public class Params {
   }
 
   // -------------------------------------------------------------------------
-  // Extraction (mirrors the Appilis Controller.getParameter* family)
+  // Extraction (mirrors the Controller.getParameter* family)
   // -------------------------------------------------------------------------
 
   /** Raw, unfiltered parameter value (upstream: getUnsafeParameter). */
