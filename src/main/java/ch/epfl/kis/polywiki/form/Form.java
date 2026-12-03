@@ -4,6 +4,7 @@
 
 package ch.epfl.kis.polywiki.form;
 
+import ch.epfl.kis.polywiki.form.field.CheckboxField;
 import ch.epfl.kis.polywiki.form.field.Field;
 import ch.epfl.kis.polywiki.form.field.HiddenField;
 import ch.epfl.kis.polywiki.form.field.LabelField;
@@ -600,6 +601,21 @@ public abstract class Form {
 
   protected RadioField radio(String name, String label, boolean required) {
     RadioField field = new RadioField(name, label, required);
+    add(field);
+    return field;
+  }
+
+  protected CheckboxField checkbox(String attribute) {
+    return checkbox(modelClass(), attribute);
+  }
+
+  protected CheckboxField checkbox(Class klass, String attribute) {
+    Attribute meta = AnnotationService.getAttribute(klass, attribute);
+    return checkbox(attribute, getAttributeLabel(klass, meta, attribute), meta.required());
+  }
+
+  protected CheckboxField checkbox(String name, String label, boolean required) {
+    CheckboxField field = new CheckboxField(name, label, required);
     add(field);
     return field;
   }

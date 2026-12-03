@@ -33,7 +33,7 @@ public class WikiForm extends Form
         .addOptions("wiki.themeId.label")
         .setCssClass("formFieldMedium");
 
-    attribute("isPublic");
+    checkbox("isPublic");
     attribute("description");
   }
 }
