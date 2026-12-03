@@ -40,7 +40,6 @@ public class Page extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_TEXT,
           size = 40,
           maxLength = 255
       )
@@ -48,23 +47,18 @@ public class Page extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_BIG_TEXT,
           removeHtmlTags = false
       )
   private String _content;
 
   @Attribute
       (
-          type = BusinessObject.TYPE_TEXT,
           size = 30,
           maxLength = 128
       )
   private String _name;
 
   @Attribute
-      (
-          type = BusinessObject.TYPE_INT
-      )
   private long _wikiId;
 
   public String getName()

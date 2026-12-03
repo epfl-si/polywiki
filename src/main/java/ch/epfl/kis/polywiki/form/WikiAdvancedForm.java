@@ -21,10 +21,10 @@ public class WikiAdvancedForm extends Form
     attribute("contactEmail")
         .setAdvice("wiki.contactEmail.advice");
 
-    attribute("head")
+    textArea("head")
         .setAdvice("wiki.head.advice");
 
-    attribute("footer")
+    textArea("footer")
         .setAdvice("wiki.footer.advice");
   }
 }

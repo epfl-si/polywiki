@@ -19,11 +19,7 @@ ch.epfl.kis.polywiki.service.AnnotationService} and the form/validator base clas
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Attribute {
 
-  public int type() default 0;
-
   public String label() default "";
-
-  public String additionalChars() default "";
 
   public boolean required() default true;
 
@@ -66,20 +62,4 @@ public @interface Attribute {
   public int cols() default 60;
 
   public int rows() default 10;
-
-  public double doubleMinimum() default 0.0;
-
-  public double doubleMaximum() default 0.0;
-
-  public double doubleExample() default 0.0;
-
-  public int intMinimum() default 0;
-
-  public int intMaximum() default 0;
-
-  public int intExample() default 0;
-
-  public String intEnumKey() default "";
-
-  public String[] allowedValues() default {""};
 }

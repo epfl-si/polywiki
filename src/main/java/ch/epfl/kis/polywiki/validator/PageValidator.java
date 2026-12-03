@@ -35,6 +35,7 @@ public class PageValidator extends Validator
     if (isInsertMode())
     {
       attribute("wikiId");
+      isInt();
 
       is((int) _wiki.getId());
     }

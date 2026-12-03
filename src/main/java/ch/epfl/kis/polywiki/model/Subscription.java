@@ -25,33 +25,19 @@ public class Subscription extends BusinessObject
   private boolean _confirmed;
 
   @Attribute
-      (
-          type = BusinessObject.TYPE_INT_ENUM,
-          intEnumKey = "subscription.typeId.label"
-      )
   private int _typeId;
 
   @Attribute
-      (
-          type = BusinessObject.TYPE_EMAIL
-      )
   private String _email;
 
   @Attribute
-      (
-          type = BusinessObject.TYPE_INT
-      )
   private long _wikiId;
 
   @Attribute
-      (
-          type = BusinessObject.TYPE_INT
-      )
   private long _pageId;
 
   @Attribute
       (
-          type = BusinessObject.TYPE_BOOLEAN,
           required = false
       )
   private boolean _comments;

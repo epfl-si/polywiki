@@ -15,21 +15,6 @@ public abstract class BusinessObject
   implements Cloneable,
   Serializable {
 
-  public static final int TYPE_TEXT = 0;
-  public static final int TYPE_BIG_TEXT = 1;
-  public static final int TYPE_BOOLEAN = 2;
-  public static final int TYPE_ALPHA = 3;
-  public static final int TYPE_ALPHANUMERIC = 4;
-  public static final int TYPE_INT = 5;
-  public static final int TYPE_INT_ENUM = 6;
-  public static final int TYPE_LONG = 7;
-  public static final int TYPE_PRICE_DOUBLE = 8;
-  public static final int TYPE_ALLOWED_VALUES = 9;
-  public static final int TYPE_URL = 10;
-  public static final int TYPE_HOSTNAME = 11;
-  public static final int TYPE_EMAIL = 12;
-  public static final int TYPE_PHONE = 13;
-
   private long _id;
 
   public long getId() {

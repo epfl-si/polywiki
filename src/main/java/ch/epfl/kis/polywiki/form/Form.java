@@ -554,12 +554,6 @@ public abstract class Form {
   }
 
   protected Field attribute(Class klass, String attribute) {
-    Attribute meta = AnnotationService.getAttribute(klass, attribute);
-    switch (meta.type()) {
-      case 1: {
-        return textArea(klass, attribute);
-      }
-    }
     return text(klass, attribute);
   }
 

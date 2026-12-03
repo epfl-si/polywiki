@@ -17,6 +17,7 @@ public class WikiAdvancedValidator extends Validator
     super(object, values, mode, locale);
 
     attribute("contactEmail");
+    email();
     attribute("head");
     attribute("footer");
   }

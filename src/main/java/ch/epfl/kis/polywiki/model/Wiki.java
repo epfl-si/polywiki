@@ -16,7 +16,6 @@ public class Wiki extends BusinessObject
 {
   @Attribute
       (
-          type = BusinessObject.TYPE_TEXT,
           regexp = Constants.WIKI_NAME_REGEXP,
           regexpError = "error.wiki.name.invalid",
           startsWithLetterOrDigit = true,
@@ -31,7 +30,6 @@ public class Wiki extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_TEXT,
           size = 15,
           maxLength = 40,
           startsWithLetterOrDigit = true,
@@ -42,7 +40,6 @@ public class Wiki extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_BIG_TEXT,
           startsWithLetterOrDigit = true,
           maxLength = 1000,
           cols = 50,
@@ -52,30 +49,22 @@ public class Wiki extends BusinessObject
   private String _description;
 
   @Attribute
-      (
-          type = BusinessObject.TYPE_INT_ENUM,
-          intEnumKey = "wiki.templateId.label"
-      )
   private int _templateId;
 
   @Attribute
       (
-          type = BusinessObject.TYPE_INT_ENUM,
-          intEnumKey = "wiki.themeId.label",
           required = false
       )
   private int _themeId;
 
   @Attribute
       (
-          type = BusinessObject.TYPE_EMAIL,
           required = false
       )
   private String _contactEmail;
 
   @Attribute
       (
-          type = BusinessObject.TYPE_BIG_TEXT,
           removeHtmlTags = false,
           required = false,
           maxLength = 1000
@@ -84,7 +73,6 @@ public class Wiki extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_URL,
           required = false,
           maxLength = 255
       )
@@ -92,7 +80,6 @@ public class Wiki extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_BIG_TEXT,
           removeHtmlTags = false,
           required = false,
           maxLength = 1000
@@ -101,7 +88,6 @@ public class Wiki extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_BOOLEAN,
           required = false
       )
   private boolean _isPublic;

@@ -34,6 +34,6 @@ public class WikiForm extends Form
         .setCssClass("formFieldMedium");
 
     checkbox("isPublic");
-    attribute("description");
+    textArea("description");
   }
 }

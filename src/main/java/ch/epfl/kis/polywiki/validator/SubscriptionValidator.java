@@ -23,12 +23,16 @@ public class SubscriptionValidator extends Validator
     super(object, values, mode, locale);
 
     attribute("typeId");
+    intEnum("subscription.typeId.label");
 
     attribute("wikiId");
+    isInt();
 
     attribute("pageId");
+    isInt();
 
     attribute("email");
+    email();
 
     // check if this email is already subscribed
     if (!attributeHasError())
@@ -52,5 +56,6 @@ public class SubscriptionValidator extends Validator
     }
 
     attribute("comments");
+    isBoolean();
   }
 }

@@ -18,6 +18,7 @@ public class CommentValidator extends Validator
     super(object, values, mode, locale);
 
     attribute("pageId");
+    isInt();
 
     attribute("content");
 

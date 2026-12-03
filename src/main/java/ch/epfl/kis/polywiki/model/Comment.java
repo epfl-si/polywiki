@@ -22,15 +22,11 @@ public class Comment extends BusinessObject
 
   @Attribute
       (
-          type = BusinessObject.TYPE_BIG_TEXT,
           removeHtmlTags = false
       )
   private String _content;
 
   @Attribute
-      (
-          type = BusinessObject.TYPE_INT
-      )
   private long _pageId;
 
   public String getContent()

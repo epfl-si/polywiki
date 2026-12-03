@@ -36,8 +36,11 @@ public class WikiValidator extends Validator
     }
 
     attribute("templateId");
+    intEnum("wiki.templateId.label");
     attribute("themeId");
+    intEnum("wiki.themeId.label");
     attribute("isPublic");
+    isBoolean();
     attribute("description");
   }
 

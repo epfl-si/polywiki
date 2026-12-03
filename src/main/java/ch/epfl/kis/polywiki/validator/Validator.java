@@ -269,52 +269,6 @@ public abstract class Validator {
     if (error != null) {
       return;
     }
-    switch (meta.type()) {
-      case 3: {
-        alpha();
-        break;
-      }
-      case 4: {
-        alphanumeric(meta.additionalChars());
-        break;
-      }
-      case 12: {
-        email();
-        break;
-      }
-      case 13: {
-        phone();
-        break;
-      }
-      case 5: {
-        isInt(meta.intExample());
-        intRange(meta.intMinimum(), meta.intMaximum());
-        break;
-      }
-      case 6: {
-        intEnum(meta.intEnumKey());
-        break;
-      }
-      case 7: {
-        isLong(meta.intExample());
-        break;
-      }
-      case 2: {
-        isBoolean();
-        break;
-      }
-      case 9: {
-        allowedValues(meta.allowedValues());
-        break;
-      }
-      case 10: {
-        url();
-        break;
-      }
-      case 11: {
-        hostname();
-      }
-    }
     if (meta.clean()) {
       clean();
     }
@@ -527,6 +481,20 @@ public abstract class Validator {
     return null;
   }
 
+  protected final String isInt() {
+    if (_errors.get(_validatingAttribute) != null) {
+      return _errors.get(_validatingAttribute);
+    }
+    String value = getValidatingValue();
+    if (Check.isEmpty(value)) {
+      return null;
+    }
+    if (!Check.isInt(value)) {
+      return error("error.common.int", 0);
+    }
+    return null;
+  }
+
   protected final String intEnum(String key) {
     if (Check.isEmpty(key)) {
       throw new RuntimeException("You must define intEnumKey for @Attribute " + _validatingAttribute);
@@ -555,27 +523,6 @@ public abstract class Validator {
     return null;
   }
 
-  protected final String intRange(int min, int max) {
-    if (min == 0 && max == 0) {
-      return null;
-    }
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    int intValue = NumberUtil.parseInt(value, min - 1);
-    if (intValue < min) {
-      return error("error.common.int.tooSmall", min);
-    }
-    if (intValue > max) {
-      return error("error.common.int.tooBig", max);
-    }
-    return null;
-  }
-
   protected final String email() {
     if (_errors.get(_validatingAttribute) != null) {
       return _errors.get(_validatingAttribute);
@@ -588,21 +535,6 @@ public abstract class Validator {
     if (!Check.isEmail(value)) {
       return error("error.common.string.email");
     }
-    return null;
-  }
-
-  protected final String phone() {
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    if (!Check.isPhone(value)) {
-      return error("error.common.string.phone");
-    }
-    setValue(StringUtil.phone(value));
     return null;
   }
 
@@ -619,45 +551,6 @@ public abstract class Validator {
     }
     else {
       setValue("false");
-    }
-    return null;
-  }
-
-  protected final String url() {
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    if (!Check.isUrl(value)) {
-      return error("error.common.string.url");
-    }
-    return null;
-  }
-
-  protected final String hostname() {
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    value = lowerCase();
-    if (value.startsWith("http://")) {
-      value = value.substring(7);
-    }
-    if (value.startsWith("https://")) {
-      value = value.substring(8);
-    }
-    if (value.endsWith("/")) {
-      value = StringUtil.removeLastChar(value);
-    }
-    setValue(value);
-    if (!Check.isHostname(value)) {
-      return error("error.common.string.hostname");
     }
     return null;
   }
@@ -750,34 +643,6 @@ public abstract class Validator {
     return null;
   }
 
-  protected final String isInt(int example) {
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    if (!Check.isInt(value)) {
-      return error("error.common.int", example);
-    }
-    return null;
-  }
-
-  protected final String isLong(int example) {
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    if (!Check.isLong(value)) {
-      return error("error.common.int", example);
-    }
-    return null;
-  }
-
   protected final String allowedValues(String value1, String value2) {
     if (_errors.get(_validatingAttribute) != null) {
       return _errors.get(_validatingAttribute);
@@ -802,20 +667,6 @@ public abstract class Validator {
     }
     if (!ArrayUtil.contains(value, values)) {
       return error("error.common.invalid");
-    }
-    return null;
-  }
-
-  protected final String alpha() {
-    if (_errors.get(_validatingAttribute) != null) {
-      return _errors.get(_validatingAttribute);
-    }
-    String value = getValidatingValue();
-    if (Check.isEmpty(value)) {
-      return null;
-    }
-    if (!Check.isAlpha(value)) {
-      return error("error.common.string.alpha");
     }
     return null;
   }
