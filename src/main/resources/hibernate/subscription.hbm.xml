@@ -4,7 +4,7 @@
     "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
-  <class name="ch.epfl.kis.polywiki.model.Subscription" table="subscription" polymorphism="explicit">
+  <class name="ch.epfl.kis.polywiki.model.Subscription" table="subscription">
     <id name="id" column="id">
       <generator class="native"/>
     </id>

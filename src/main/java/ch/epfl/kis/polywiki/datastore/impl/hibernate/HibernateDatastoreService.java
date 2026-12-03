@@ -5,19 +5,19 @@
 package ch.epfl.kis.polywiki.datastore.impl.hibernate;
 
 import java.io.Serializable;
-import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import org.hibernate.Query;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
-import org.hibernate.service.ServiceRegistry;
-import org.hibernate.service.ServiceRegistryBuilder;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.joda.time.DateTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +28,7 @@ import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.datastore.impl.BaseDatastoreService;
 
 /**
- * The Hibernate 4.2 datastore. Configured in polywiki.application.properties
+ * The Hibernate datastore. Configured in polywiki.application.properties
 (polywiki.factory.datastore); reads hibernate.cfg.xml from the classpath.
  */
 @SuppressWarnings({"unchecked", "rawtypes"})
@@ -91,7 +91,7 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      session.save(object);
+      session.persist(object);
       this.commit(transaction);
     }
     catch (Throwable e) {
@@ -106,7 +106,7 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      session.update(object);
+      session.merge(object);
       this.commit(transaction);
     }
     catch (Throwable e) {
@@ -121,7 +121,7 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      SQLQuery updateQuery = session.createSQLQuery(query);
+      NativeQuery<?> updateQuery = session.createNativeQuery(query);
       int result = updateQuery.executeUpdate();
       this.commit(transaction);
       return result;
@@ -138,7 +138,7 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      session.delete(object);
+      session.remove(object);
       this.commit(transaction);
     }
     catch (Throwable e) {
@@ -202,8 +202,8 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      Query query = session.createQuery("SELECT COUNT(*) FROM " + klass.getName() + " WHERE " + attribute + " = ?");
-      query.setParameter(0, value);
+      Query query = session.createQuery("SELECT COUNT(*) FROM " + klass.getName() + " WHERE " + attribute + " = ?1");
+      query.setParameter(1, value);
       Long result = (Long) query.uniqueResult();
       this.commit(transaction);
       return result;
@@ -237,13 +237,13 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      StringBuilder queryBuilder = new StringBuilder("SELECT COUNT(*) FROM " + klass.getName() + " WHERE " + attributes[0] + " = ?");
+      StringBuilder queryBuilder = new StringBuilder("SELECT COUNT(*) FROM " + klass.getName() + " WHERE " + attributes[0] + " = ?1");
       for (int i = 1; i < attributes.length; ++i) {
-        queryBuilder.append(" AND ").append(attributes[i]).append(" = ?");
+        queryBuilder.append(" AND ").append(attributes[i]).append(" = ?").append(i + 1);
       }
       Query query = session.createQuery(queryBuilder.toString());
       for (int i = 0; i < attributes.length; ++i) {
-        query.setParameter(i, values[i]);
+        query.setParameter(i + 1, values[i]);
       }
       Long result = (Long) query.uniqueResult();
       this.commit(transaction);
@@ -262,7 +262,7 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
       Query query = session.createQuery("FROM " + klass.getName());
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -278,9 +278,9 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      Query query = session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " = ?");
-      query.setParameter(0, value);
-      List result = query.list();
+      Query query = session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " = ?1");
+      query.setParameter(1, value);
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -297,11 +297,11 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       sort = HibernateDatastoreService.getCleanSort(sort);
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      Query query = sort != null ? session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " = ? ORDER BY " + sort) : session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " = ?");
-      query.setParameter(0, value);
+      Query query = sort != null ? session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " = ?1 ORDER BY " + sort) : session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " = ?1");
+      query.setParameter(1, value);
       query.setFirstResult(offset);
       query.setMaxResults(limit);
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -319,11 +319,11 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       value = "%" + value + "%";
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      Query query = sort != null ? session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " LIKE ? ORDER BY " + sort) : session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " LIKE ?");
-      query.setParameter(0, value);
+      Query query = sort != null ? session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " LIKE ?1 ORDER BY " + sort) : session.createQuery("FROM " + klass.getName() + " WHERE " + attribute + " LIKE ?1");
+      query.setParameter(1, value);
       query.setFirstResult(offset);
       query.setMaxResults(limit);
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -364,7 +364,7 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       Query query = sort != null ? session.createQuery("FROM " + klass.getName() + " ORDER BY " + sort) : session.createQuery("FROM " + klass.getName());
       query.setFirstResult(offset);
       query.setMaxResults(limit);
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -384,16 +384,16 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
       StringBuilder queryBuilder = new StringBuilder();
-      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" >= ? ").append(" AND ").append(attribute).append(" < ?");
+      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" >= ?1 ").append(" AND ").append(attribute).append(" < ?2");
       if (sort != null) {
         queryBuilder.append(" ORDER BY ").append(sort);
       }
       Query query = session.createQuery(queryBuilder.toString());
-      query.setParameter(0, startDate.toDate());
-      query.setParameter(1, endDate.toDate());
+      query.setParameter(1, startDate.toDate());
+      query.setParameter(2, endDate.toDate());
       query.setFirstResult(offset);
       query.setMaxResults(limit);
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -412,10 +412,10 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
       StringBuilder queryBuilder = new StringBuilder();
-      queryBuilder.append("SELECT COUNT(*) FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" >= ? ").append(" AND ").append(attribute).append(" < ?");
+      queryBuilder.append("SELECT COUNT(*) FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" >= ?1 ").append(" AND ").append(attribute).append(" < ?2");
       Query query = session.createQuery(queryBuilder.toString());
-      query.setParameter(0, startDate.toDate());
-      query.setParameter(1, endDate.toDate());
+      query.setParameter(1, startDate.toDate());
+      query.setParameter(2, endDate.toDate());
       Long result = (Long) query.uniqueResult();
       this.commit(transaction);
       return result;
@@ -435,15 +435,15 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
       StringBuilder queryBuilder = new StringBuilder();
-      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" < ?");
+      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" < ?1");
       if (sort != null) {
         queryBuilder.append(" ORDER BY ").append(sort);
       }
       Query query = session.createQuery(queryBuilder.toString());
-      query.setParameter(0, startDate.toDate());
+      query.setParameter(1, startDate.toDate());
       query.setFirstResult(offset);
       query.setMaxResults(limit);
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -461,18 +461,18 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
       StringBuilder queryBuilder = new StringBuilder();
-      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" = ?");
+      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" = ?1");
       for (int i = 1; i < values.length; ++i) {
-        queryBuilder.append(" OR ").append(attribute).append(" = ?");
+        queryBuilder.append(" OR ").append(attribute).append(" = ?").append(i + 1);
       }
       if (sort != null) {
         queryBuilder.append(" ORDER BY ").append(sort);
       }
       Query query = session.createQuery(queryBuilder.toString());
       for (int i = 0; i < values.length; ++i) {
-        query.setParameter(i, values[i]);
+        query.setParameter(i + 1, values[i]);
       }
-      List result = query.list();
+      List result = query.getResultList();
       query.setFirstResult(offset);
       query.setMaxResults(limit);
       this.commit(transaction);
@@ -490,15 +490,15 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      StringBuilder queryBuilder = new StringBuilder("FROM " + klass.getName() + " WHERE " + attributes[0] + " = ?");
+      StringBuilder queryBuilder = new StringBuilder("FROM " + klass.getName() + " WHERE " + attributes[0] + " = ?1");
       for (int i = 1; i < attributes.length; ++i) {
-        queryBuilder.append(" AND ").append(attributes[i]).append(" = ?");
+        queryBuilder.append(" AND ").append(attributes[i]).append(" = ?").append(i + 1);
       }
       Query query = session.createQuery(queryBuilder.toString());
       for (int i = 0; i < attributes.length; ++i) {
-        query.setParameter(i, values[i]);
+        query.setParameter(i + 1, values[i]);
       }
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -515,22 +515,22 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       sort = HibernateDatastoreService.getCleanSort(sort);
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      StringBuilder queryBuilder = new StringBuilder("FROM " + klass.getName() + " WHERE " + attributes[0] + " = ?");
+      StringBuilder queryBuilder = new StringBuilder("FROM " + klass.getName() + " WHERE " + attributes[0] + " = ?1");
       for (int i = 1; i < attributes.length; ++i) {
-        queryBuilder.append(" AND ").append(attributes[i]).append(" = ?");
+        queryBuilder.append(" AND ").append(attributes[i]).append(" = ?").append(i + 1);
       }
       if (sort != null) {
         queryBuilder.append(" ORDER BY ").append(sort);
       }
       Query query = session.createQuery(queryBuilder.toString());
       for (int i = 0; i < attributes.length; ++i) {
-        query.setParameter(i, values[i]);
+        query.setParameter(i + 1, values[i]);
       }
       query.setFirstResult(offset);
       if (limit != 0) {
         query.setMaxResults(limit);
       }
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -555,14 +555,14 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      SQLQuery query = session.createSQLQuery(queryString);
+      NativeQuery<?> query = session.createNativeQuery(queryString);
       query.addEntity(klass);
       if (queryAttributes != null) {
         for (int i = 0; i < queryAttributes.length; ++i) {
-          query.setParameter(i, queryAttributes[i]);
+          query.setParameter(i + 1, queryAttributes[i]);
         }
       }
-      List results = query.list();
+      List results = query.getResultList();
       this.commit(transaction);
       return results;
     }
@@ -587,13 +587,13 @@ public class HibernateDatastoreService extends BaseDatastoreService {
     try {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      SQLQuery query = session.createSQLQuery(queryString);
+      NativeQuery<?> query = session.createNativeQuery(queryString);
       if (queryAttributes != null) {
         for (int i = 0; i < queryAttributes.length; ++i) {
-          query.setParameter(i, queryAttributes[i]);
+          query.setParameter(i + 1, queryAttributes[i]);
         }
       }
-      BigInteger result = (BigInteger) query.uniqueResult();
+      Number result = (Number) query.uniqueResult();
       this.commit(transaction);
       return result.longValue();
     }
@@ -610,16 +610,16 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       sort = HibernateDatastoreService.getCleanSort(sort);
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      SQLQuery query = sort != null ? session.createSQLQuery(queryString + " ORDER BY " + sort) : session.createSQLQuery(queryString);
+      NativeQuery<?> query = sort != null ? session.createNativeQuery(queryString + " ORDER BY " + sort) : session.createNativeQuery(queryString);
       if (queryAttributes != null) {
         for (int i = 0; i < queryAttributes.length; ++i) {
-          query.setParameter(i, queryAttributes[i]);
+          query.setParameter(i + 1, queryAttributes[i]);
         }
       }
       query.addEntity(klass);
       query.setFirstResult(offset);
       query.setMaxResults(limit);
-      List result = query.list();
+      List result = query.getResultList();
       this.commit(transaction);
       return result;
     }
@@ -643,8 +643,18 @@ the format itself lives in {@link Sort}.
     try {
       Configuration configuration = new Configuration();
       configuration.configure();
-      ServiceRegistry serviceRegistry = new ServiceRegistryBuilder().applySettings((Map) configuration.getProperties()).buildServiceRegistry();
-      _sessionFactory = configuration.buildSessionFactory(serviceRegistry);
+      StandardServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder().applySettings((Map) configuration.getProperties()).build();
+      MetadataSources sources = new MetadataSources(serviceRegistry);
+      sources.addResource("hibernate/comment.hbm.xml");
+      sources.addResource("hibernate/deletedPage.hbm.xml");
+      sources.addResource("hibernate/maskedWiki.hbm.xml");
+      sources.addResource("hibernate/objectRole.hbm.xml");
+      sources.addResource("hibernate/page.hbm.xml");
+      sources.addResource("hibernate/pageArchive.hbm.xml");
+      sources.addResource("hibernate/roleEntry.hbm.xml");
+      sources.addResource("hibernate/subscription.hbm.xml");
+      sources.addResource("hibernate/wiki.hbm.xml");
+      _sessionFactory = sources.buildMetadata().buildSessionFactory();
     }
     catch (Throwable e) {
       throw new ExceptionInInitializerError(e);

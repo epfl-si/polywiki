@@ -32,7 +32,7 @@ public class PageService extends BusinessObjectService
    */
   private static final Logger _log = LoggerFactory.getLogger(PageService.class);
 
-  private static final String QUERY_LAST_PUBLIC = "SELECT * FROM page AS page, " +
+  private static final String QUERY_LAST_PUBLIC = "SELECT page.* FROM page AS page, " +
       " wiki AS wiki " +
       " WHERE page.wikiId = wiki.id " +
       " AND wiki.isPublic = 1";
