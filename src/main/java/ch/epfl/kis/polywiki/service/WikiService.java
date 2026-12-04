@@ -14,6 +14,7 @@ import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.*;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
@@ -344,21 +345,26 @@ public class WikiService extends BusinessObjectService
       result.append("SELECT * ");
     }
 
+    query = StringUtil.alphanumeric(query, Constants.QUERY);
+
+    StringBuilder search = new StringBuilder();
+
+    for (String word : query.split(" "))
+    {
+      search.append("+").append(word).append(" ");
+    }
+
+    // the search terms travel Base64-armored: the SQL literal can only ever
+    // contain the Base64 alphabet, so no input byte can alter the statement.
+    // MariaDB decodes the terms server-side with FROM_BASE64; the CONVERT
+    // turns the decoded bytes into a proper utf8mb4 string, which the server
+    // then coerces to the index charset exactly like a plain literal.
+    String armored = Base64.getEncoder().encodeToString(search.toString().getBytes(StandardCharsets.UTF_8));
+
     result.append("FROM wiki ");
     result.append("WHERE isPublic = 1 ");
     result.append("AND ");
-    result.append("MATCH (label,description) AGAINST ('");
-
-    query = StringUtil.alphanumeric(query, Constants.QUERY);
-
-    String[] words = query.split(" ");
-
-    for (String word : words)
-    {
-      result.append("+").append(word).append(" ");
-    }
-
-    result.append("' IN BOOLEAN MODE)");
+    result.append("MATCH (label,description) AGAINST (CONVERT(FROM_BASE64('" + armored + "') USING utf8mb4) IN BOOLEAN MODE)");
 
     return result.toString();
   }

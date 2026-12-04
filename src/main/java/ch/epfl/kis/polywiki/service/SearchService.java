@@ -8,6 +8,7 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
@@ -95,37 +96,42 @@ public class SearchService
   /**
    * Returns the full text match clause according to the given parameters.
    *
+   * The search terms travel Base64-armored: the SQL literal can only ever
+   * contain the Base64 alphabet, so no input byte can alter the statement.
+   * MariaDB decodes the terms server-side with FROM_BASE64; the CONVERT turns
+   * the decoded bytes into a proper utf8mb4 string, which the server then
+   * coerces to the index charset exactly like a plain literal.
+   *
    * @param parameters the query parameters.
    * @return the full text match clause according to the given parameters.
    */
   private static String fullTextMatchClause(Map parameters)
   {
-    StringBuilder result = new StringBuilder(" MATCH (title,content) AGAINST ('");
-
     String words = (String) parameters.get(PARAMETER_WORDS);
 
     // cleanup
     words = StringUtil.alphanumeric(words, Constants.QUERY);
+
+    StringBuilder search = new StringBuilder();
 
     StringTokenizer tokenizer = new StringTokenizer(words, " ");
 
     while (tokenizer.hasMoreTokens())
     {
       // for now we use +
-      // the quotes are doubled: the token goes into a single-quoted SQL literal
-      result.append('+');
-      result.append("\"");
-      result.append(tokenizer.nextToken().replace("'", "''"));
-      result.append("\"");
+      search.append('+');
+      search.append('"');
+      search.append(tokenizer.nextToken());
+      search.append('"');
 
       if (tokenizer.hasMoreTokens())
       {
-        result.append(' ');
+        search.append(' ');
       }
     }
 
-    result.append("' IN BOOLEAN MODE)");
+    String armored = Base64.getEncoder().encodeToString(search.toString().getBytes(StandardCharsets.UTF_8));
 
-    return result.toString();
+    return " MATCH (title,content) AGAINST (CONVERT(FROM_BASE64('" + armored + "') USING utf8mb4) IN BOOLEAN MODE)";
   }
 }
