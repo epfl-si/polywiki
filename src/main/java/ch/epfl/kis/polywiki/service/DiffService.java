@@ -7,10 +7,12 @@ package ch.epfl.kis.polywiki.service;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.*;
-import ch.epfl.kis.polywiki.util.*;
-import org.apache.commons.jrcs.diff.*;
-import org.apache.commons.jrcs.diff.myers.*;
-import org.apache.commons.lang.*;
+import com.github.difflib.DiffUtils;
+import com.github.difflib.patch.AbstractDelta;
+import com.github.difflib.patch.Chunk;
+import com.github.difflib.patch.DeltaType;
+import com.github.difflib.patch.Patch;
+import org.apache.commons.lang3.StringEscapeUtils;
 
 import java.util.*;
 
@@ -27,7 +29,7 @@ public class DiffService
   private static final String CSS_DIFF_ADDED = "<tr><td bgcolor=\"#CCFFCC\">";
   private static final String CSS_DIFF_REMOVED = "<tr><td bgcolor=\"#FFCCCC\">";
   private static final String CSS_DIFF_UNCHANGED = "<tr><td>";
-  private static final String CSS_DIFF_CLOSE = "</td></tr>" + Diff.NL;
+  private static final String CSS_DIFF_CLOSE = "</td></tr>\n";
 
   /**
    * Makes the html diff between the two given PageArchives.
@@ -39,69 +41,61 @@ public class DiffService
    */
   public String makeDiffHtml(PageArchive archive1, PageArchive archive2, Locale locale)
   {
-    try
+    // cleaning the HTML first is usefull to get ride of all the unwanted tags that are on several lines, like style
+    String content1 = Util.cleanHtml(archive1.getContent());
+    String content2 = Util.cleanHtml(archive2.getContent());
+
+    content1 = content1.replaceAll("<.*?>", " ");
+    content2 = content2.replaceAll("<.*?>", " ");
+
+    content1 = StringEscapeUtils.unescapeHtml4(content1);
+    content2 = StringEscapeUtils.unescapeHtml4(content2);
+
+    content1 = StringUtil.removeDuplicateWhitespace(content1);
+    content2 = StringUtil.removeDuplicateWhitespace(content2);
+
+    content1 = StringUtil.trimEveryLine(content1, true);
+    content2 = StringUtil.trimEveryLine(content2, true);
+
+    List<String> first = toLines(content1);
+    List<String> second = toLines(content2);
+
+    StringBuffer buffer = new StringBuffer();
+
+    Patch<String> patch = DiffUtils.diff(first, second);
+
+    String nameAndTitleDiff = getNameAndTitleDiff(locale, archive1.getName(), archive2.getName(), archive1.getTitle(), archive2.getTitle());
+
+    // No difference in the content
+    if (patch.getDeltas().isEmpty())
     {
-      // cleaning the HTML first is usefull to get ride of all the unwanted tags that are on several lines, like style
-      String content1 = Util.cleanHtml(archive1.getContent());
-      String content2 = Util.cleanHtml(archive2.getContent());
-
-      content1 = content1.replaceAll("<.*?>", " ");
-      content2 = content2.replaceAll("<.*?>", " ");
-
-      content1 = StringEscapeUtils.unescapeHtml(content1);
-      content2 = StringEscapeUtils.unescapeHtml(content2);
-
-      content1 = StringUtil.removeDuplicateWhitespace(content1);
-      content2 = StringUtil.removeDuplicateWhitespace(content2);
-
-      content1 = StringUtil.trimEveryLine(content1, true);
-      content2 = StringUtil.trimEveryLine(content2, true);
-
-      String name1 = archive1.getName();
-      String name2 = archive2.getName();
-
-      String title1 = archive1.getTitle();
-      String title2 = archive2.getTitle();
-
-      String[] first = Diff.stringToArray(content1);
-      String[] second = Diff.stringToArray(content2);
-
-      StringBuffer buffer = new StringBuffer();
-
-      Revision rev = Diff.diff(first, second, new MyersDiff());
-
-      String nameAndTitleDiff = getNameAndTitleDiff(locale, name1, name2, title1, title2);
-
-      // No difference in the content
-      if (rev == null || rev.size() == 0)
-      {
-        if (!Check.isEmpty(nameAndTitleDiff))
-        {
-          buffer.append("<p>").append(nameAndTitleDiff).append("</p>\n");
-        }
-
-        buffer.append("<p>");
-        buffer.append(Message.get("pageArchive.diff.content.noDiff", locale));
-        buffer.append("</p>\n");
-
-        return buffer.toString();
-      }
-
       if (!Check.isEmpty(nameAndTitleDiff))
       {
         buffer.append("<p>").append(nameAndTitleDiff).append("</p>\n");
       }
 
-      buffer.append("<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\n");
-      rev.accept(new RevisionPrint(buffer, locale));
-      buffer.append("</table>\n");
+      buffer.append("<p>");
+      buffer.append(Message.get("pageArchive.diff.content.noDiff", locale));
+      buffer.append("</p>\n");
 
       return buffer.toString();
     }
-    catch (DifferentiationFailedException e)
+
+    if (!Check.isEmpty(nameAndTitleDiff))
     {
-      throw new RuntimeException(e);
+      buffer.append("<p>").append(nameAndTitleDiff).append("</p>\n");
     }
+
+    buffer.append("<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\n");
+
+    for (AbstractDelta<String> delta : patch.getDeltas())
+    {
+      printDelta(buffer, locale, delta);
+    }
+
+    buffer.append("</table>\n");
+
+    return buffer.toString();
   }
 
   /**
@@ -135,84 +129,81 @@ public class DiffService
 
     if (!title1.equals(title2))
     {
-      buffer.append(Message.format("pageArchive.diff.title", locale, StringEscapeUtils.escapeHtml(title1), StringEscapeUtils.escapeHtml(title2)));
+      buffer.append(Message.format("pageArchive.diff.title", locale, StringEscapeUtils.escapeHtml4(title1), StringEscapeUtils.escapeHtml4(title2)));
     }
 
     return buffer.toString();
   }
 
-  public class RevisionPrint implements RevisionVisitor
+  /**
+   * Prints one delta, the JSPWiki 'traditional' way: a header line followed by
+   * the removed lines (red), then the added lines (green) for a modification.
+   */
+  private void printDelta(StringBuffer buffer, Locale locale, AbstractDelta<String> delta)
   {
-    private StringBuffer _buffer;
-    private Locale _locale;
-
-    private RevisionPrint(StringBuffer buffer, Locale locale)
+    if (delta.getType() == DeltaType.INSERT)
     {
-      _buffer = buffer;
-      _locale = locale;
-    }
+      Chunk<String> added = delta.getTarget();
 
-    public void visit(Revision rev)
-    {
-      // GNDN (Goes nowhere, does nothing)
-    }
+      print(buffer, locale, added, " " + Message.get("pageArchive.diff.additionOf", locale) + " ");
 
-    /**
-     * Insert
-     *
-     * @param addDelta the AddDelta.
-     */
-    public void visit(AddDelta addDelta)
-    {
-      Chunk changed = addDelta.getRevised();
-      print(changed, " " + Message.get("pageArchive.diff.additionOf", _locale) + " ");
-      changed.toString(_buffer, CSS_DIFF_ADDED, CSS_DIFF_CLOSE);
+      printLines(buffer, added.getLines(), CSS_DIFF_ADDED);
     }
+    else if (delta.getType() == DeltaType.DELETE)
+    {
+      Chunk<String> removed = delta.getSource();
 
-    /**
-     * Update
-     *
-     * @param changeDelta the ChangeDelta.
-     */
-    public void visit(ChangeDelta changeDelta)
-    {
-      Chunk changed = changeDelta.getOriginal();
-      print(changed, " " + Message.get("pageArchive.diff.modificationOf", _locale) + " ");
-      changed.toString(_buffer, CSS_DIFF_REMOVED, CSS_DIFF_CLOSE);
-      changeDelta.getRevised().toString(_buffer, CSS_DIFF_ADDED, CSS_DIFF_CLOSE);
-    }
+      print(buffer, locale, removed, " " + Message.get("pageArchive.diff.deletionOf", locale) + " ");
 
-    /**
-     * Delete
-     *
-     * @param deleteDelta the DeleteDelta.
-     */
-    public void visit(DeleteDelta deleteDelta)
-    {
-      Chunk changed = deleteDelta.getOriginal();
-      print(changed, " " + Message.get("pageArchive.diff.deletionOf", _locale) + " ");
-      changed.toString(_buffer, CSS_DIFF_REMOVED, CSS_DIFF_CLOSE);
+      printLines(buffer, removed.getLines(), CSS_DIFF_REMOVED);
     }
+    else
+    {
+      Chunk<String> removed = delta.getSource();
+      Chunk<String> added = delta.getTarget();
 
-    private void print(Chunk changed, String type)
-    {
-      _buffer.append(CSS_DIFF_UNCHANGED);
-      _buffer.append("&nbsp;");
-      _buffer.append(CSS_DIFF_CLOSE);
-      _buffer.append(CSS_DIFF_UNCHANGED);
-      _buffer.append(Message.get("pageArchive.diff.atLine", _locale));
-      _buffer.append(" ");
-      _buffer.append(changed.first() + 1);
-      _buffer.append(",");
-      _buffer.append(type);
-      _buffer.append(changed.size());
-      _buffer.append(" ");
-      _buffer.append(Message.get("pageArchive.diff.line", _locale));
-      _buffer.append((changed.size() == 1) ? " :" : "s :");
-      _buffer.append(CSS_DIFF_CLOSE);
-      _buffer.append(CSS_DIFF_UNCHANGED);
-      _buffer.append("&nbsp;");
-      _buffer.append(CSS_DIFF_CLOSE);
+      print(buffer, locale, removed, " " + Message.get("pageArchive.diff.modificationOf", locale) + " ");
+
+      printLines(buffer, removed.getLines(), CSS_DIFF_REMOVED);
+      printLines(buffer, added.getLines(), CSS_DIFF_ADDED);
     }
+  }
+
+  private void print(StringBuffer buffer, Locale locale, Chunk<String> changed, String type)
+  {
+    buffer.append(CSS_DIFF_UNCHANGED);
+    buffer.append("&nbsp;");
+    buffer.append(CSS_DIFF_CLOSE);
+    buffer.append(CSS_DIFF_UNCHANGED);
+    buffer.append(Message.get("pageArchive.diff.atLine", locale));
+    buffer.append(" ");
+    buffer.append(changed.getPosition() + 1);
+    buffer.append(",");
+    buffer.append(type);
+    buffer.append(changed.size());
+    buffer.append(" ");
+    buffer.append(Message.get("pageArchive.diff.line", locale));
+    buffer.append((changed.size() == 1) ? " :" : "s :");
+    buffer.append(CSS_DIFF_CLOSE);
+    buffer.append(CSS_DIFF_UNCHANGED);
+    buffer.append("&nbsp;");
+    buffer.append(CSS_DIFF_CLOSE);
+  }
+
+  private static void printLines(StringBuffer buffer, List<String> lines, String css)
+  {
+    for (String line : lines)
+    {
+      buffer.append(css);
+      buffer.append(line);
+      buffer.append(CSS_DIFF_CLOSE);
+    }
+  }
+
+  // splits like BufferedReader.readLine() does: \n, \r or \r\n terminators,
+  // no line at all for an empty input
+  private static List<String> toLines(String content)
+  {
+    return content.isEmpty() ? List.of() : Arrays.asList(content.split("\r\n|[\r\n]"));
   }
 }

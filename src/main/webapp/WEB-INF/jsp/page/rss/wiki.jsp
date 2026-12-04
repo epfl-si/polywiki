@@ -22,8 +22,8 @@
 %>
 <item>
 <title><%=WebViewService.getPageArchiveModificationTitle(pageArchive, 2, request.getLocale())%></title>
-<link><%=StringEscapeUtils.escapeXml(UrlService.getViewDiffUrl(pageArchive, UrlService.ABSOLUTE_CONTEXT_PATH))%></link>
-<description><%=StringEscapeUtils.escapeXml(UrlService.getViewDiffUrl(pageArchive, UrlService.ABSOLUTE_CONTEXT_PATH))%></description>
+<link><%=StringEscapeUtils.escapeXml10(UrlService.getViewDiffUrl(pageArchive, UrlService.ABSOLUTE_CONTEXT_PATH))%></link>
+<description><%=StringEscapeUtils.escapeXml10(UrlService.getViewDiffUrl(pageArchive, UrlService.ABSOLUTE_CONTEXT_PATH))%></description>
 <pubDate><%=DateUtil.formatRfc822Date(pageArchive.getCreated())%></pubDate>
 </item>
 </c:forEach>

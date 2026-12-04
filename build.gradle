@@ -94,8 +94,9 @@ dependencies {
     // libs required at runtime
     /////////////////////////////////////
 
-    // local libs (jrcs-diff: JRCS text diff, used by DiffService)
-    implementation fileTree(dir: 'libs', include: ['jrcs-diff.jar'])
+    // https://mvnrepository.com/artifact/io.github.java-diff-utils/java-diff-utils
+    // Text diff for DiffService.
+    implementation 'io.github.java-diff-utils:java-diff-utils:4.18'
     // http://mvnrepository.com/artifact/org.owasp.antisamy/antisamy-project
     implementation 'org.owasp.antisamy:antisamy:1.5.3'
     // http://mvnrepository.com/artifact/xerces/xercesImpl
