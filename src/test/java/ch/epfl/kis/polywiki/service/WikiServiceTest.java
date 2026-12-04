@@ -18,12 +18,10 @@ import java.util.*;
 /**
  * WikiServiceTestCase.
  */
-public class WikiServiceTest extends BaseTest
+public class WikiServiceTest extends BaseWikiTest
 {
   private IFileService _fileService;
   private WikiService _wikiService;
-  private UserService _userService;
-
   @Before
   public void setUp() throws Exception
   {
@@ -31,13 +29,12 @@ public class WikiServiceTest extends BaseTest
 
     _wikiService = Factory.get(WikiService.class);
     _fileService = Factory.get("fileService.class");
-    _userService = Factory.get(UserService.class);
   }
 
   @Test
   public void publicWikis() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -61,7 +58,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void countPublicWikis() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     long before = _wikiService.countPublicWikis();
 
@@ -93,7 +90,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void byKeyword() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -123,7 +120,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void countByKeyword() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -147,7 +144,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void byUser() throws Exception
   {
-    User user = _userService.get(Config.get("test.user.valid.1.id"));
+    User user = setValidUserContext();
 
     SimpleTimer timer = new SimpleTimer();
 
@@ -161,7 +158,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void get() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -178,7 +175,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void byName() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -195,7 +192,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void last() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -236,7 +233,7 @@ public class WikiServiceTest extends BaseTest
   @Test
   public void update() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 

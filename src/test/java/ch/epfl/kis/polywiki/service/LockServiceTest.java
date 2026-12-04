@@ -15,7 +15,7 @@ import java.util.*;
 /**
  * LockServiceTestCase
  */
-public class LockServiceTest extends BaseTest
+public class LockServiceTest extends BaseWikiTest
 {
   PageService _pageService;
   WikiService _wikiService;
@@ -37,7 +37,7 @@ public class LockServiceTest extends BaseTest
   {
     _lockService.purgeAll();
 
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     Page page = new Page();
     page.setId(_random.nextInt(1000000));
@@ -77,7 +77,7 @@ public class LockServiceTest extends BaseTest
   {
     _lockService.purgeAll();
 
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     Page page = new Page();
     page.setId(_random.nextInt(1000000));
@@ -103,7 +103,7 @@ public class LockServiceTest extends BaseTest
   {
     _lockService.purgeAll();
 
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     Page page = new Page();
     page.setId(_random.nextInt(1000000));
@@ -129,7 +129,7 @@ public class LockServiceTest extends BaseTest
   {
     _lockService.purgeAll();
 
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     Page page1 = DataGenerator.page();
     Page page2 = DataGenerator.page();
@@ -166,7 +166,7 @@ public class LockServiceTest extends BaseTest
   {
     _lockService.purgeAll();
 
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     Page page = new Page();
     page.setId(_random.nextInt(1000000));

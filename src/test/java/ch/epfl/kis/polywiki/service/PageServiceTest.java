@@ -47,7 +47,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void insert() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -69,7 +69,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void delete() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -114,7 +114,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void countByQuery() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -133,7 +133,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void pageRename() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
     Page page = DataGenerator.insertPage(wiki);
@@ -160,7 +160,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void numComments() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -207,7 +207,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void canBeRestored() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
     Page page = DataGenerator.insertPage(wiki);
@@ -235,7 +235,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void restore() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
     Page page = DataGenerator.insertPage(wiki);
@@ -322,7 +322,7 @@ public class PageServiceTest extends BaseWikiTest
   @Test
   public void insertHomepage() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 

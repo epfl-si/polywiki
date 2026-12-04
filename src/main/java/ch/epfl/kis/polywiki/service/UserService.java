@@ -82,27 +82,6 @@ public class UserService
   }
 
   /**
-   * Authenticates a user by finding one with the given username and password,
-   * and returns it. If the username does not exist or the password is false,
-   * returns null.
-   *
-   * @param username the username.
-   * @param password the password.
-   * @return the User, or null if it does not exist.
-   */
-  public User authenticate(String username, String password)
-  {
-    for (int i = 0; i < _userServicesList.size(); i++)
-    {
-      IUserService userService = _userServicesList.get(i);
-
-      return userService.authenticate(username, password);
-    }
-
-    return null;
-  }
-
-  /**
    * Registers the given IUserService. The order importer which the IUserServices are
    * registered is important.
    *

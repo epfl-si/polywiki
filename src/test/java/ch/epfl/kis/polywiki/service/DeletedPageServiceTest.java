@@ -71,7 +71,7 @@ public class DeletedPageServiceTest extends BaseWikiTest
   @Test
   public void get() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -91,7 +91,7 @@ public class DeletedPageServiceTest extends BaseWikiTest
   @Test
   public void countByWiki() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 

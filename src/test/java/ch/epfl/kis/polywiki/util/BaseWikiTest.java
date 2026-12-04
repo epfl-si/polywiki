@@ -44,20 +44,4 @@ public abstract class BaseWikiTest extends BaseTest
 
     return user;
   }
-
-  /**
-   * Returns an existing User.
-   * 
-   * Note: This method tries to get a user from any registered IUserService.
-   * For EntraID-specific tests, create EntraIdUser instances directly.
-   * For EduID-specific tests, create EduIdUser instances directly.
-   *
-   * @return an existing User.
-   */
-  protected User getUser() throws Exception
-  {
-    // Use the generic get() method that tries all registered IUserServices
-    // This allows tests to work regardless of the authentication backend (LDAP, EntraID, etc.)
-    return Factory.get(UserService.class).get(Config.get("test.user.valid.1.id"));
-  }
 }

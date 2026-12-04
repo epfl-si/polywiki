@@ -120,12 +120,6 @@ public class LdapUserService implements IUserService
   }
 
   @Override
-  public User authenticate(String username, String password)
-  {
-    return LdapAuthenticator.authenticate(username, password);
-  }
-
-  @Override
   public String getName()
   {
     return "ldap";

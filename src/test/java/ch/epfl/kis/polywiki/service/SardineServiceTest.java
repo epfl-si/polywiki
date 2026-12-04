@@ -19,7 +19,7 @@ import java.io.*;
 /**
  * SardineServiceTest.
  */
-public class SardineServiceTest extends BaseTest
+public class SardineServiceTest extends BaseWikiTest
 {
   private SardineService _sardineService;
 
@@ -34,7 +34,7 @@ public class SardineServiceTest extends BaseTest
   @Test
   public void getAcl() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertPrivateWiki();
 

@@ -79,22 +79,6 @@ public class LdapConnector
   }
 
   /**
-   * Tries to connect to the ldap server with the given username and password,
-   * and throws a LDAPException if the creditentials are not valid.
-   *
-   * @param username the username.
-   * @param password the password.
-   * @throws LDAPException if the creditentials are not valid.
-   */
-  public static void checkPassword(String username, String password) throws LDAPException
-  {
-    LDAPConnection connection = new LDAPConnection();
-
-    connection.connect(_ldapHost, _ldapPort);
-    connection.bind(_ldapVersion, username, password);
-  }
-
-  /**
    * Find an LDAPEntry given the search filter (e.g. "(uid=foo)").
    *
    * @param scope the scope of the search, use LDAPConnection.SCOPE_*.

@@ -119,8 +119,6 @@ dependencies {
     // libs required only for test cases
     /////////////////////////////////////
 
-    // http://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
-    testImplementation 'org.seleniumhq.selenium:selenium-java:2.53.0'
     // http://mvnrepository.com/artifact/junit/junit
     testImplementation 'junit:junit:4.11'
 

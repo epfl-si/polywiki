@@ -46,7 +46,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testReconcileEduIdUser() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki = DataGenerator.insertWiki();
 
     // Créer un ObjectRole avec email comme principalName (simule ajout avant authentification)
@@ -84,7 +84,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testReconcileEntraIdUser() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki = DataGenerator.insertWiki();
 
     // Créer un ObjectRole avec email comme principalName
@@ -122,7 +122,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testReconcileMultipleRoles() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki1 = DataGenerator.insertWiki();
     Wiki wiki2 = DataGenerator.insertWiki();
 
@@ -163,7 +163,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testReconcileAlreadyReconciled() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki = DataGenerator.insertWiki();
 
     String email = "already.reconciled@example.com";
@@ -253,7 +253,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testBuildPrincipalLabelWithFirstAndLastName() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki = DataGenerator.insertWiki();
 
     String email = "label.test@example.com";
@@ -282,7 +282,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testBuildPrincipalLabelWithLastNameOnly() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki = DataGenerator.insertWiki();
 
     String email = "label.last@example.com";
@@ -310,7 +310,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testBuildPrincipalLabelWithEmailOnly() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki = DataGenerator.insertWiki();
 
     String email = "email.only@example.com";
@@ -338,7 +338,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   @Test
   public void testBuildPrincipalLabelWithNameFallback() throws Exception
   {
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
     Wiki wiki = DataGenerator.insertWiki();
 
     String email = "fallback@example.com";

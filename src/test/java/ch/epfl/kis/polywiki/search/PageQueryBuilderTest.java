@@ -35,7 +35,7 @@ public class PageQueryBuilderTest extends BaseWikiTest
   @Test
   public void buildFullTextQuery() throws Exception
   {
-    User user = getUser();
+    User user = setValidUserContext();
 
     Collection<Wiki> wikis = _wikiService.byUser(user, false);
 

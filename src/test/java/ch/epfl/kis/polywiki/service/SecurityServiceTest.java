@@ -24,8 +24,7 @@ public class SecurityServiceTest extends BaseWikiTest
 {
   private IObjectRoleService _objectRoleService;
   private WikiService _wikiService;
-  private EntraIdGroupService _entraIdGroupService;
-  private UserService _userService;
+
   private IRoleService _roleService;
   private PageArchiveService _pageArchiveService;
 
@@ -36,8 +35,6 @@ public class SecurityServiceTest extends BaseWikiTest
 
     _objectRoleService = Factory.get(DatastoreObjectRoleService.class);
     _wikiService = Factory.get(WikiService.class);
-    _entraIdGroupService = EntraIdGroupService.instance();
-    _userService = Factory.get(UserService.class);
     _roleService = Factory.roleService();
     _pageArchiveService = Factory.get(PageArchiveService.class);
   }
@@ -80,14 +77,14 @@ public class SecurityServiceTest extends BaseWikiTest
   @Test
   public void root() throws Exception
   {
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     assertFalse(SecurityService.isRoot(null));
     assertFalse(SecurityService.isRoot(user));
 
     Wiki wiki = DataGenerator.insertWiki();
 
-    User normal = _userService.get(Config.get("test.user.valid.1.id"));
+    User normal = new TestUser("normal");
 
     assertFalse(SecurityService.isRoot(normal));
 
@@ -119,7 +116,7 @@ public class SecurityServiceTest extends BaseWikiTest
   @Test
   public void checkInsertWiki()
   {
-    User guest = _userService.get(Config.get("test.guest.valid.1.id"));
+    User guest = new EduIdUser("guest");
 
     setUserContext(guest);
 
@@ -164,98 +161,6 @@ public class SecurityServiceTest extends BaseWikiTest
   }
 
   /**
-   * testGetRole
-   *
-   * Note: This test now uses EntraIdGroup. Group tests work only if the test user
-   * has the configured test group in their OIDC claims.
-   *
-   * @throws Exception on error.
-   */
-  @Test
-  @Ignore("Test requires specific EntraID group configuration in test environment")
-  public void getRole() throws Exception
-  {
-    // owner should have administrator role
-    User owner = SecurityService.setValidUserContext();
-
-    Wiki wiki = DataGenerator.insertWiki();
-    Page page = DataGenerator.insertPage(wiki);
-
-    String role = SecurityService.getRole(wiki, owner);
-
-    assertEquals(SecurityService.ROLE_ADMINISTRATOR, role);
-    assertEquals(SecurityService.ROLE_ADMINISTRATOR, SecurityService.getRole(wiki));
-
-    // another user, no role
-    User other = DataGenerator.user();
-
-    setUserContext(other);
-
-    role = SecurityService.getRole(wiki, other);
-    assertNull(role);
-
-    // now with reader role
-    ObjectRole objectRole = _objectRoleService.addRole(SecurityService.ROLE_READER, other, other.getLabel(), wiki);
-    role = SecurityService.getRole(wiki, other);
-    assertEquals(SecurityService.ROLE_READER, role);
-    assertEquals(1, _objectRoleService.byPrincipalAndBusinessObject(other, wiki).size());
-    assertReaderRole(wiki, page);
-
-    // now with editor role
-    _objectRoleService.delete(objectRole);
-    objectRole = _objectRoleService.addRole(SecurityService.ROLE_EDITOR, other, other.getLabel(),  wiki);
-    role = SecurityService.getRole(wiki, other);
-    assertEquals(SecurityService.ROLE_EDITOR, role);
-    assertEquals(1, _objectRoleService.byPrincipalAndBusinessObject(other, wiki).size());
-    assertEditorRole(wiki, page);
-
-    // now with administrator role
-    _objectRoleService.delete(objectRole);
-    objectRole = _objectRoleService.addRole(SecurityService.ROLE_ADMINISTRATOR, other, other.getLabel(), wiki);
-    role = SecurityService.getRole(wiki, other);
-    assertEquals(SecurityService.ROLE_ADMINISTRATOR, role);
-    assertEquals(1, _objectRoleService.byPrincipalAndBusinessObject(other, wiki).size());
-    assertAdminRole(wiki, page);
-
-    // test with a group
-    EntraIdGroup group = (EntraIdGroup) _entraIdGroupService.byUniqueIdentifier(Config.get("test.group.valid.1.uniqueIdentifier"));
-    User member = Factory.get(UserService.class).get(Config.get("test.group.valid.1.member.1"));
-
-    setUserContext(member);
-
-    // no role now
-    role = SecurityService.getRole(wiki, member);
-    assertNull(role);
-    assertNoRole(wiki, page);
-
-    // now with group reader role
-    _objectRoleService.delete(objectRole);
-    objectRole = _objectRoleService.addRole(SecurityService.ROLE_READER, group, group.getLabel(), wiki);
-    role = SecurityService.getRole(wiki, member);
-    assertEquals(SecurityService.ROLE_READER, role);
-    assertEquals(0, _objectRoleService.byPrincipalAndBusinessObject(other, wiki).size());
-    assertReaderRole(wiki, page);
-
-    // now with group editor role
-    _objectRoleService.delete(objectRole);
-    objectRole = _objectRoleService.addRole(SecurityService.ROLE_EDITOR, group, group.getLabel(), wiki);
-    role = SecurityService.getRole(wiki, member);
-    assertEquals(SecurityService.ROLE_EDITOR, role);
-    assertEquals(0, _objectRoleService.byPrincipalAndBusinessObject(other, wiki).size());
-    assertEditorRole(wiki, page);
-
-    // now with group administrator role
-    _objectRoleService.delete(objectRole);
-    _objectRoleService.addRole(SecurityService.ROLE_ADMINISTRATOR, group, group.getLabel(), wiki);
-    role = SecurityService.getRole(wiki, member);
-    assertEquals(SecurityService.ROLE_ADMINISTRATOR, role);
-    assertEquals(0, _objectRoleService.byPrincipalAndBusinessObject(other, wiki).size());
-    assertAdminRole(wiki, page);
-
-    _wikiService.delete(wiki);
-  }
-
-  /**
    * testCanInsertComment
    *
    * @throws Exception on error.
@@ -264,7 +169,7 @@ public class SecurityServiceTest extends BaseWikiTest
   public void canInsertComment() throws Exception
   {
     // owner
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
 
     Wiki publicWiki = DataGenerator.insertWiki();
     Wiki privateWiki = DataGenerator.insertWiki();
@@ -318,7 +223,7 @@ public class SecurityServiceTest extends BaseWikiTest
   public void roles() throws Exception
   {
     // owner
-    User owner = SecurityService.setValidUserContext();
+    User owner = setValidUserContext();
 
     Wiki wiki = DataGenerator.insertPrivateWiki();
     Wiki otherWiki = DataGenerator.insertPrivateWiki();
@@ -371,105 +276,6 @@ public class SecurityServiceTest extends BaseWikiTest
 
     setUserContext(owner);
     assertAdminRole(wiki, page);
-
-    // cleanup
-    setUserContext(owner);
-
-    _wikiService.delete(wiki);
-  }
-
-  @Test
-  @Ignore("Test requires specific EntraID group configuration in test environment")
-  public void rolesWeight() throws Exception
-  {
-    // owner
-    User owner = SecurityService.setValidUserContext();
-
-    Wiki wiki = DataGenerator.insertPrivateWiki();
-
-    Page page = DataGenerator.insertPage(wiki);
-
-    EntraIdGroup group = (EntraIdGroup) _entraIdGroupService.byUniqueIdentifier(Config.get("test.group.valid.1.uniqueIdentifier"));
-    User user = _userService.get(Config.get("test.group.valid.1.member.1"));
-
-    setUserContext(user);
-
-    assertNoRole(wiki, page);
-
-    ObjectRole userRole;
-    ObjectRole groupRole;
-
-    // user read, group edit
-    userRole = _objectRoleService.addRole(SecurityService.ROLE_READER, user, user.getLabel(), wiki);
-    groupRole = _objectRoleService.addRole(SecurityService.ROLE_EDITOR, group, group.getLabel(), wiki);
-
-    assertReaderRole(wiki, page);
-
-    // user edit, group group
-    _objectRoleService.delete(userRole);
-    _objectRoleService.delete(groupRole);
-
-    userRole = _objectRoleService.addRole(SecurityService.ROLE_EDITOR, user, user.getLabel(), wiki);
-    groupRole = _objectRoleService.addRole(SecurityService.ROLE_READER, group, group.getLabel(), wiki);
-
-    assertEditorRole(wiki, page);
-
-    // cleanup
-    setUserContext(owner);
-
-    _wikiService.delete(wiki);
-  }
-
-  @Test
-  @Ignore("Test requires specific EntraID group configuration in test environment")
-  public void rolesWithGroups() throws Exception
-  {
-    // owner
-    User owner = SecurityService.setValidUserContext();
-
-    Wiki wiki = DataGenerator.insertPrivateWiki();
-    Wiki otherWiki = DataGenerator.insertPrivateWiki();
-    Page page = DataGenerator.insertPage(wiki);
-    Page otherPage = DataGenerator.insertPage(otherWiki);
-    DataGenerator.insertComment(page);
-
-    // owner
-    assertAdminRole(wiki, page);
-    assertAdminRole(otherWiki, otherPage);
-
-    EntraIdGroup group = (EntraIdGroup) _entraIdGroupService.byUniqueIdentifier(Config.get("test.group.valid.1.uniqueIdentifier"));
-    User user = _userService.get(Config.get("test.group.valid.1.member.1"));
-
-    setUserContext(user);
-
-    // no role
-    assertNoRole(wiki, page);
-    assertNoRole(otherWiki, otherPage);
-
-    ObjectRole role;
-
-    // reader
-    role = _objectRoleService.addRole(SecurityService.ROLE_READER, group, group.getLabel(), wiki);
-    assertReaderRole(wiki, page);
-    assertNoRole(otherWiki, otherPage);
-
-    // editor
-    _objectRoleService.delete(role);
-    role = _objectRoleService.addRole(SecurityService.ROLE_EDITOR, group, group.getLabel(), wiki);
-    assertEditorRole(wiki, page);
-    assertNoRole(otherWiki, otherPage);
-
-    // admin
-    _objectRoleService.delete(role);
-    role = _objectRoleService.addRole(SecurityService.ROLE_ADMINISTRATOR, group, group.getLabel(), wiki);
-    assertAdminRole(wiki, page);
-    assertNoRole(otherWiki, otherPage);
-
-    // nothing again
-    _objectRoleService.delete(role);
-
-    assertNoRole(wiki, page);
-    assertNoRole(otherWiki, otherPage);
 
     // cleanup
     setUserContext(owner);

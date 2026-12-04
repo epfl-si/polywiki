@@ -125,12 +125,6 @@ public class LdapGroupService implements IUserService
   }
 
   @Override
-  public User authenticate(String username, String password)
-  {
-    throw new UnsupportedOperationException("not yet implemented");
-  }
-
-  @Override
   public String getName()
   {
     return "ldapGroup";

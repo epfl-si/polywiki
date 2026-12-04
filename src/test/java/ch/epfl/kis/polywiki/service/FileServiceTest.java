@@ -20,7 +20,7 @@ import java.util.*;
 /**
  * FileServiceTest
  */
-public class FileServiceTest extends BaseTest
+public class FileServiceTest extends BaseWikiTest
 {
   private IFileService _fileService;
   private WikiService _wikiService;
@@ -1217,7 +1217,7 @@ public class FileServiceTest extends BaseTest
    */
   private Wiki getWiki()
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 

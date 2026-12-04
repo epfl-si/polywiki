@@ -16,7 +16,7 @@ import java.util.*;
 /**
  * EmailServiceTestCase
  */
-public class EmailServiceTest extends BaseTest
+public class EmailServiceTest extends BaseWikiTest
 {
   private LockService _lockService;
   private WikiService _wikiService;
@@ -40,7 +40,7 @@ public class EmailServiceTest extends BaseTest
   @Test
   public void sendLockReleasedNotification() throws Exception
   {
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     user.setFirstName("John");
     user.setLastName("Smith");
@@ -73,7 +73,7 @@ public class EmailServiceTest extends BaseTest
     // first we cleanup all the subscription to avoid unwanted spam
     _subscriptionService.deleteAll();
 
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -115,7 +115,7 @@ public class EmailServiceTest extends BaseTest
     // first we cleanup all the subscription to avoid unwanted spam
     _subscriptionService.deleteAll();
 
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 

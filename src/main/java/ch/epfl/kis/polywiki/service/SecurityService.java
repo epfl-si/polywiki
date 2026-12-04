@@ -822,22 +822,4 @@ public final class SecurityService
 
     return role;
   }
-
-  /**
-   * Sets a valid user context (for test cases);
-   *
-   * @return the User used in the SecurityContext.
-   */
-  public static User setValidUserContext()
-  {
-    User user = DataGenerator.user();
-
-    SecurityContextService.setSecurityContext(new TestSecurityContext(user.getName(), user.getId(), null, StringUtil.randomString(8)));
-
-    TestSecurityContext context = (TestSecurityContext) SecurityContextService.getISecurityContext();
-
-    context.setPrincipal(user);
-
-    return user;
-  }
 }

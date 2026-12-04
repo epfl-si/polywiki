@@ -193,7 +193,7 @@ public class PageArchiveServiceTest extends BaseWikiTest
   @Test
   public void byWikis() throws Exception
   {
-    User user = getUser();
+    User user = setValidUserContext();
 
     Collection<Wiki> wikis = _wikiService.byUser(user, false);
 
@@ -209,7 +209,7 @@ public class PageArchiveServiceTest extends BaseWikiTest
   @Test
   public void countByWikis() throws Exception
   {
-    User user = getUser();
+    User user = setValidUserContext();
 
     Collection<Wiki> wikis = _wikiService.byUser(user, false);
 

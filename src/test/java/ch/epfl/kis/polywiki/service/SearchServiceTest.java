@@ -31,7 +31,7 @@ public class SearchServiceTest extends BaseWikiTest
   @Test
   public void fullTextQuery() throws Exception
   {
-    SecurityService.setValidUserContext();
+    setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
@@ -64,7 +64,7 @@ public class SearchServiceTest extends BaseWikiTest
   @Test
   public void fullTextQueryByWikis() throws Exception
   {
-    User user = SecurityService.setValidUserContext();
+    User user = setValidUserContext();
 
     Wiki wiki = DataGenerator.insertWiki();
 
