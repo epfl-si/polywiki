@@ -167,8 +167,6 @@ dependencies {
     implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'
     // http://mvnrepository.com/artifact/org.glassfish.web/jakarta.servlet.jsp.jstl
     implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.0'
-    // http://mvnrepository.com/artifact/org.apache.httpcomponents/httpclient
-    implementation 'org.apache.httpcomponents:httpclient:4.5.3'
     // http://mvnrepository.com/artifact/joda-time/joda-time
     implementation 'joda-time:joda-time:2.9.7'
     // http://mvnrepository.com/artifact/net.coobird/thumbnailator
@@ -187,8 +185,6 @@ dependencies {
     // 2.3.35: fixes CVE-2026-84939; the 2.3.x line is backward-compatible by
     // design, and the templates only use core built-ins.
     implementation 'org.freemarker:freemarker:2.3.35'
-    // http://mvnrepository.com/artifact/xmlrpc/xmlrpc
-    implementation 'xmlrpc:xmlrpc:1.2'
     // http://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream
     // implementation 'com.thoughtworks.xstream:xstream:1.4.9'
     // http://mvnrepository.com/artifact/com.mchange/c3p0
@@ -199,16 +195,6 @@ dependencies {
     implementation 'org.apache.logging.log4j:log4j-core:2.25.5'
     // http://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl
     implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.25.5'
-    // http://mvnrepository.com/artifact/com.github.lookfirst/sardine/
-    implementation 'com.github.lookfirst:sardine:5.7'
-    // https://mvnrepository.com/artifact/com.optimaize.languagedetector/language-detector
-    implementation group: 'com.optimaize.languagedetector', name: 'language-detector', version: '0.6'
-    // http://mvnrepository.com/artifact/com.google.guava/guava
-    // 33.7.2-jre: fixes CVE-2026-102554 (GHSA flagged on the 18.0 that
-    // language-detector pulls in). Its only consumer: language-detector
-    // references a single guava class, com.google.common.base.Optional,
-    // whose API is unchanged in 33.x.
-    implementation 'com.google.guava:guava:33.7.2-jre'
     // OpenID Connect / OAuth 2.0 for Entra ID integration
     // https://mvnrepository.com/artifact/com.nimbusds/oauth2-oidc-sdk
     implementation 'com.nimbusds:oauth2-oidc-sdk:9.43.3'

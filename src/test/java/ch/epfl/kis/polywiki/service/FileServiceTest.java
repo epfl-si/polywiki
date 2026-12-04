@@ -26,60 +26,6 @@ public class FileServiceTest extends BaseWikiTest
   private WikiService _wikiService;
 
   /**
-   * The RFC 3986 section 2.2 Reserved Characters
-   */
-  public static String[] RESERVED_CHARS =
-      {
-          "!",
-          "*",
-          "'",
-          "(",
-          ")",
-          ";",
-          ":",
-          "@",
-          "&",
-          "=",
-          "+",
-          "$",
-          ",",
-          "/",
-          "?",
-          "#",
-          "[",
-          "]"
-      };
-
-  /**
-   * The paths that should be treated as root.
-   */
-  public static String[] ROOT_PATHS = {
-      "",
-      " ",
-      "/",
-      "/   ",
-      "//   ",
-      "/.",
-      ".",
-      "./",
-      " /",
-      " / ",
-      "/../.",
-      "   ",
-      "+",
-      "?",
-      "/?",
-      "#",
-      "/#",
-      "%",
-      "%20",
-      "%23",
-      "/%23",
-      "/?%23",
-      "%26",
-      "/%20/"};
-
-  /**
    * A directory name with special characters for testing
    */
   private static final String DIR_NAME = "çäëïöü +" + IFileService.ALLOWED_CHARS + " (áéíóú) - [àèìòù] [âêîôû]";
@@ -96,13 +42,6 @@ public class FileServiceTest extends BaseWikiTest
 
     _fileService = Factory.get("fileService.class");
     _wikiService = Factory.get(WikiService.class);
-
-    assertEquals("https://documents.epfl.ch/apps/wiki", _fileService.getServerRootUrl());
-
-    // makes sure those are working before running
-    // other test cases
-    assertNotRootUrl();
-    assertNotWikiRootUrl();
   }
 
   @Test
@@ -217,16 +156,6 @@ public class FileServiceTest extends BaseWikiTest
 
     assertEquals("abc.def", _fileService.cleanFileName("a${b}c..def"));
     assertEquals("abcdef", _fileService.cleanFileName("  a${b}c/def  "));
-  }
-
-  @Test
-  public void getServerRootUrl()
-  {
-    String url = _fileService.getServerRootUrl();
-
-    assertEquals("https://documents.epfl.ch/apps/wiki", url);
-
-    debug(url);
   }
 
   @Test
@@ -527,51 +456,6 @@ public class FileServiceTest extends BaseWikiTest
   }
 
   @Test
-  public void testGetUrl()
-  {
-    String path = "/";
-
-    Wiki illegal = new Wiki();
-
-    try
-    {
-      _fileService.getUrl(illegal, path);
-      fail();
-    }
-    catch (Exception e)
-    {
-    }
-
-    illegal.setName("");
-
-    try
-    {
-      _fileService.getUrl(illegal, path);
-      fail();
-    }
-    catch (Exception e)
-    {
-    }
-
-    illegal.setName("/");
-
-    try
-    {
-      _fileService.getUrl(illegal, "");
-      fail();
-    }
-    catch (Exception e)
-    {
-    }
-
-    Wiki wiki = getWiki();
-
-    String url = _fileService.getUrl(wiki, path);
-
-    assertTrue(url.endsWith(path));
-  }
-
-  @Test
   public void delete() throws Exception
   {
     Wiki wiki = getWiki();
@@ -615,68 +499,6 @@ public class FileServiceTest extends BaseWikiTest
 
     assertNull(dir1);
     assertNull(dir2);
-  }
-
-  @Test
-  public void assertNotRootUrl() throws Exception
-  {
-    Wiki wiki = DataGenerator.wiki();
-
-    String ok1 = _fileService.getUrl(wiki, "/");
-    String ok2 = _fileService.getUrl(wiki, "/test");
-    String ok3 = _fileService.getUrl(wiki, "/apps/wiki");
-
-    // ok
-    _fileService.assertNotRootUrl(ok1);
-    _fileService.assertNotRootUrl(ok2);
-    _fileService.assertNotRootUrl(ok3);
-
-    for (String c : ROOT_PATHS)
-    {
-      checkRootUrl(" " + c);
-      checkRootUrl(c);
-      checkRootUrl(c + " ");
-      checkRootUrl("%" + c);
-      checkRootUrl("/" + c);
-      checkRootUrl(_fileService.encode(c));
-      checkRootUrl("/" + _fileService.encode(c));
-    }
-
-    for (String c : RESERVED_CHARS)
-    {
-      checkRootUrl(" " + c);
-      checkRootUrl(c);
-      checkRootUrl(c + " ");
-      checkRootUrl("%" + c);
-      checkRootUrl("/" + c);
-      checkRootUrl(_fileService.encode(c));
-      checkRootUrl("/" + _fileService.encode(c));
-    }
-  }
-
-  @Test
-  public void assertNotWikiRootUrl() throws Exception
-  {
-    Wiki wiki = DataGenerator.wiki();
-
-    // ok
-    _fileService.assertNotRootUrl(wiki, _fileService.getUrl(wiki, "/a"));
-    _fileService.assertNotRootUrl(wiki, _fileService.getUrl(wiki, "/test.txt"));
-    _fileService.assertNotRootUrl(wiki, _fileService.getUrl(wiki, "/test/test.txt"));
-    _fileService.assertNotRootUrl(wiki, _fileService.getUrl(wiki, "/%20"));
-    // ok because it becomes /a
-    _fileService.assertNotRootUrl(wiki, _fileService.getUrl(wiki, "?a"));
-
-    checkRootUrl(wiki, null);
-
-    String[] illegal = {"", "  ", "/", "?", "&", "!", "#", "+", ";"};
-
-    for (String s : illegal)
-    {
-      checkRootUrl(wiki, s);
-      checkRootUrl(wiki, "/" + s);
-      checkRootUrl(wiki, s + " ");
-    }
   }
 
   @Test
@@ -1088,15 +910,13 @@ public class FileServiceTest extends BaseWikiTest
     {
       try
       {
-        _fileService.assertNotRootUrl(wiki, _fileService.getUrl(wiki, s));
-
         assertNull(_fileService.get(wiki, s));
 
         System.out.println("s = " + s);
       }
       catch (Exception e)
       {
-        // was a root url
+        // rejected
       }
     }
 
@@ -1135,69 +955,6 @@ public class FileServiceTest extends BaseWikiTest
     _wikiService.delete(wiki);
   }
 
-  @Test
-  public void getUrl() throws Exception
-  {
-    Wiki illegal = new Wiki();
-
-    // empty Wiki name
-    try
-    {
-      _fileService.getUrl(illegal, "/hello");
-      fail();
-    }
-    catch (Exception e)
-    {
-    }
-
-    // empty Wiki name
-    try
-    {
-      illegal.setName("           ");
-      _fileService.getUrl(illegal, "/hello");
-      fail();
-    }
-    catch (Exception e)
-    {
-    }
-
-    Wiki wiki = getWiki();
-
-    // null -> should be root url
-    String url = _fileService.getUrl(wiki, null);
-    assertTrue(url.endsWith("/" + wiki.getName() + "/"));
-
-    // empty -> should be root url
-    url = _fileService.getUrl(wiki, "         ");
-    assertTrue(url.endsWith("/" + wiki.getName() + "/"));
-
-    // not starting slash
-    url = _fileService.getUrl(wiki, "toto");
-    assertTrue(url.endsWith("/" + wiki.getName() + "/toto"));
-
-    // ending slash
-    url = _fileService.getUrl(wiki, "toto/");
-    assertTrue(url.endsWith("/" + wiki.getName() + "/toto"));
-
-    // ending slash 2
-    url = _fileService.getUrl(wiki, "/toto/");
-    assertTrue(url.endsWith("/" + wiki.getName() + "/toto"));
-
-    // dots
-    url = _fileService.getUrl(wiki, "/../toto");
-    assertTrue(url.endsWith("/" + wiki.getName() + "/./toto"));
-
-    // ?
-    url = _fileService.getUrl(wiki, "?a");
-    assertTrue(url.endsWith("/a"));
-
-    // #
-    url = _fileService.getUrl(wiki, "#a");
-    assertTrue(url.endsWith("/a"));
-
-    _wikiService.delete(wiki);
-  }
-
   /**
    * Returns an array of bytes for file content testing.
    *
@@ -1222,48 +979,5 @@ public class FileServiceTest extends BaseWikiTest
     Wiki wiki = DataGenerator.insertWiki();
 
     return wiki;
-  }
-
-  /**
-   * Asserts that the given URL is considered as the root URL.
-   *
-   * @param path the path.
-   */
-  private void checkRootUrl(String path)
-  {
-    String url = _fileService.getServerRootUrl() + path;
-
-    try
-    {
-      _fileService.assertNotRootUrl(url);
-
-      fail("URL " + url + " should be considered as root");
-    }
-    catch (Exception e)
-    {
-      // this is expected
-    }
-  }
-
-  /**
-   * Asserts that the given URL is considered as the given
-   * Wiki root URL.
-   *
-   * @param path the path.
-   */
-  private void checkRootUrl(Wiki wiki, String path)
-  {
-    String url = _fileService.getUrl(wiki, path);
-
-    try
-    {
-      _fileService.assertNotRootUrl(wiki, url);
-
-      fail("URL " + url + " (path : " + path + ") should be considered as root");
-    }
-    catch (Exception e)
-    {
-      // this is expected
-    }
   }
 }

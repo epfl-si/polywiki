@@ -13,7 +13,7 @@ import java.io.*;
 import java.util.*;
 
 /**
- * An AppFile based for Sardine.
+ * An AppFile stored on the local filesystem.
  */
 public class LocalFile extends BaseAppFile
 {

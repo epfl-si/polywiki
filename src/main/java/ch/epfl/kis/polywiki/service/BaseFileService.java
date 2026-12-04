@@ -21,19 +21,6 @@ import java.util.*;
 public abstract class BaseFileService implements IFileService
 {
   /**
-   * The server credentials.
-   */
-  protected String _server = Config.get("fileService.server");
-  protected String _host  = Config.get("fileService.host");
-  protected String _username = Config.get("fileService.username");
-  protected String _password = Config.get("fileService.password");
-
-  /**
-   * The root path where the files are stored on the server.
-   */
-  protected static final String FILES_ROOT_PATH = Config.get("fileService.rootPath");
-
-  /**
    * Returns the link for the given PageContext.
    *
    * @param context the PageContext.
@@ -143,23 +130,6 @@ public abstract class BaseFileService implements IFileService
     suffix = cleanFileName(suffix);
 
     return base + encode(suffix);
-  }
-
-  @Override
-  public String getUrl(Wiki wiki, String path)
-  {
-    checkWiki(wiki);
-
-    // clean
-    path = cleanPath(path);
-
-    String url = getServerRootUrl() + "/" + wiki.getName() + path;
-
-    // assert it's not the root URL, because we should NEVER
-    // manage (rename, delete, move, etc.) the root URL
-    assertNotRootUrl(url);
-
-    return url;
   }
 
   @Override
@@ -284,12 +254,6 @@ public abstract class BaseFileService implements IFileService
     return "https://" + Config.get("site.hostname") + "/" + wiki.getName() + "/documents" + path;
   }
 
-  @Override
-  public String getServerRootUrl()
-  {
-    return _server + FILES_ROOT_PATH;
-  }
-
   /**
    * Checks if the given Wiki is valid before
    * doing operations on it.
@@ -301,80 +265,6 @@ public abstract class BaseFileService implements IFileService
     if (Check.isEmpty(wiki.getName()))
     {
       throw new RuntimeException("The given Wiki has not a valid name");
-    }
-  }
-
-  @Override
-  public void assertNotRootUrl(String url)
-  {
-    // we do a check without the special characters, to avoid
-    // the /, ../, etc.
-    String root = StringUtil.alphanumeric(getServerRootUrl(), null).toLowerCase();
-    String temp1 = StringUtil.alphanumeric(url, null).toLowerCase();
-
-    // check
-    if (root.equals(temp1))
-    {
-      throw new RuntimeException("You cannot manage the root URL! Got : " + url);
-    }
-
-    String path = url.substring(getServerRootUrl().length());
-
-    // must start with /
-    if (!path.startsWith("/"))
-    {
-      throw new RuntimeException("You cannot manage the root URL! Got : " + url);
-    }
-
-    path = path.substring(1);
-
-    // and then a letter or a digit, e.g. a Wiki name
-    if (!Check.startsWithLetterOrDigit(path))
-    {
-      throw new RuntimeException("You cannot manage the root URL! Got : " + url);
-    }
-  }
-
-  @Override
-  public void assertNotRootUrl(Wiki wiki, String url)
-  {
-    // we do a check without the special characters, to avoid
-    // the /, ../, etc.
-    String root = StringUtil.alphanumeric(getUrl(wiki, "/"), null).toLowerCase();
-    String temp1 = StringUtil.alphanumeric(url, null).toLowerCase();
-
-    // check
-    if (root.equals(temp1))
-    {
-      throw new RuntimeException("You cannot manage the root URL! Got : " + url);
-    }
-
-    String path = url.substring(getServerRootUrl().length());
-
-    // must start with /
-    if (!path.startsWith("/"))
-    {
-      throw new RuntimeException("You cannot manage the root URL! Got : " + url);
-    }
-
-    // must not end with "/"
-    if (path.endsWith("/"))
-    {
-      throw new RuntimeException("You cannot manage the root URL! Got : " + url);
-    }
-
-    path = path.substring(1);
-
-    String relative = path.substring(path.indexOf('/') + 1);
-
-    String[] illegal = {"?", "&", "!", "#", "+", ";"};
-
-    for (String s : illegal)
-    {
-      if (relative.startsWith(s))
-      {
-        throw new RuntimeException("You cannot manage the root URL! Got : " + url);
-      }
     }
   }
 }

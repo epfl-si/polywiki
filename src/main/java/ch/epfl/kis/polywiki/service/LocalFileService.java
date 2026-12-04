@@ -10,15 +10,12 @@ import ch.epfl.kis.polywiki.model.file.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
-import com.github.sardine.*;
-import com.github.sardine.impl.*;
-
 import java.nio.file.*;
 import java.io.*;
 import java.util.*;
 
 /**
- * SardineService
+ * LocalFileService
  */
 public class LocalFileService extends BaseFileService
 {

@@ -16,10 +16,7 @@ services:
       - ./data/documents:/srv/nfsmount/wiki
     environment:
       APP_HOSTNAME: wiki.${DEV_DOMAIN}
-      DOCS_USERNAME: ${DOCS_USERNAME} 
-      DOCS_PASSWORD: ${DOCS_PASSWORD} 
-      DOCS_HOST: ${DOCS_HOST} 
-      DOCS_PATH: ${DOCS_PATH} 
+      DOCS_PATH: ${DOCS_PATH}
       TEST_EMAIL: ${TEST_EMAIL}
       DB_SERVER: db
       DB_NAME: polywiki

@@ -45,15 +45,6 @@ public interface IFileService
   public void deleteRoot(Wiki wiki) throws IOException;
 
   /**
-   * Returns the URL for the given Wiki and path.
-   *
-   * @param wiki the Wiki.
-   * @param path the path.
-   * @return the URL for the given Wiki and path.
-   */
-  public String getUrl(Wiki wiki, String path);
-
-  /**
    * Returns the AppFile (can be a file or a directory)
    * for the given Wiki and path.
    *
@@ -99,24 +90,6 @@ public interface IFileService
   public String[] getSelectedPaths(HttpServletRequest request);
 
   /**
-   * Asserts that the given URL is not the root URL.
-   * We should not be managing (deleting / renaming, etc.)
-   * the root URL.
-   *
-   * @param url the URL to check.
-   */
-  public void assertNotRootUrl(String url);
-
-  /**
-   * Asserts that the given URL is not the given Wiki
-   * root URL.
-   *
-   * @param wiki the Wiki.
-   * @param url the URL to check.
-   */
-  public void assertNotRootUrl(Wiki wiki, String url);
-
-  /**
    * Returns the proxy URL for the given path.
    *
    * @param wiki the Wiki.
@@ -124,13 +97,6 @@ public interface IFileService
    * @return the proxy URL.
    */
   public String getProxyUrl(Wiki wiki, String path);
-
-  /**
-   * Returns the server root URL.
-   *
-   * @return the server root URL.
-   */
-  public String getServerRootUrl();
 
   /**
    * Returns the path at the given base path, with the given
