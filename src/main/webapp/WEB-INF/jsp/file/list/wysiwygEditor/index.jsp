@@ -1,5 +1,5 @@
 <%@ page import="ch.epfl.kis.polywiki.util.*" %>
-<%@ page import="org.apache.commons.lang.*" %>
+<%@ page import="org.apache.commons.lang3.*" %>
 <%@ page import="ch.epfl.kis.polywiki.model.file.*" %>
 <%@ taglib uri="/tags/polywiki" prefix="a" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
@@ -31,7 +31,7 @@
     <c:forEach items="${results}" var="file">
       <%
         AppFile file = (AppFile) pageContext.findAttribute("file");
-        String fileUrl = StringEscapeUtils.escapeJavaScript(file.getUrl());
+        String fileUrl = StringEscapeUtils.escapeEcmaScript(file.getUrl());
         request.setAttribute("fileUrl", fileUrl);
       %>
       <tr>

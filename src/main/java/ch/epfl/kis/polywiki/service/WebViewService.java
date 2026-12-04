@@ -10,7 +10,7 @@ import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.role.ObjectRole;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
-import org.apache.commons.lang.*;
+import org.apache.commons.lang3.*;
 
 import jakarta.servlet.http.*;
 import jakarta.servlet.jsp.*;
@@ -36,22 +36,22 @@ public class WebViewService
 
   public static String getWikiUpdatesRssTitle(Wiki wiki, Locale locale)
   {
-    return StringEscapeUtils.escapeXml(Message.format("page.observer.wiki.title", locale, wiki.getLabel()));
+    return StringEscapeUtils.escapeXml10(Message.format("page.observer.wiki.title", locale, wiki.getLabel()));
   }
 
   public static String getWikiUpdatesRssDescription(Wiki wiki, Locale locale)
   {
-    return StringEscapeUtils.escapeXml(Message.format("page.observer.wiki.description", locale, wiki.getLabel()));
+    return StringEscapeUtils.escapeXml10(Message.format("page.observer.wiki.description", locale, wiki.getLabel()));
   }
 
   public static String getPageUpdatesRssTitle(Page page, Locale locale)
   {
-    return StringEscapeUtils.escapeXml(Message.format("page.observer.page.title", locale, page.getTitle()));
+    return StringEscapeUtils.escapeXml10(Message.format("page.observer.page.title", locale, page.getTitle()));
   }
 
   public static String getPageUpdatesRssDescription(Page page, Locale locale)
   {
-    return StringEscapeUtils.escapeXml(Message.format("page.observer.page.description", locale, page.getTitle()));
+    return StringEscapeUtils.escapeXml10(Message.format("page.observer.page.description", locale, page.getTitle()));
   }
 
   /**
@@ -160,10 +160,10 @@ public class WebViewService
       // no wiki, a common page: the page title stands in for the wiki label
       if (page.isHomepage() && wiki != null)
       {
-        return StringEscapeUtils.escapeHtml(wiki.getLabel());
+        return StringEscapeUtils.escapeHtml4(wiki.getLabel());
       }
 
-      return StringEscapeUtils.escapeHtml(page.getTitle());
+      return StringEscapeUtils.escapeHtml4(page.getTitle());
     }
 
     String pageTitle = (String) context.findAttribute(Controller.ATTRIBUTE_PAGE_TITLE);
@@ -233,7 +233,7 @@ public class WebViewService
 
         label = Message.get(label, locale);
         label = JspUtil.parseEl(pageContext, label);
-        label = StringEscapeUtils.escapeHtml(label);
+        label = StringEscapeUtils.escapeHtml4(label);
 
         if (url != null)
         {
@@ -267,7 +267,7 @@ public class WebViewService
 
       if (page != null)
       {
-        result.append("  <li class=\"last\">").append(StringEscapeUtils.escapeHtml(page.getTitle())).append("</li>\n");
+        result.append("  <li class=\"last\">").append(StringEscapeUtils.escapeHtml4(page.getTitle())).append("</li>\n");
       }
     }
 
@@ -394,11 +394,11 @@ public class WebViewService
   {
     if (level == 1)
     {
-      return StringEscapeUtils.escapeXml(Message.format("page.observer." + level + "." + archive.getAction(), locale, archive.getUserLabel()));
+      return StringEscapeUtils.escapeXml10(Message.format("page.observer." + level + "." + archive.getAction(), locale, archive.getUserLabel()));
     }
     else
     {
-      return StringEscapeUtils.escapeXml(Message.format("page.observer." + level + "." + archive.getAction(), locale, archive.getTitle(), archive.getUserLabel()));
+      return StringEscapeUtils.escapeXml10(Message.format("page.observer." + level + "." + archive.getAction(), locale, archive.getTitle(), archive.getUserLabel()));
     }
   }
 

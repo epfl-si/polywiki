@@ -26,7 +26,7 @@ import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.Message;
 import ch.epfl.kis.polywiki.validator.Validator;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -572,7 +572,7 @@ public abstract class Controller {
   }
 
   protected final String escapeHtml(String subject) {
-    return StringEscapeUtils.escapeHtml(subject);
+    return StringEscapeUtils.escapeHtml4(subject);
   }
 
   protected final String getReferer() {

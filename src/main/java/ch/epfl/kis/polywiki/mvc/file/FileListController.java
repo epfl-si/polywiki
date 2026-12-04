@@ -11,7 +11,7 @@ import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
-import org.apache.commons.lang.*;
+import org.apache.commons.lang3.*;
 import org.slf4j.*;
 
 import java.io.*;
@@ -106,7 +106,7 @@ public class FileListController extends PrivateNoTokenController
 
           uploaded = _fileService.getProxyUrl(wiki, uploaded);
 
-          setAttributeUnescaped("uploaded", StringEscapeUtils.escapeJavaScript(uploaded));
+          setAttributeUnescaped("uploaded", StringEscapeUtils.escapeEcmaScript(uploaded));
         }
 
         setTemplate("basic");

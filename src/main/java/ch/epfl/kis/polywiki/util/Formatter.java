@@ -10,7 +10,7 @@ import ch.epfl.kis.polywiki.model.file.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
-import org.apache.commons.lang.*;
+import org.apache.commons.lang3.*;
 import org.jsoup.*;
 import org.jsoup.nodes.*;
 
@@ -95,7 +95,7 @@ public class Formatter
    */
   public static String formatPageDateEscaped(PageContext context, String attribute)
   {
-    return StringEscapeUtils.escapeXml(formatPageDate(context, attribute));
+    return StringEscapeUtils.escapeXml10(formatPageDate(context, attribute));
   }
 
   /**

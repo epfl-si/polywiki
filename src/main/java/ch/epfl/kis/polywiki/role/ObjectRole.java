@@ -6,7 +6,7 @@ package ch.epfl.kis.polywiki.role;
 
 import java.security.Principal;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 
 import ch.epfl.kis.polywiki.model.BusinessObject;
 
@@ -71,7 +71,7 @@ public class ObjectRole extends BusinessObject {
   }
 
   public String getPrincipalLabelEncoded() {
-    return StringEscapeUtils.escapeHtml((String) this._principalLabel);
+    return StringEscapeUtils.escapeHtml4((String) this._principalLabel);
   }
 
   public void setPrincipalLabel(String principalLabel) {

@@ -3,7 +3,7 @@
 <%@ page import="ch.epfl.kis.polywiki.model.*"%>
 <%@ page import="ch.epfl.kis.polywiki.service.*"%>
 <%@ page import="ch.epfl.kis.polywiki.util.*"%>
-<%@ page import="org.apache.commons.lang.*"%>
+<%@ page import="org.apache.commons.lang3.*"%>
 <%@ page import="java.util.*" %>
 <%@ taglib uri="/tags/c" prefix="c" %>
 <%

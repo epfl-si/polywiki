@@ -107,8 +107,6 @@ dependencies {
     implementation 'xerces:xercesImpl:2.12.2'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
-    // http://mvnrepository.com/artifact/commons-lang/commons-lang
-    implementation 'commons-lang:commons-lang:2.6'
     // http://mvnrepository.com/artifact/commons-fileupload/commons-fileupload
     // Built by the transformCommonsFileupload task: upstream 1.6.0 bytecode-
     // transformed javax.servlet -> jakarta.servlet for Tomcat 10, with the 1.x
@@ -175,8 +173,7 @@ dependencies {
     implementation 'org.hibernate.validator:hibernate-validator:8.0.6.Final'
     // https://mvnrepository.com/artifact/org.glassfish.expressly/expressly
     implementation 'org.glassfish.expressly:expressly:5.0.0'
-    // HTML escaping in ch.epfl.kis.polywiki.util.Params and text helpers for
-    // the controller base.
+    // String escaping (StringEscapeUtils) across the webapp.
     // https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
     implementation 'org.apache.commons:commons-lang3:3.22.0'
 }

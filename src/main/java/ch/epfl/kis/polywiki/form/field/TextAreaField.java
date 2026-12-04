@@ -9,7 +9,7 @@ import ch.epfl.kis.polywiki.util.Check;
 
 import java.io.IOException;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 
 /**
  * A multi-line text input with mobile-specific rendering.
@@ -53,7 +53,7 @@ public class TextAreaField
     printCss();
     _out.write(">");
     if (value != null) {
-      _out.write(StringEscapeUtils.escapeHtml((String)value));
+      _out.write(StringEscapeUtils.escapeHtml4((String)value));
     }
     _out.write("</textarea>");
     printEnd();
@@ -72,7 +72,7 @@ public class TextAreaField
     printPrefix();
     _out.write("<textarea id=\"" + getId() + "\" name=\"" + getName() + "\" cols=\"" + _cols + "\" rows=\"" + _rows + "\">");
     if (value != null) {
-      _out.write(StringEscapeUtils.escapeHtml((String)value));
+      _out.write(StringEscapeUtils.escapeHtml4((String)value));
     }
     _out.write("</textarea>");
     printEnd();

@@ -7,7 +7,6 @@ package ch.epfl.kis.polywiki.service;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
-import org.apache.commons.lang.*;
 
 import java.util.*;
 
@@ -113,9 +112,10 @@ public class SearchService
     while (tokenizer.hasMoreTokens())
     {
       // for now we use +
+      // the quotes are doubled: the token goes into a single-quoted SQL literal
       result.append('+');
       result.append("\"");
-      result.append(StringEscapeUtils.escapeSql(tokenizer.nextToken()));
+      result.append(tokenizer.nextToken().replace("'", "''"));
       result.append("\"");
 
       if (tokenizer.hasMoreTokens())
