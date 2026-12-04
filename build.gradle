@@ -74,40 +74,6 @@ tasks.register('transformCommonsFileupload', JavaExec) {
     args configurations.commonsFileuploadUpstream.singleFile, commonsFileuploadJakartaJar
 }
 
-// ---------------------------------------------------------------------------
-// net.sf.ehcache:ehcache 2.10.9.2 is the "uber" distribution: besides the
-// net.sf.ehcache classes the app uses, it embeds a complete REST-management
-// tier (jersey + jetty 9.4.39 + jackson 2.11.1) under
-// rest-management-private-classpath/, with every class renamed to a
-// "<name>.class_terracotta" blob so that only ehcache's own management
-// classloader could ever load it. Polywiki never enables the REST tier, but
-// vulnerability scanners (Clair/trivy) fingerprint the embedded classes
-// byte-for-byte and flag ~7 third-party CVEs that are unreachable dead weight.
-// The stripEhcacheRest task repacks the upstream jar without that tier; the
-// war uses the stripped jar (runtime-identical, ~5 MB lighter).
-configurations {
-    ehcacheUpstream {
-        transitive = false
-    }
-}
-
-dependencies {
-    ehcacheUpstream 'net.sf.ehcache:ehcache:2.10.9.2'
-}
-
-def ehcacheStrippedJar = new File(buildDir, 'generated/ehcache-2.10.9.2-stripped.jar')
-
-tasks.register('stripEhcacheRest', Jar) {
-    group = 'build'
-    description = 'Repack ehcache 2.10.9.2 without the unused Terracotta REST-management tier (inert jetty/jackson blobs flagged by scanners).'
-    inputs.files configurations.ehcacheUpstream
-    outputs.file ehcacheStrippedJar
-    from { zipTree(configurations.ehcacheUpstream.singleFile) }
-    exclude 'rest-management-private-classpath/**'
-    destinationDirectory = layout.buildDirectory.dir('generated')
-    archiveFileName = 'ehcache-2.10.9.2-stripped.jar'
-}
-
 dependencies {
 
     // libs required only for compilation
@@ -152,12 +118,6 @@ dependencies {
     implementation 'commons-codec:commons-codec:1.10'
     // http://mvnrepository.com/artifact/commons-io/commons-io
     implementation 'commons-io:commons-io:2.22.0'
-    // http://mvnrepository.com/artifact/net.sf.ehcache/ehcache
-    // Built by the stripEhcacheRest task: upstream 2.10.9.2 repacked without
-    // the unused Terracotta REST-management tier (inert jetty 9.4.39 /
-    // jackson 2.11.1 blobs under rest-management-private-classpath/ that
-    // vulnerability scanners flag). See the block above.
-    implementation files(ehcacheStrippedJar) { builtBy 'stripEhcacheRest' }
     // http://mvnrepository.com/artifact/org.jsoup/jsoup
     // 1.23.2: fixes GHSA-m72m-mhq2-9p6c / CVE-2021-37714 (DoS via crafted
     // HTML) and CVE-2026-75140; the webapp only uses Jsoup.parse()/text(), a

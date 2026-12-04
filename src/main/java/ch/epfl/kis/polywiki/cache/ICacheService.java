@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.cache;
 
 /**
- * The cache contract: implemented by {@link ch.epfl.kis.polywiki.cache.impl.ehcache.EhCacheService}
+ * The cache contract: implemented by {@link ch.epfl.kis.polywiki.cache.impl.SimpleCacheService}
 and resolved by the Factory from the "polywiki.factory.cache" property.
  */
 public interface ICacheService {

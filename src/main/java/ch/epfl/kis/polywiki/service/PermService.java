@@ -17,7 +17,7 @@ import ch.epfl.kis.polywiki.model.Perm;
 import ch.epfl.kis.polywiki.system.Factory;
 
 /**
- * The perm flags of users, cached per user in ehcache.
+ * The perm flags of users, cached per user in the app-level cache.
  */
 @ServiceMeta(objectType = "perm", objectClass = Perm.class)
 public class PermService {
