@@ -7,7 +7,6 @@ package ch.epfl.kis.polywiki.service;
 import java.util.ArrayList;
 import java.util.List;
 
-import ch.epfl.kis.polywiki.cache.ICacheService;
 import ch.epfl.kis.polywiki.datastore.IDatastoreService;
 import ch.epfl.kis.polywiki.service.AnnotationService;
 
@@ -21,7 +20,6 @@ rebases onto it without any source change (same-package classes win over wildcar
 public abstract class BusinessObjectService {
 
   protected static final IDatastoreService _datastore = Factory.datastore();
-  protected static final ICacheService _cache = Factory.cache();
   private List<IBusinessObjectServiceListener> _listeners = new ArrayList<IBusinessObjectServiceListener>();
 
   public void addListener(IBusinessObjectServiceListener listener) {
