@@ -636,12 +636,10 @@ public class HttpUtil {
       for (Cookie cookie : cookies) {
         result.append("name = ").append(cookie.getName()).append(", ");
         result.append("value = ").append(cookie.getValue()).append(", ");
-        result.append("comment = ").append(cookie.getComment()).append(", ");
         result.append("domain = ").append(cookie.getDomain()).append(", ");
         result.append("maxAge = ").append(cookie.getMaxAge()).append(", ");
         result.append("path = ").append(cookie.getPath()).append(", ");
-        result.append("secure = ").append(cookie.getSecure()).append(", ");
-        result.append("version = ").append(cookie.getVersion()).append("\n");
+        result.append("secure = ").append(cookie.getSecure()).append("\n");
       }
     }
     result.append("==========================================\n");

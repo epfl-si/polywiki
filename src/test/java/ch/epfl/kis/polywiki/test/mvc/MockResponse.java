@@ -52,6 +52,10 @@ public class MockResponse implements HttpServletResponse {
   }
 
   @Override
+  public void sendRedirect(String location, int status, boolean clearBuffer) throws IOException {
+  }
+
+  @Override
   public void setDateHeader(String name, long date) {
   }
 

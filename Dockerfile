@@ -17,8 +17,10 @@ WORKDIR ${PROJ}
 RUN gradle war
 
 
-# Serve the exploded WAR with Tomcat 10 (jakarta.* namespace).
-FROM tomcat:10-jre17
+# Serve the exploded WAR with Tomcat 11 (jakarta.* namespace), pinned exactly
+# so upgrades are deliberate (the floating tomcat:10 tag had us riding whatever
+# 10.1.x Docker Hub served at build time).
+FROM tomcat:11.0.29-jre17-temurin
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 ARG TCDIR=/usr/local/tomcat
