@@ -5,7 +5,6 @@
 package ch.epfl.kis.polywiki.datastore.impl.hibernate;
 
 import java.io.Serializable;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -18,7 +17,6 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
-import org.joda.time.DateTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -362,85 +360,6 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       Session session = this.getSession();
       transaction = this.getTransaction(session);
       Query query = sort != null ? session.createQuery("FROM " + klass.getName() + " ORDER BY " + sort) : session.createQuery("FROM " + klass.getName());
-      query.setFirstResult(offset);
-      query.setMaxResults(limit);
-      List result = query.getResultList();
-      this.commit(transaction);
-      return result;
-    }
-    catch (Throwable e) {
-      this.handleError(e, transaction);
-      throw new RuntimeException(e);
-    }
-  }
-
-  @Override
-  public <T> List<T> byDate(Class<? extends T> klass, String attribute, Date value, String sort, int offset, int limit) {
-    Transaction transaction = null;
-    try {
-      sort = HibernateDatastoreService.getCleanSort(sort);
-      DateTime startDate = new DateTime(value).toLocalDate().toDateTimeAtStartOfDay();
-      DateTime endDate = new DateTime(startDate).plusDays(1);
-      Session session = this.getSession();
-      transaction = this.getTransaction(session);
-      StringBuilder queryBuilder = new StringBuilder();
-      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" >= ?1 ").append(" AND ").append(attribute).append(" < ?2");
-      if (sort != null) {
-        queryBuilder.append(" ORDER BY ").append(sort);
-      }
-      Query query = session.createQuery(queryBuilder.toString());
-      query.setParameter(1, startDate.toDate());
-      query.setParameter(2, endDate.toDate());
-      query.setFirstResult(offset);
-      query.setMaxResults(limit);
-      List result = query.getResultList();
-      this.commit(transaction);
-      return result;
-    }
-    catch (Throwable e) {
-      this.handleError(e, transaction);
-      throw new RuntimeException(e);
-    }
-  }
-
-  @Override
-  public long countByDate(Class klass, String attribute, Date value) {
-    Transaction transaction = null;
-    try {
-      DateTime startDate = new DateTime(value).toLocalDate().toDateTimeAtStartOfDay();
-      DateTime endDate = new DateTime(startDate).plusDays(1);
-      Session session = this.getSession();
-      transaction = this.getTransaction(session);
-      StringBuilder queryBuilder = new StringBuilder();
-      queryBuilder.append("SELECT COUNT(*) FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" >= ?1 ").append(" AND ").append(attribute).append(" < ?2");
-      Query query = session.createQuery(queryBuilder.toString());
-      query.setParameter(1, startDate.toDate());
-      query.setParameter(2, endDate.toDate());
-      Long result = (Long) query.uniqueResult();
-      this.commit(transaction);
-      return result;
-    }
-    catch (Throwable e) {
-      this.handleError(e, transaction);
-      throw new RuntimeException(e);
-    }
-  }
-
-  @Override
-  public <T> List<T> beforeDate(Class<? extends T> klass, String attribute, Date value, String sort, int offset, int limit) {
-    Transaction transaction = null;
-    try {
-      sort = HibernateDatastoreService.getCleanSort(sort);
-      DateTime startDate = new DateTime(value).toLocalDate().toDateTimeAtStartOfDay();
-      Session session = this.getSession();
-      transaction = this.getTransaction(session);
-      StringBuilder queryBuilder = new StringBuilder();
-      queryBuilder.append("FROM ").append(klass.getName()).append(" WHERE ").append(attribute).append(" < ?1");
-      if (sort != null) {
-        queryBuilder.append(" ORDER BY ").append(sort);
-      }
-      Query query = session.createQuery(queryBuilder.toString());
-      query.setParameter(1, startDate.toDate());
       query.setFirstResult(offset);
       query.setMaxResults(limit);
       List result = query.getResultList();

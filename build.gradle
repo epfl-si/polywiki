@@ -127,8 +127,6 @@ dependencies {
     implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.0'
     // http://mvnrepository.com/artifact/org.glassfish.web/jakarta.servlet.jsp.jstl
     implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.0'
-    // http://mvnrepository.com/artifact/joda-time/joda-time
-    implementation 'joda-time:joda-time:2.9.7'
     // http://mvnrepository.com/artifact/net.coobird/thumbnailator
     // compile 'net.coobird:thumbnailator:0.4.8'
     // https://mvnrepository.com/artifact/com.mysql/mysql-connector-j/

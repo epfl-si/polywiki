@@ -4,7 +4,6 @@
 
 package ch.epfl.kis.polywiki.datastore;
 
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -38,10 +37,6 @@ public interface IDatastoreService {
 
   <T> List<T> all(Class<? extends T> klass, String sort, int offset, int limit);
 
-  <T> List<T> byDate(Class<? extends T> klass, String attribute, Date date, String sort, int offset, int limit);
-
-  <T> List<T> beforeDate(Class<? extends T> klass, String attribute, Date date, String sort, int offset, int limit);
-
   <T> List<T> byAttribute(Class<? extends T> klass, String attribute, Object value);
 
   <T> List<T> byAttributeOr(Class<? extends T> klass, String attribute, Object[] values, String sort, int offset, int limit);
@@ -61,8 +56,6 @@ public interface IDatastoreService {
   String firstByAttributeCacheKey(Class klass, String attribute, Object value);
 
   long countByAttribute(Class klass, String attribute, Object value);
-
-  long countByDate(Class klass, String attribute, Date date);
 
   long countByAttributeCache(Class klass, String attribute, Object value, int cacheSeconds);
 
