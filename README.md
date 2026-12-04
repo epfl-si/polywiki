@@ -4,8 +4,8 @@ More and possibly more updated infos in the doc directory.
 
 ## Installation
 
-- For the production environment, see : [install/prod/README.md](install/prod/README.md)
-- For the workstation environment, see : [install/workstation/README.md](install/workstation/README.md)
+- For the workstation environment, see: [install/workstation/README.md](install/workstation/README.md)
+- For the production environment, see: https://github.com/epfl-si/wiki.ops
 
 ## Development
 
@@ -44,18 +44,4 @@ The app log file is located at:
 
 ~~~
 cat /srv/tomcat/wiki/logs/polywiki.log
-~~~
-
-## Deploying the app in production
-
-Use the fab command :
-~~~
-cd /opt/projects/polywiki
-fab prod deploy:version=$version
-~~~
-
-Where $version is the current date in ISO format, e.g.
-
-~~~
-fab prod deploy:version=2018-09-03
 ~~~
