@@ -157,7 +157,8 @@ public class WebViewService
 
     if (page != null)
     {
-      if (page.isHomepage())
+      // no wiki, a common page: the page title stands in for the wiki label
+      if (page.isHomepage() && wiki != null)
       {
         return StringEscapeUtils.escapeHtml(wiki.getLabel());
       }
