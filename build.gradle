@@ -26,54 +26,6 @@ configurations.all {
     }
 }
 
-// ---------------------------------------------------------------------------
-// commons-fileupload needs a jakarta build that Apache does not publish: the
-// 1.x line only speaks the legacy javax.servlet API, while this webapp runs on
-// Tomcat 10 (jakarta.*). Moving to commons-fileupload2 is not an option
-// either: the polywiki upload code is written against the 1.x API. The
-// upstream 1.6.0 jar (fixes
-// GHSA-7x9j-7223-rg5m / CVE-2016-1000031) is therefore fetched from
-// Maven Central and bytecode-transformed javax->jakarta at build time with the
-// Eclipse Transformer (https://github.com/eclipse-transformer/transformer).
-// The transformed jar is generated in build/generated/, so no jar needs to be
-// hosted in the source tree. Run `gradle transformCommonsFileupload` (or any
-// gradle build) once before building in an IDE that does not delegate to
-// Gradle.
-configurations {
-    commonsFileuploadUpstream {
-        // only the commons-fileupload jar itself; its transitive commons-io is
-        // already provided by this webapp and is not needed for the transform
-        transitive = false
-    }
-    jakartaTransformer
-}
-
-dependencies {
-    commonsFileuploadUpstream 'commons-fileupload:commons-fileupload:1.6.0'
-    // exact runtime set of org.eclipse.transformer.cli-1.0.0-distribution.jar
-    jakartaTransformer 'org.eclipse.transformer:org.eclipse.transformer.cli:1.0.0'
-    jakartaTransformer 'org.eclipse.transformer:org.eclipse.transformer:1.0.0'
-    jakartaTransformer 'org.eclipse.transformer:org.eclipse.transformer.jakarta:1.0.0'
-    jakartaTransformer 'biz.aQute.bnd:biz.aQute.bnd.transform:7.0.0'
-    jakartaTransformer 'commons-cli:commons-cli:1.9.0'
-    jakartaTransformer 'org.slf4j:slf4j-api:1.7.36'
-    jakartaTransformer 'org.slf4j:slf4j-simple:1.7.36'
-}
-
-def commonsFileuploadJakartaJar = new File(buildDir, 'generated/commons-fileupload-1.6.0-jakarta.jar')
-
-tasks.register('transformCommonsFileupload', JavaExec) {
-    group = 'build'
-    description = 'Bytecode-transform commons-fileupload 1.6.0 from javax.servlet to jakarta.servlet (Tomcat 10).'
-    inputs.files configurations.commonsFileuploadUpstream
-    outputs.file commonsFileuploadJakartaJar
-    classpath = configurations.jakartaTransformer
-    mainClass = 'org.eclipse.transformer.cli.JakartaTransformerCLI'
-    // the transformer refuses to overwrite an existing output file
-    doFirst { delete commonsFileuploadJakartaJar }
-    args configurations.commonsFileuploadUpstream.singleFile, commonsFileuploadJakartaJar
-}
-
 dependencies {
 
     // libs required only for compilation
@@ -107,14 +59,11 @@ dependencies {
     implementation 'xerces:xercesImpl:2.12.2'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
-    // http://mvnrepository.com/artifact/commons-fileupload/commons-fileupload
-    // Built by the transformCommonsFileupload task: upstream 1.6.0 bytecode-
-    // transformed javax.servlet -> jakarta.servlet for Tomcat 10, with the 1.x
-    // API kept intact for the polywiki upload code
-    // (fixes GHSA-7x9j-7223-rg5m / CVE-2016-1000031). No vendored jar in libs/.
-    implementation files(commonsFileuploadJakartaJar) { builtBy 'transformCommonsFileupload' }
     // http://mvnrepository.com/artifact/commons-codec/commons-codec
-    implementation 'commons-codec:commons-codec:1.10'
+    // No direct source consumer: declared to force the 1.2 that the
+    // antisamy -> commons-httpclient:3.1 subtree pulls up to a maintained
+    // release.
+    implementation 'commons-codec:commons-codec:1.23.0'
     // http://mvnrepository.com/artifact/commons-io/commons-io
     implementation 'commons-io:commons-io:2.22.0'
     // http://mvnrepository.com/artifact/org.jsoup/jsoup

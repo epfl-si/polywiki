@@ -75,6 +75,10 @@
             <param-value>ch.epfl.kis.polywiki.system.MvcConfig</param-value>
         </init-param>
         <load-on-startup>1</load-on-startup>
+        <!-- Container-native multipart parsing, on demand, for the servlet Part
+             API (file uploads). Sizes stay unbounded; add max-file-size /
+             max-request-size if a bound is ever wanted. -->
+        <multipart-config/>
     </servlet>
 
     <servlet-mapping>

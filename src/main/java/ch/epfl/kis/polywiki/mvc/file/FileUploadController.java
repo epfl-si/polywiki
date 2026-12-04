@@ -10,12 +10,13 @@ import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.system.mvc.controller.*;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.*;
-import org.apache.commons.fileupload.*;
-import org.apache.commons.fileupload.disk.*;
-import org.apache.commons.fileupload.servlet.*;
+import jakarta.servlet.http.Part;
 import org.apache.commons.io.*;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,42 +30,29 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class FileUploadController extends PrivateNoTokenController
 {
   private static final IFileService _fileService = Factory.get("fileService.class");
-  private static final DiskFileItemFactory _factory = new DiskFileItemFactory();
-  private static final ServletFileUpload _fileUpload = new ServletFileUpload();
 
   @Override
   public String securityCheck(Object object) throws Exception
   {
-    Map<String, FileItem> params = (Map<String, FileItem>) getAttribute("params");
+    Map<String, Part> params = (Map<String, Part>) getAttribute("params");
 
-    String idString = params.get("id").getString();
+    String idString = fieldValue(params.get("id"));
 
     long id = NumberUtil.parseLong(idString, 0);
 
     return SecurityService.controllerCanEditWiki(this, id);
   }
 
-  static
-  {
-    _factory.setRepository(new File(Constants.SYSTEM_TEMP_PATH));
-
-    _fileUpload.setFileItemFactory(_factory);
-  }
-
   @Override
   public String beforeExecute() throws Exception
   {
-    // parse the request
-    List params = _fileUpload.parseRequest(_request);
+    // the container parses the multipart request on first access
+    // (multipart-config on the dispatcher servlet in web.xml)
+    Map<String, Part> paramsMap = new HashMap<String, Part>();
 
-    // put them in a Map for easier access
-    Map<String, FileItem> paramsMap = new HashMap<String, FileItem>();
-
-    for (Object item : params)
+    for (Part part : _request.getParts())
     {
-      FileItem fileItem = (FileItem) item;
-
-      paramsMap.put(fileItem.getFieldName(), fileItem);
+      paramsMap.put(part.getName(), part);
     }
 
     setAttribute("params", paramsMap);
@@ -77,15 +65,18 @@ public class FileUploadController extends PrivateNoTokenController
   {
     Wiki wiki = (Wiki) getAttribute("wiki");
 
-    Map<String, FileItem> params = (Map<String, FileItem>) getAttribute("params");
+    Map<String, Part> params = (Map<String, Part>) getAttribute("params");
 
     // creates a temp file with the uploaded content
     File tempFile = File.createTempFile("polywiki", null);
 
-    params.get("file").write(tempFile);
+    try (InputStream input = params.get("file").getInputStream())
+    {
+      Files.copy(input, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+    }
 
     // the path where the file will be uploaded
-    String workingPath = params.get("path").getString();
+    String workingPath = fieldValue(params.get("path"));
 
     if (Check.isEmpty(workingPath))
     {
@@ -95,11 +86,8 @@ public class FileUploadController extends PrivateNoTokenController
     // sanitize
     workingPath = _fileService.cleanPath(workingPath);
 
-    // file name
-    String fileName = params.get("file").getName();
-
-    // some clients include the path with the file names, so must must remove it
-    fileName = FilenameUtils.getName(fileName);
+    // file name: the container already strips the client path
+    String fileName = params.get("file").getSubmittedFileName();
 
     // clean
     fileName = _fileService.cleanFileName(fileName);
@@ -124,7 +112,7 @@ public class FileUploadController extends PrivateNoTokenController
 
     if (params.get("mode") != null)
     {
-      mode = params.get("mode").getString();
+      mode = fieldValue(params.get("mode"));
     }
 
     // escape
@@ -133,5 +121,11 @@ public class FileUploadController extends PrivateNoTokenController
     tempFile.delete();
 
     return redirect("/private/file/list.go?id=" + wiki.getId() + "&path=" + workingPath + "&mode=" + mode + "&uploaded=" + newPath);
+  }
+
+  // a form field carries its value as the part body
+  private static String fieldValue(Part part) throws IOException
+  {
+    return (part == null) ? null : new String(part.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
   }
 }
