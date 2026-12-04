@@ -86,7 +86,7 @@ dependencies {
     /////////////////////////////////////
 
     // http://mvnrepository.com/artifact/junit/junit
-    testImplementation 'junit:junit:4.11'
+    testImplementation 'junit:junit:4.13.2'
 
     testImplementation 'jakarta.servlet.jsp:jakarta.servlet.jsp-api:4.0.0'
     testImplementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
