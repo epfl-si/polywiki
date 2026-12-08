@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.core.ldap;
 
-import com.novell.ldap.*;
+import com.unboundid.ldap.sdk.*;
 
 import java.util.*;
 
@@ -13,12 +13,13 @@ import java.util.*;
  */
 public class LdapConnector
 {
-  public static final int SCOPE_BASE = LDAPConnection.SCOPE_BASE;
-  public static final int SCOPE_ONE = LDAPConnection.SCOPE_ONE;
-  public static final int SCOPE_SUB = LDAPConnection.SCOPE_SUB;
+  public static final int SCOPE_BASE = SearchScope.BASE_INT_VALUE;
+  public static final int SCOPE_ONE = SearchScope.ONE_INT_VALUE;
+  public static final int SCOPE_SUB = SearchScope.SUB_INT_VALUE;
 
-  private static int _ldapPort = LDAPConnection.DEFAULT_PORT;
-  private static int _ldapVersion = LDAPConnection.LDAP_V3;
+  private static int _ldapPort = 389;
+  // kept for caller compatibility: the SDK speaks LDAPv3 only
+  private static int _ldapVersion = 3;
   private static String _ldapHost;
   private static String _username;
   private static String _password;
@@ -72,22 +73,36 @@ public class LdapConnector
   {
     LDAPConnection connection = new LDAPConnection();
 
-    connection.connect(_ldapHost, _ldapPort);
-    connection.bind(_ldapVersion, _username, _password);
+    try
+    {
+      connection.connect(_ldapHost, _ldapPort);
 
-    return connection;
+      // empty credentials mean anonymous access
+      if (_username != null && !_username.isEmpty())
+      {
+        connection.bind(_username, _password);
+      }
+
+      return connection;
+    }
+    catch (LDAPException e)
+    {
+      connection.close();
+
+      throw e;
+    }
   }
 
   /**
-   * Find an LDAPEntry given the search filter (e.g. "(uid=foo)").
+   * Find an LDAP entry given the search filter (e.g. "(uid=foo)").
    *
-   * @param scope the scope of the search, use LDAPConnection.SCOPE_*.
+   * @param scope the scope of the search, use LdapConnector.SCOPE_*.
    * @param searchFilter the search filter (e.g. "(uid=foo)").
    * @param attributes the attributes to retrieve, null to retrieve them all.
-   * @return the LDAPEntry corresponding to the search filter.
+   * @return the LDAP entry corresponding to the search filter.
    * @throws LDAPException on ldap error.
    */
-  public LDAPEntry findFirstBySearchFilter(int scope, String searchFilter, String[] attributes) throws LDAPException
+  public SearchResultEntry findFirstBySearchFilter(int scope, String searchFilter, String[] attributes) throws LDAPException
   {
     LDAPConnection connection = null;
 
@@ -98,16 +113,15 @@ public class LdapConnector
       // we search in various ldap trees, the most probale first
       for (String organization : _organizations)
       {
-        LDAPSearchResults searchResults =
+        List<SearchResultEntry> results =
             connection.search(organization,
-                scope,
+                SearchScope.valueOf(scope),
                 searchFilter,
-                attributes,
-                false);
+                attributes).getSearchEntries();
 
-        if (searchResults.hasMore())
+        if (!results.isEmpty())
         {
-          return searchResults.next();
+          return results.get(0);
         }
       }
     }
@@ -116,7 +130,7 @@ public class LdapConnector
       // disconnect with the server
       if (connection != null)
       {
-        connection.disconnect();
+        connection.close();
       }
     }
 
@@ -124,14 +138,14 @@ public class LdapConnector
   }
 
   /**
-   * Returns the LDAPEntry having the given dn.
+   * Returns the LDAP entry having the given dn.
    *
-   * @param dn the LDAPEntry dn.
+   * @param dn the LDAP entry dn.
    * @param attributes the attributes to retrieve, null to retrieve them all.
-   * @return the LDAPEntry having the given dn.
+   * @return the LDAP entry having the given dn.
    * @throws LDAPException on ldap error.
    */
-  public LDAPEntry findByDn(String dn, String[] attributes) throws LDAPException
+  public SearchResultEntry findByDn(String dn, String[] attributes) throws LDAPException
   {
     LDAPConnection connection = null;
 
@@ -139,14 +153,14 @@ public class LdapConnector
     {
       connection = getConnection();
 
-      return connection.read(dn, attributes);
+      return connection.getEntry(dn, attributes);
     }
     finally
     {
       // disconnect with the server
       if (connection != null)
       {
-        connection.disconnect();
+        connection.close();
       }
     }
   }
@@ -155,13 +169,13 @@ public class LdapConnector
    * Finds the ldap entries using the given parameters.
    *
    * @param searchBase the search base, e.g. "o=epfl,c=ch".
-   * @param scope the scope of the search, use LDAPConnection.SCOPE_*.
+   * @param scope the scope of the search, use LdapConnector.SCOPE_*.
    * @param searchFilter the search filter (e.g. "(uid=foo)").
    * @param attributes the attributes to retrieve, null to retrieve them all.
    * @return the ldap entries using the given parameters.
    * @throws LDAPException on ldap error.
    */
-  public Collection<LDAPEntry> find(String searchBase, int scope, String searchFilter, String[] attributes) throws LDAPException
+  public Collection<SearchResultEntry> find(String searchBase, int scope, String searchFilter, String[] attributes) throws LDAPException
   {
     LDAPConnection connection = null;
 
@@ -169,43 +183,32 @@ public class LdapConnector
     {
       connection = getConnection();
 
-      Collection<LDAPEntry> results = new ArrayList<LDAPEntry>();
-
-      LDAPSearchResults searchResults =
-          connection.search(searchBase,
-              scope,
-              searchFilter,
-              attributes,
-              false);
-
-      while (searchResults.hasMore())
-      {
-        results.add(searchResults.next());
-      }
-
-      return results;
+      return connection.search(searchBase,
+          SearchScope.valueOf(scope),
+          searchFilter,
+          attributes).getSearchEntries();
     }
     finally
     {
       // disconnect with the server
       if (connection != null)
       {
-        connection.disconnect();
+        connection.close();
       }
     }
   }
 
   /**
-   * Find an LDAPEntry given scope and the search filter (e.g. "(uid=foo)").
+   * Find an LDAP entry given scope and the search filter (e.g. "(uid=foo)").
    *
-   * @param scope the scope of the search, use LDAPConnection.SCOPE_*.
+   * @param scope the scope of the search, use LdapConnector.SCOPE_*.
    * @param searchFilter the search filter (e.g. "(uid=foo)").
    * @param attributes the attributes to retrieve, null to retrieve them all.
    * @param searchBase the search base, e.g. "o=epfl,c=ch".
-   * @return the LDAPEntry corresponding to the search filter.
+   * @return the LDAP entry corresponding to the search filter.
    * @throws LDAPException on ldap error.
    */
-  public LDAPEntry findFirstBySearchFilter(int scope, String searchFilter, String[] attributes, String searchBase) throws LDAPException
+  public SearchResultEntry findFirstBySearchFilter(int scope, String searchFilter, String[] attributes, String searchBase) throws LDAPException
   {
     LDAPConnection connection = null;
 
@@ -213,16 +216,15 @@ public class LdapConnector
     {
       connection = getConnection();
 
-      LDAPSearchResults searchResults =
+      List<SearchResultEntry> results =
           connection.search(searchBase,
-              scope,
+              SearchScope.valueOf(scope),
               searchFilter,
-              attributes,
-              false);
+              attributes).getSearchEntries();
 
-      if (searchResults.hasMore())
+      if (!results.isEmpty())
       {
-        return searchResults.next();
+        return results.get(0);
       }
 
       return null;
@@ -232,22 +234,22 @@ public class LdapConnector
       // disconnect with the server
       if (connection != null)
       {
-        connection.disconnect();
+        connection.close();
       }
     }
   }
 
   /**
-   * Find an LDAPEntry given the scope and the search filter (e.g. "(uid=foo)").
+   * Find an LDAP entry given scope and the search filter (e.g. "(uid=foo)").
    *
-   * @param scope the scope of the search, use LDAPConnection.SCOPE_*.
+   * @param scope the scope of the search, use LdapConnector.SCOPE_*.
    * @param searchFilter the search filter (e.g. "(uid=foo)").
    * @param attributes the attributes to retrieve, null to retrieve them all.
    * @param searchBase the search base, e.g. "o=epfl,c=ch".
-   * @return the LDAPEntry corresponding to the search filter.
+   * @return the ldap entries matching the given parameters.
    * @throws LDAPException on ldap error.
    */
-  public Collection<LDAPEntry> bySearchFilter(int scope, String searchFilter, String[] attributes, String searchBase) throws LDAPException
+  public Collection<SearchResultEntry> bySearchFilter(int scope, String searchFilter, String[] attributes, String searchBase) throws LDAPException
   {
     LDAPConnection connection = null;
 
@@ -255,43 +257,32 @@ public class LdapConnector
     {
       connection = getConnection();
 
-      Collection<LDAPEntry> results = new ArrayList<LDAPEntry>();
-
-      LDAPSearchResults searchResults =
-          connection.search(searchBase,
-              scope,
-              searchFilter,
-              attributes,
-              false);
-
-
-      while (searchResults.hasMore())
-      {
-        results.add(searchResults.next());
-      }
-
-      return results;
+      return connection.search(searchBase,
+          SearchScope.valueOf(scope),
+          searchFilter,
+          attributes).getSearchEntries();
     }
     finally
     {
       // disconnect with the server
       if (connection != null)
       {
-        connection.disconnect();
+        connection.close();
       }
     }
   }
 
   /**
-   * Find an LDAPEntry given scope and the search filter (e.g. "(uid=foo)").
+   * Find an LDAP entry given scope and the search filter (e.g. "(uid=foo)").
    *
-   * @param scope the scope of the search, use LDAPConnection.SCOPE_*.
+   * @param scope the scope of the search, use LdapConnector.SCOPE_*.
    * @param searchFilter the search filter (e.g. "(uid=foo)").
    * @param attributes the attributes to retrieve, null to retrieve them all.
-   * @return the LDAPEntry corresponding to the search filter.
+   * @return the ldap entries matching the given parameters across all
+   * organizations.
    * @throws LDAPException on ldap error.
    */
-  public Collection findBySearchFilter(int scope, String searchFilter, String[] attributes) throws LDAPException
+  public Collection<SearchResultEntry> findBySearchFilter(int scope, String searchFilter, String[] attributes) throws LDAPException
   {
     LDAPConnection connection = null;
 
@@ -299,22 +290,15 @@ public class LdapConnector
     {
       connection = getConnection();
 
-      Collection results = new ArrayList();
+      Collection<SearchResultEntry> results = new ArrayList<SearchResultEntry>();
 
       // We search importer various ldap trees, the most probale first
       for (String organization : _organizations)
       {
-        LDAPSearchResults searchResults =
-            connection.search(organization,
-                scope,
-                searchFilter,
-                attributes,
-                false);
-
-        while (searchResults.hasMore())
-        {
-          results.add(searchResults.next());
-        }
+        results.addAll(connection.search(organization,
+            SearchScope.valueOf(scope),
+            searchFilter,
+            attributes).getSearchEntries());
       }
 
       return results;
@@ -324,7 +308,7 @@ public class LdapConnector
       // disconnect with the server
       if (connection != null)
       {
-        connection.disconnect();
+        connection.close();
       }
     }
   }

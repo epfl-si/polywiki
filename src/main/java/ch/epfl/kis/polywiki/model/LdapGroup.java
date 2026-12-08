@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.model;
 
-import com.novell.ldap.*;
+import com.unboundid.ldap.sdk.*;
 
 import java.security.*;
 import java.util.*;
@@ -21,7 +21,7 @@ public class LdapGroup extends Group
 
   private String _dn;
 
-  private LDAPEntry _ldapEntry;
+  private SearchResultEntry _ldapEntry;
 
   /**
    * Constructs a new LdapGroup with the given Principal name.
@@ -77,12 +77,12 @@ public class LdapGroup extends Group
     return null;
   }
 
-  public LDAPEntry getLdapEntry()
+  public SearchResultEntry getLdapEntry()
   {
     return _ldapEntry;
   }
 
-  public void setLdapEntry(LDAPEntry ldapEntry)
+  public void setLdapEntry(SearchResultEntry ldapEntry)
   {
     _ldapEntry = ldapEntry;
   }

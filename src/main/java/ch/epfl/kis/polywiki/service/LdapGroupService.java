@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.service;
 import ch.epfl.kis.core.ldap.*;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
-import com.novell.ldap.*;
+import com.unboundid.ldap.sdk.*;
 import org.slf4j.*;
 
 import java.util.*;
@@ -59,7 +59,7 @@ public class LdapGroupService implements IUserService
         return group;
       }
 
-      LDAPEntry entry = _connector.findFirstBySearchFilter(LDAPConnection.SCOPE_SUB, "(uniqueIdentifier=" + uniqueIdentifier + ")", null, "ou=groups,o=epfl,c=ch");
+      SearchResultEntry entry = _connector.findFirstBySearchFilter(LdapConnector.SCOPE_SUB, "(uniqueIdentifier=" + uniqueIdentifier + ")", null, "ou=groups,o=epfl,c=ch");
 
       if (entry == null)
       {
@@ -97,7 +97,7 @@ public class LdapGroupService implements IUserService
         return group;
       }
 
-      LDAPEntry entry = _connector.findFirstBySearchFilter(LDAPConnection.SCOPE_SUB, "(uniqueIdentifier=" + uniqueIdentifier + ")", LdapGroup.ATTRIBUTES, "ou=groups,o=epfl,c=ch");
+      SearchResultEntry entry = _connector.findFirstBySearchFilter(LdapConnector.SCOPE_SUB, "(uniqueIdentifier=" + uniqueIdentifier + ")", LdapGroup.ATTRIBUTES, "ou=groups,o=epfl,c=ch");
 
       if (entry == null)
       {
@@ -142,7 +142,7 @@ public class LdapGroupService implements IUserService
    * @param entry the entry to transform.
    * @return SubscriptionService Group from the given entry.
    */
-  private Group entryToGroup(LDAPEntry entry)
+  private Group entryToGroup(SearchResultEntry entry)
   {
     if (entry == null)
     {
@@ -152,11 +152,11 @@ public class LdapGroupService implements IUserService
     // The group id
     String id;
 
-    LDAPAttribute uniqueIdentifierAttribute = entry.getAttribute("uniqueIdentifier");
+    String uniqueIdentifier = entry.getAttributeValue("uniqueIdentifier");
 
-    if (uniqueIdentifierAttribute != null)
+    if (uniqueIdentifier != null)
     {
-      id = uniqueIdentifierAttribute.getStringValue();
+      id = uniqueIdentifier;
     }
     else
     {
@@ -167,18 +167,18 @@ public class LdapGroupService implements IUserService
 
     group.setLdapEntry(entry);
 
-    LDAPAttribute nameAttribute = entry.getAttribute("cn");
+    String name = entry.getAttributeValue("cn");
 
-    if (nameAttribute != null)
+    if (name != null)
     {
-      group.setGroupname(nameAttribute.getStringValue());
+      group.setGroupname(name);
     }
 
-    LDAPAttribute descriptionAttribute = entry.getAttribute("description");
+    String description = entry.getAttributeValue("description");
 
-    if (descriptionAttribute != null)
+    if (description != null)
     {
-      group.setLabel(descriptionAttribute.getStringValue());
+      group.setLabel(description);
     }
     else
     {
@@ -207,11 +207,11 @@ public class LdapGroupService implements IUserService
         return Collections.EMPTY_LIST;
       }
 
-      Collection<LDAPEntry> entries = _connector.bySearchFilter(LDAPConnection.SCOPE_SUB, "(|(cn=" + queryString + "*)(description=*" + queryString + "*))", LdapGroup.ATTRIBUTES, "ou=groups,o=epfl,c=ch");
+      Collection<SearchResultEntry> entries = _connector.bySearchFilter(LdapConnector.SCOPE_SUB, "(|(cn=" + queryString + "*)(description=*" + queryString + "*))", LdapGroup.ATTRIBUTES, "ou=groups,o=epfl,c=ch");
 
       Map<String, Group> results = new TreeMap<String, Group>();
 
-      for (LDAPEntry entry : entries)
+      for (SearchResultEntry entry : entries)
       {
         Group group = entryToGroup(entry);
 

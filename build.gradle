@@ -42,6 +42,15 @@ dependencies {
     implementation 'io.github.java-diff-utils:java-diff-utils:4.18'
     // https://mvnrepository.com/artifact/org.owasp.antisamy/antisamy
     implementation 'org.owasp.antisamy:antisamy:1.7.8'
+    // antisamy pulls httpclient5, whose httpcore5(-h2) 5.3.4 carries
+    // CVE-2026-54399 / CVE-2026-54428 (denial of service via crafted HTTP
+    // headers, fixed in 5.4.3). The webapp never exercises httpclient5 —
+    // antisamy sanitizes offline — but the constraint keeps the scanner
+    // quiet without excluding anything.
+    constraints {
+        implementation 'org.apache.httpcomponents.core5:httpcore5:5.4.3'
+        implementation 'org.apache.httpcomponents.core5:httpcore5-h2:5.4.3'
+    }
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
     // http://mvnrepository.com/artifact/commons-io/commons-io
@@ -73,8 +82,10 @@ dependencies {
     implementation 'org.freemarker:freemarker:2.3.35'
     // http://mvnrepository.com/artifact/com.mchange/c3p0
     implementation 'com.mchange:c3p0:0.15.1'
-    // http://mvnrepository.com/artifact/com.novell.ldap/jldap
-    implementation 'com.novell.ldap:jldap:4.3'
+    // https://mvnrepository.com/artifact/com.unboundid/unboundid-ldapsdk
+    // Replaces the abandoned Novell jldap; read-only directory access for
+    // user/group resolution and ACL principals.
+    implementation 'com.unboundid:unboundid-ldapsdk:7.0.7'
     // http://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core
     implementation 'org.apache.logging.log4j:log4j-core:2.25.5'
     // http://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl

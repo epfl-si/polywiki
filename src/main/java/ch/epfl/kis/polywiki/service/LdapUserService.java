@@ -4,9 +4,10 @@
 
 package ch.epfl.kis.polywiki.service;
 
+import ch.epfl.kis.core.ldap.*;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.system.*;
-import com.novell.ldap.*;
+import com.unboundid.ldap.sdk.*;
 import org.slf4j.*;
 
 /**
@@ -39,7 +40,7 @@ public class LdapUserService implements IUserService
   {
     try
     {
-      LDAPEntry entry = null;
+      SearchResultEntry entry = null;
 
       StringBuilder searchFilter = new StringBuilder("(|");
 
@@ -52,7 +53,7 @@ public class LdapUserService implements IUserService
 
       for (String organization : ORGANIZATIONS)
       {
-        entry = LdapConnectorFactory.getLdapConnector().findFirstBySearchFilter(LDAPConnection.SCOPE_SUB, searchFilter.toString(), null, organization);
+        entry = LdapConnectorFactory.getLdapConnector().findFirstBySearchFilter(LdapConnector.SCOPE_SUB, searchFilter.toString(), null, organization);
 
         if (entry != null)
         {
@@ -65,7 +66,7 @@ public class LdapUserService implements IUserService
         return null;
       }
 
-      String uniqueIdentifier = entry.getAttribute(PRINCIPAL_NAME_ATTRIBUTE).getStringValue();
+      String uniqueIdentifier = entry.getAttributeValue(PRINCIPAL_NAME_ATTRIBUTE);
 
       LdapUser user = new LdapUser(uniqueIdentifier, entry);
 
@@ -79,32 +80,32 @@ public class LdapUserService implements IUserService
         // the uniqueIdentifier is not numeric, not a problem
       }
 
-      LDAPAttribute email = entry.getAttribute("mail");
+      String email = entry.getAttributeValue("mail");
 
       if (email != null)
       {
-        user.setEmail(email.getStringValue());
+        user.setEmail(email);
       }
 
-      LDAPAttribute firstName = entry.getAttribute("givenName");
+      String firstName = entry.getAttributeValue("givenName");
 
       if (firstName != null)
       {
-        user.setFirstName(firstName.getStringValue());
+        user.setFirstName(firstName);
       }
 
-      LDAPAttribute lastName = entry.getAttribute("sn");
+      String lastName = entry.getAttributeValue("sn");
 
       if (lastName != null)
       {
-        user.setLastName(lastName.getStringValue());
+        user.setLastName(lastName);
       }
 
-      LDAPAttribute uid = entry.getAttribute("uid");
+      String uid = entry.getAttributeValue("uid");
 
       if (uid != null)
       {
-        user.setUsername(uid.getStringValue());
+        user.setUsername(uid);
       }
 
       user.setDn(entry.getDN());

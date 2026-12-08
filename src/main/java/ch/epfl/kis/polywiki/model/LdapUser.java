@@ -5,7 +5,7 @@
 package ch.epfl.kis.polywiki.model;
 
 import ch.epfl.kis.polywiki.service.*;
-import com.novell.ldap.*;
+import com.unboundid.ldap.sdk.*;
 
 import java.util.*;
 
@@ -17,7 +17,7 @@ public class LdapUser extends User
   private static final LdapGroupService _ldapGroupService = LdapGroupService.instance();
 
   private String _dn;
-  private LDAPEntry _entry;
+  private SearchResultEntry _entry;
 
   /**
    * Local infinite, forever cache of User's Groups
@@ -28,9 +28,9 @@ public class LdapUser extends User
    * Constructs a new LdapUser with the given Principal name, which must be the uniqueIdentifier.
    *
    * @param name the name, which must be the uniqueIdentifier.
-   * @param entry the LDAPEntry.
+   * @param entry the LDAP entry.
    */
-  public LdapUser(String name, LDAPEntry entry)
+  public LdapUser(String name, SearchResultEntry entry)
   {
     super(name);
 
@@ -63,24 +63,19 @@ public class LdapUser extends User
         return null;
       }
 
-      LDAPAttribute memberOf = _entry.getAttribute("memberOf");
+      String[] memberOf = _entry.getAttributeValues("memberOf");
 
       Map<String, Group> results = new TreeMap<>();
 
-      if (memberOf != null)
+      if (memberOf.length > 0)
       {
-        String[] names = memberOf.getStringValueArray();
-
-        if (names != null)
+        for (String name : memberOf)
         {
-          for (String name : names)
-          {
-            Group group = _ldapGroupService.byUniqueIdentifier(name);
+          Group group = _ldapGroupService.byUniqueIdentifier(name);
 
-            if (group != null)
-            {
-              results.put(group.getGroupname().toLowerCase(), group);
-            }
+          if (group != null)
+          {
+            results.put(group.getGroupname().toLowerCase(), group);
           }
         }
       }

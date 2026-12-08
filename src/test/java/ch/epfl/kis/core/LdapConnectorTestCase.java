@@ -4,9 +4,10 @@
 
 package ch.epfl.kis.core;
 
+import ch.epfl.kis.core.ldap.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.test.*;
-import com.novell.ldap.*;
+import com.unboundid.ldap.sdk.*;
 import org.junit.*;
 
 import java.util.*;
@@ -30,18 +31,18 @@ public class LdapConnectorTestCase extends BaseTest
   @Test
   public void find() throws Exception
   {
-    Collection results = LdapConnectorFactory.getLdapConnector().find("o=EPFL,c=CH", LDAPConnection.SCOPE_ONE, "(objectclass=posixGroup)", null);
+    Collection results = LdapConnectorFactory.getLdapConnector().find("o=EPFL,c=CH", LdapConnector.SCOPE_ONE, "(objectclass=posixGroup)", null);
 
     for (Iterator iterator = results.iterator(); iterator.hasNext(); )
     {
-      LDAPEntry entry = (LDAPEntry) iterator.next();
+      SearchResultEntry entry = (SearchResultEntry) iterator.next();
     }
 
-    results = LdapConnectorFactory.getLdapConnector().find("o=EPFL,c=CH", LDAPConnection.SCOPE_SUB, "(&(ou=P)(objectClass=posixGroup))", null);
+    results = LdapConnectorFactory.getLdapConnector().find("o=EPFL,c=CH", LdapConnector.SCOPE_SUB, "(&(ou=P)(objectClass=posixGroup))", null);
 
     for (Iterator iterator = results.iterator(); iterator.hasNext(); )
     {
-      LDAPEntry entry = (LDAPEntry) iterator.next();
+      SearchResultEntry entry = (SearchResultEntry) iterator.next();
       debug("entry = " + entry);
     }
   }
