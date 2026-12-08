@@ -17,15 +17,6 @@ war.doLast {
     ant.unzip(src: war.archiveFile.get().asFile.path, dest: "$buildDir/classes/artifacts/polywiki/exploded/polywiki.war")
 }
 
-configurations.all {
-    resolutionStrategy {
-        // GHSA-735f-pc8j-v9w8 / CVE-2024-7254: com.mysql:mysql-connector-j
-        // 8.4.0 pulls protobuf-java 3.25.1; force the patched release of the
-        // same 3.25.x line (drop-in, only used by the X DevAPI).
-        force 'com.google.protobuf:protobuf-java:3.25.5'
-    }
-}
-
 dependencies {
 
     // libs required only for compilation
@@ -49,21 +40,10 @@ dependencies {
     // https://mvnrepository.com/artifact/io.github.java-diff-utils/java-diff-utils
     // Text diff for DiffService.
     implementation 'io.github.java-diff-utils:java-diff-utils:4.18'
-    // http://mvnrepository.com/artifact/org.owasp.antisamy/antisamy-project
-    implementation 'org.owasp.antisamy:antisamy:1.5.3'
-    // http://mvnrepository.com/artifact/xerces/xercesImpl
-    // 2.12.2: overrides the 2.9.1 that antisamy 1.5.3 pulls in via batik 1.7
-    // (fixes GHSA-vmqm-g3vh-847m / CVE-2012-0881 and GHSA-7j4h-8wpf-rqfh /
-    // CVE-2013-4002, DoS via crafted XML — reachable, since antisamy/nekohtml
-    // sanitize user-submitted content).
-    implementation 'xerces:xercesImpl:2.12.2'
+    // https://mvnrepository.com/artifact/org.owasp.antisamy/antisamy
+    implementation 'org.owasp.antisamy:antisamy:1.7.8'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
-    // http://mvnrepository.com/artifact/commons-codec/commons-codec
-    // No direct source consumer: declared to force the 1.2 that the
-    // antisamy -> commons-httpclient:3.1 subtree pulls up to a maintained
-    // release.
-    implementation 'commons-codec:commons-codec:1.23.0'
     // http://mvnrepository.com/artifact/commons-io/commons-io
     implementation 'commons-io:commons-io:2.22.0'
     // http://mvnrepository.com/artifact/org.jsoup/jsoup
@@ -78,7 +58,7 @@ dependencies {
     // http://mvnrepository.com/artifact/net.coobird/thumbnailator
     // compile 'net.coobird:thumbnailator:0.4.8'
     // https://mvnrepository.com/artifact/com.mysql/mysql-connector-j/
-    implementation 'com.mysql:mysql-connector-j:8.4.0'
+    implementation 'com.mysql:mysql-connector-j:26.10.0'
     // https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core
     implementation 'org.hibernate.orm:hibernate-core:7.4.17.Final'
     // https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-c3p0
@@ -91,8 +71,6 @@ dependencies {
     // 2.3.35: fixes CVE-2026-84939; the 2.3.x line is backward-compatible by
     // design, and the templates only use core built-ins.
     implementation 'org.freemarker:freemarker:2.3.35'
-    // http://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream
-    // implementation 'com.thoughtworks.xstream:xstream:1.4.9'
     // http://mvnrepository.com/artifact/com.mchange/c3p0
     implementation 'com.mchange:c3p0:0.15.1'
     // http://mvnrepository.com/artifact/com.novell.ldap/jldap
@@ -103,9 +81,9 @@ dependencies {
     implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.25.5'
     // OpenID Connect / OAuth 2.0 for Entra ID integration
     // https://mvnrepository.com/artifact/com.nimbusds/oauth2-oidc-sdk
-    implementation 'com.nimbusds:oauth2-oidc-sdk:9.43.3'
+    implementation 'com.nimbusds:oauth2-oidc-sdk:11.39.1'
     // https://mvnrepository.com/artifact/com.nimbusds/nimbus-jose-jwt
-    implementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
+    implementation 'com.nimbusds:nimbus-jose-jwt:10.11'
     // URI dispatch: Spring Web MVC.
     // Routes are declared on the controllers (@Controller/@RequestMapping +
     // getDefault*() hooks) and dispatched by ch.epfl.kis.polywiki.system.mvc
@@ -113,15 +91,15 @@ dependencies {
     // container is gone). Plain framework jars on Tomcat: no Spring Boot, no
     // auto-configuration.
     // https://mvnrepository.com/artifact/org.springframework/spring-webmvc
-    // 7.0.9: fixes CVE-2026-47884 and CVE-2026-47890, both patched only on
-    // the 7.0.x line (6.2 is past OSS EOL, no 6.2.x release carries the
-    // fixes). The app's spring surface is narrow: @Controller/@RequestMapping
-    // plus the HandlerMapping/HandlerAdapter implementations in system.mvc.
-    implementation 'org.springframework:spring-webmvc:7.0.9'
+    // 7.1.0: current stable line, carries forward the CVE-2026-47884 and
+    // CVE-2026-47890 fixes that first shipped on 7.0.9. The app's spring
+    // surface is narrow: @Controller/@RequestMapping plus the
+    // HandlerMapping/HandlerAdapter implementations in system.mvc.
+    implementation 'org.springframework:spring-webmvc:7.1.0'
     // https://mvnrepository.com/artifact/org.hibernate.validator/hibernate-validator
-    implementation 'org.hibernate.validator:hibernate-validator:8.0.6.Final'
+    implementation 'org.hibernate.validator:hibernate-validator:9.2.0.Final'
     // https://mvnrepository.com/artifact/org.glassfish.expressly/expressly
-    implementation 'org.glassfish.expressly:expressly:5.0.0'
+    implementation 'org.glassfish.expressly:expressly:6.0.0'
     // String escaping (StringEscapeUtils) across the webapp.
     // https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
     implementation 'org.apache.commons:commons-lang3:3.22.0'
