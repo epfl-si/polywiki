@@ -70,8 +70,7 @@ public class FileUtil {
     return resource.getPath();
   }
 
-  @SuppressWarnings("rawtypes")
-  public static List addLinesToList(File file, List list) throws IOException {
+  public static List<String> addLinesToList(File file, List<String> list) throws IOException {
     String line;
     BufferedReader reader = new BufferedReader(new FileReader(file));
     while ((line = reader.readLine()) != null) {

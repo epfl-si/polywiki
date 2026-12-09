@@ -172,7 +172,7 @@ public class PageArchiveService extends BusinessObjectService
   {
     if (wikis == null || wikis.isEmpty())
     {
-      return Collections.EMPTY_LIST;
+      return Collections.emptyList();
     }
 
     StringBuilder query = new StringBuilder("SELECT * FROM pageArchive WHERE wikiId IN (");

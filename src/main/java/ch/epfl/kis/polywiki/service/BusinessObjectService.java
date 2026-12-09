@@ -91,8 +91,14 @@ public abstract class BusinessObjectService {
     return _datastore.count(this.objectClass());
   }
 
+  /**
+   * Each service's ServiceMeta names its model class; the raw Class read
+   * from the annotation is trusted here, so the unchecked conversion is
+   * confined to this one method and every subclass gets a typed
+   * <code>List&lt;T&gt;</code> back.
+   */
   @SuppressWarnings("unchecked")
-  public List all(Sort sort, int offset, int limit) {
+  public <T> List<T> all(Sort sort, int offset, int limit) {
     return _datastore.all(this.objectClass(), Sort.toWire(sort), offset, limit);
   }
 

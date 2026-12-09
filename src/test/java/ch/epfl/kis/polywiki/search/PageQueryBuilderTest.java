@@ -39,7 +39,7 @@ public class PageQueryBuilderTest extends BaseWikiTest
 
     Collection<Wiki> wikis = _wikiService.byUser(user, false);
 
-    Map parameters = new HashMap();
+    Map<String, Object> parameters = new HashMap<String, Object>();
     parameters.put(SearchService.PARAMETER_WORDS, "des");
 
     String query = SearchService.fullTextQuery(parameters, wikis, false);

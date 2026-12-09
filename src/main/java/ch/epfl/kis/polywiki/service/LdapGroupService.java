@@ -204,7 +204,7 @@ public class LdapGroupService implements IUserService
 
       if (Check.isEmpty(queryString) || queryString.length() < 2)
       {
-        return Collections.EMPTY_LIST;
+      return Collections.emptyList();
       }
 
       Collection<SearchResultEntry> entries = _connector.bySearchFilter(LdapConnector.SCOPE_SUB, "(|(cn=" + queryString + "*)(description=*" + queryString + "*))", LdapGroup.ATTRIBUTES, "ou=groups,o=epfl,c=ch");

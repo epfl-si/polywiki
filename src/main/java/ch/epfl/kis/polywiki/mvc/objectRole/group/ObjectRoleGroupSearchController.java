@@ -55,7 +55,7 @@ public class ObjectRoleGroupSearchController extends ListController
   @Override
   public long count() throws Exception
   {
-    Collection<Group> searches = (Collection<Group>) getAttribute("searches");
+    Collection<Group> searches = attribute("searches");
 
     return searches.size();
   }

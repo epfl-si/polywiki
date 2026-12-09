@@ -208,7 +208,7 @@ public abstract class BaseTest {
     Assertions.fail(reason);
   }
 
-  public void assertAbstract(Class klass) {
+  public void assertAbstract(Class<?> klass) {
     boolean failed = false;
     try {
       klass.getDeclaredConstructor().newInstance();

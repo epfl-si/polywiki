@@ -295,14 +295,25 @@ public class OidcUserFactory
   }
 
   /**
-   * Converts the "groups" claim to a list of Strings.
-   * Supports different formats: List<String>, String[], or single String.
+   * Defensively convert the "groups" claim to a list of Strings.
    */
   private static List<String> convertToGroupIdList(Object groupsClaim)
   {
     if (groupsClaim instanceof List)
     {
-      return (List<String>) groupsClaim;
+      List<String> groupIds = new ArrayList<String>();
+      for (Object groupId : (List<?>) groupsClaim)
+      {
+        if (groupId instanceof String)
+        {
+          groupIds.add((String) groupId);
+        }
+        else
+        {
+          _log.debug("Skipping non-String entry in the groups claim: " + groupId);
+        }
+      }
+      return groupIds;
     }
     else if (groupsClaim instanceof String[])
     {
@@ -312,7 +323,7 @@ public class OidcUserFactory
     {
       return Arrays.asList((String) groupsClaim);
     }
-    
+
     return null;
   }
 }

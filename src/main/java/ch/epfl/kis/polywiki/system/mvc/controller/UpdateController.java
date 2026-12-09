@@ -80,7 +80,7 @@ public abstract class UpdateController extends Controller {
     Validator validator = this.getValidator(object, values, this.getLocale());
     validator.validate();
     this.setAttribute("a6Validator", validator);
-    Map errors = validator.getErrors();
+    Map<String, String> errors = validator.getErrors();
     if (errors.size() > 0) {
       this.setAttribute("a6Object", object);
       this.setAttribute("a6Values", validator.getValues());

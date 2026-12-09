@@ -79,7 +79,7 @@ public abstract class Validator {
     }
   }
 
-  public final Map getErrors() {
+  public final Map<String, String> getErrors() {
     return _errors;
   }
 

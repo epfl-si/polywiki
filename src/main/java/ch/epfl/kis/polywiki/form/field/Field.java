@@ -26,7 +26,7 @@ public abstract class Field {
   protected PageContext _pageContext;
   protected boolean _required;
   protected Object _value;
-  protected Map _values = new HashMap();
+  protected Map<String, Object> _values = new HashMap<String, Object>();
   protected String _error;
   protected String _name;
   protected String _focusField;
@@ -223,15 +223,15 @@ public abstract class Field {
     return this;
   }
 
-  public void addValue(Object key, Object value) {
+  public void addValue(String key, Object value) {
     _values.put(key, value);
   }
 
-  public Map getValues() {
+  public Map<String, Object> getValues() {
     return _values;
   }
 
-  public void setValues(Map values) {
+  public void setValues(Map<String, Object> values) {
     _values = values;
   }
 

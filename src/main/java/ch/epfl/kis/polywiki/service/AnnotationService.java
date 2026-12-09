@@ -20,17 +20,17 @@ public class AnnotationService {
   private static final Map<String, ServiceMeta> _serviceMetaCache = new HashMap<String, ServiceMeta>();
   private static final Map<String, Attribute> _attributeCache = new HashMap<String, Attribute>();
 
-  public static ServiceMeta getServiceMeta(Class klass) {
+  public static ServiceMeta getServiceMeta(Class<?> klass) {
     ServiceMeta serviceMeta = _serviceMetaCache.get(klass.getName());
     if (serviceMeta != null) {
       return serviceMeta;
     }
-    serviceMeta = (ServiceMeta) klass.getAnnotation(ServiceMeta.class);
+    serviceMeta = klass.getAnnotation(ServiceMeta.class);
     _serviceMetaCache.put(klass.getName(), serviceMeta);
     return serviceMeta;
   }
 
-  public static Attribute getAttribute(Class klass, String attribute) {
+  public static Attribute getAttribute(Class<?> klass, String attribute) {
     Attribute attributeMeta = _attributeCache.get(klass.getName() + "." + attribute);
     if (attributeMeta != null) {
       return attributeMeta;
@@ -45,7 +45,7 @@ public class AnnotationService {
     }
   }
 
-  public static String[] getAttributeNames(Class klass) {
+  public static String[] getAttributeNames(Class<?> klass) {
     Field[] fields = klass.getDeclaredFields();
     ArrayList<String> names = new ArrayList<String>();
     for (Field field : fields) {
@@ -58,7 +58,7 @@ public class AnnotationService {
     return names.toArray(new String[names.size()]);
   }
 
-  public static String[] getValidatedAttributeNames(Class klass) {
+  public static String[] getValidatedAttributeNames(Class<?> klass) {
     Field[] fields = klass.getDeclaredFields();
     ArrayList<String> names = new ArrayList<String>();
     for (Field field : fields) {

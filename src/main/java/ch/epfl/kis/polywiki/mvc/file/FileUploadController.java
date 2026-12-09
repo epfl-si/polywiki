@@ -34,7 +34,7 @@ public class FileUploadController extends PrivateNoTokenController
   @Override
   public String securityCheck(Object object) throws Exception
   {
-    Map<String, Part> params = (Map<String, Part>) getAttribute("params");
+    Map<String, Part> params = attribute("params");
 
     String idString = fieldValue(params.get("id"));
 
@@ -65,7 +65,7 @@ public class FileUploadController extends PrivateNoTokenController
   {
     Wiki wiki = (Wiki) getAttribute("wiki");
 
-    Map<String, Part> params = (Map<String, Part>) getAttribute("params");
+    Map<String, Part> params = attribute("params");
 
     // creates a temp file with the uploaded content
     File tempFile = File.createTempFile("polywiki", null);

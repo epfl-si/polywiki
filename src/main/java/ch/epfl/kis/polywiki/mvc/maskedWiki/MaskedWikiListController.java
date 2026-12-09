@@ -46,7 +46,7 @@ public class MaskedWikiListController extends ListController
   @Override
   protected long count() throws Exception
   {
-    Collection<MaskedWiki> objects = (Collection<MaskedWiki>) getAttribute(ATTRIBUTE_OBJECTS);
+    Collection<MaskedWiki> objects = attribute(ATTRIBUTE_OBJECTS);
 
     return objects.size();
   }

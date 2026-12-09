@@ -152,11 +152,11 @@ public abstract class Controller {
     _objectClassesCache.put(className, objectClass);
   }
 
-  public static Class getObjectClass(String className) {
+  public static Class<?> getObjectClass(String className) {
     return _objectClassesCache.get(className);
   }
 
-  protected final Class getObjectClass() {
+  protected final Class<?> getObjectClass() {
     return _objectClassesCache.get(this.getClass().getName());
   }
 
@@ -545,6 +545,15 @@ public abstract class Controller {
 
   public final Object getAttribute(String name) {
     return this._request.getAttribute(name);
+  }
+
+  /**
+   * Request attributes are untyped by nature; the controller that puts an
+   * attribute knows its type, so the cast lives here.
+   */
+  @SuppressWarnings("unchecked")
+  protected final <T> T attribute(String name) {
+    return (T) this._request.getAttribute(name);
   }
 
   protected final String getStringAttribute(String name) {

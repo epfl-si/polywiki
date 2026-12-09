@@ -85,14 +85,14 @@ public abstract class Form {
 
   public Form(PageContext context, String action, int mode) {
     this(context, action, mode, null, null);
-    _values = (Map)context.getRequest().getAttribute("a6Values");
-    _errors = (Map)context.getRequest().getAttribute("a6Errors");
+    _values = attributeMap(context.getRequest().getAttribute("a6Values"));
+    _errors = attributeMap(context.getRequest().getAttribute("a6Errors"));
     if (isUpdateMode()) {
       hidden("id");
     }
   }
 
-  public Form(PageContext context, String action, int mode, Map values, Map errors) {
+  public Form(PageContext context, String action, int mode, Map<String, Object> values, Map<String, String> errors) {
     _pageContext = context;
     if (action == null) {
       action = (String)context.getRequest().getAttribute("a6Path");
@@ -110,6 +110,16 @@ public abstract class Form {
       _showHelpText = false;
     }
     _submitButtonLabel = Message.get("ch.epfl.kis.polywiki.form.Form.submitButtonLabel", _locale);
+  }
+
+  /**
+   * The a6Values/a6Errors request attributes are stored untyped by the
+   * controller; the cast is unchecked by construction, so it lives in this
+   * one place.
+   */
+  @SuppressWarnings("unchecked")
+  private static <T> Map<String, T> attributeMap(Object attribute) {
+    return (Map<String, T>)attribute;
   }
 
   public void print() throws IOException {
@@ -179,12 +189,12 @@ public abstract class Form {
   public static void printHiddenValues(PageContext pageContext, String ignore) throws IOException {
     HttpServletRequest request = (HttpServletRequest)pageContext.getRequest();
     JspWriter out = pageContext.getOut();
-    Map values = (Map)request.getAttribute("a6Values");
+    Map<String, Object> values = attributeMap(request.getAttribute("a6Values"));
     Object[] ignoreFields = null;
     if (ignore != null) {
       ignoreFields = ignore.split(",");
     }
-    for (String key : ((Map<String, Object>)values).keySet()) {
+    for (String key : values.keySet()) {
       Object value;
       if ("a6Token".equals(key) || ignoreFields != null && ArrayUtil.contains(key, ignoreFields) || (value = values.get(key)) == null) continue;
       out.print("<input type=\"hidden\" name=\"" + key + "\" value=\"" + StringUtil.escapeDoubleQuote(value.toString()) + "\"/>\n");
@@ -429,7 +439,7 @@ public abstract class Form {
     return _values.get(key);
   }
 
-  public void setValues(Map values) {
+  public void setValues(Map<String, Object> values) {
     _values = values;
   }
 
@@ -437,7 +447,7 @@ public abstract class Form {
     _values.put(key, value);
   }
 
-  public Map getErrors() {
+  public Map<String, String> getErrors() {
     return _errors;
   }
 
@@ -473,7 +483,7 @@ public abstract class Form {
     return NumberUtil.parseIntLenient(_request.getParameter(name), defaultValue);
   }
 
-  public void setErrors(Map errors) {
+  public void setErrors(Map<String, String> errors) {
     _errors = errors;
   }
 

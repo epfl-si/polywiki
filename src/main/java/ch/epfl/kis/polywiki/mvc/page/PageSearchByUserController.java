@@ -66,7 +66,7 @@ public class PageSearchByUserController extends ListController
   {
     Map<String, String> params = new HashMap<String, String>();
 
-    List<Wiki> wikis = (List<Wiki>) getAttribute("wikis");
+    List<Wiki> wikis = attribute("wikis");
 
     String q = getStringAttribute("q");
 

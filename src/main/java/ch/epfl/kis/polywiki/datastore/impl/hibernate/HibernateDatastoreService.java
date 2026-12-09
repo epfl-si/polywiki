@@ -3,8 +3,6 @@
  */
 
 package ch.epfl.kis.polywiki.datastore.impl.hibernate;
-
-import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -175,9 +173,9 @@ public class HibernateDatastoreService extends BaseDatastoreService {
       }
       Session session = this.getSession();
       transaction = this.getTransaction(session);
-      Object result = session.get(klass, (Serializable) Long.valueOf(id));
+      T result = session.find(klass, Long.valueOf(id));
       this.commit(transaction);
-      return (T) result;
+      return result;
     }
     catch (Throwable e) {
       this.handleError(e, transaction);

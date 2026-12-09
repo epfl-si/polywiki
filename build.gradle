@@ -7,6 +7,13 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+// Unchecked-clean compile: raw types and unchecked casts are fixed at the
+// declaration, or suppressed at the narrowest scope with a comment stating
+// why the cast holds.
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-Xlint:unchecked'
+}
+
 repositories {
     mavenCentral()
 }
