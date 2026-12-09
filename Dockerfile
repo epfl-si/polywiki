@@ -1,5 +1,5 @@
 # Build the polywiki webapp with Gradle.
-FROM gradle:7-jdk17
+FROM gradle:9.9.3-jdk17-noble
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 
@@ -18,8 +18,9 @@ RUN gradle war
 
 # Serve the exploded WAR with Tomcat 11 (jakarta.* namespace), pinned exactly
 # so upgrades are deliberate (the floating tomcat:10 tag had us riding whatever
-# 10.1.x Docker Hub served at build time).
-FROM tomcat:11.0.29-jre17-temurin
+# 10.1.x Docker Hub served at build time). The JRE line rides the current LTS:
+# the webapp is compiled with target 17 and runs on the 25 runtime.
+FROM tomcat:11.0.29-jre25-temurin
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 ARG TCDIR=/usr/local/tomcat

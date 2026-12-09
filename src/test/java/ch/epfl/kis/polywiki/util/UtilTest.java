@@ -8,7 +8,9 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.test.*;
-import org.junit.*;
+import org.junit.jupiter.api.*;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * UtilTestCase.
@@ -27,7 +29,7 @@ public class UtilTest extends BaseTest
 
     page.setContent("<dirty>hello</dirty>");
 
-    Assert.assertEquals("hello", Util.cleanHtml(page.getContent()));
+    Assertions.assertEquals("hello", Util.cleanHtml(page.getContent()));
   }
 
   /**

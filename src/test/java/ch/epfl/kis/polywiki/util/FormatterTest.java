@@ -4,7 +4,7 @@
 
 package ch.epfl.kis.polywiki.util;
 
-import org.junit.*;
+import org.junit.jupiter.api.*;
 
 import java.util.*;
 
@@ -13,7 +13,7 @@ import java.util.*;
  */
 public class FormatterTest extends BaseWikiTest
 {
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

@@ -17,8 +17,8 @@ import java.util.Map;
 import java.util.Random;
 
 import org.apache.commons.beanutils.BeanUtils;
-import org.junit.Assert;
-import org.junit.Before;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 
 import ch.epfl.kis.polywiki.datastore.IDatastoreService;
 import ch.epfl.kis.polywiki.model.User;
@@ -28,8 +28,6 @@ import ch.epfl.kis.polywiki.security.TestSecurityContext;
 import ch.epfl.kis.polywiki.system.ApplicationInitializer;
 import ch.epfl.kis.polywiki.system.Factory;
 import ch.epfl.kis.polywiki.util.StringUtil;
-
-import junit.framework.TestCase;
 
 /**
  * Base test case: application bootstrap, security-context helpers and a handful of assert / output
@@ -50,7 +48,7 @@ public abstract class BaseTest {
   private boolean _cleanupAfterTest = true;
   private boolean _verbose = true;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     _random = new Random(System.currentTimeMillis() + (long) getClass().hashCode());
     HashMap<String, String> params = new HashMap<String, String>();
@@ -203,11 +201,11 @@ public abstract class BaseTest {
   }
 
   public void fail() {
-    TestCase.fail();
+    Assertions.fail();
   }
 
   public void fail(String reason) {
-    TestCase.fail(reason);
+    Assertions.fail(reason);
   }
 
   public void assertAbstract(Class klass) {
@@ -228,55 +226,55 @@ public abstract class BaseTest {
   }
 
   public void assertEquals(String message, Object expected, Object actual) {
-    Assert.assertEquals(message, expected, actual);
+    Assertions.assertEquals(expected, actual, message);
   }
 
   public void assertEquals(Object expected, Object actual) {
-    Assert.assertEquals(expected, actual);
+    Assertions.assertEquals(expected, actual);
   }
 
   public void assertEquals(long expected, long actual) {
-    Assert.assertEquals(expected, actual);
+    Assertions.assertEquals(expected, actual);
   }
 
   public void assertEquals(String message, double expected, double actual, double delta) {
-    Assert.assertEquals(message, expected, actual, delta);
+    Assertions.assertEquals(expected, actual, delta, message);
   }
 
   public void assertEquals(double expected, double actual, double delta) {
-    Assert.assertEquals(expected, actual, delta);
+    Assertions.assertEquals(expected, actual, delta);
   }
 
   public void assertNotSame(Object unexpected, Object actual) {
-    Assert.assertNotSame(unexpected, actual);
+    Assertions.assertNotSame(unexpected, actual);
   }
 
   public void assertNull(String message, Object object) {
-    Assert.assertNull(message, object);
+    Assertions.assertNull(object, message);
   }
 
   public void assertNull(Object object) {
-    Assert.assertNull(object);
+    Assertions.assertNull(object);
   }
 
   public void assertNotNull(Object object) {
-    Assert.assertNotNull(object);
+    Assertions.assertNotNull(object);
   }
 
   public void assertFalse(boolean condition) {
-    Assert.assertFalse(condition);
+    Assertions.assertFalse(condition);
   }
 
   public void assertFalse(String message, boolean condition) {
-    Assert.assertFalse(message, condition);
+    Assertions.assertFalse(condition, message);
   }
 
   public void assertTrue(String message, boolean condition) {
-    Assert.assertTrue(message, condition);
+    Assertions.assertTrue(condition, message);
   }
 
   public void assertTrue(boolean condition) {
-    Assert.assertTrue(condition);
+    Assertions.assertTrue(condition);
   }
 
   public void assertSameValues(Object bean1, Object bean2) {

@@ -14,16 +14,16 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests for the query-parameter extraction/validation facade. Instantiating
  * the validator also proves the Hibernate Validator + expressly (EL) wiring
  * bootstraps inside this webapp's dependency set.
  */
-public class ParamsTest extends TestCase {
+public class ParamsTest {
 
   /** Form bean as used by the phase 1 controller rebase. */
   public static class WikiForm {
@@ -48,21 +48,25 @@ public class ParamsTest extends TestCase {
     return parameters;
   }
 
+  @Test
   public void testAlphanumericDropsOutsideCharset() {
     StubRequest request = new StubRequest(params("wikiName", "Heig-vd!?"));
     assertEquals("Heig-vd", Params.getAlphanumeric(request, "wikiName", ".-"));
   }
 
+  @Test
   public void testAlphanumericDefaultCharset() {
     StubRequest request = new StubRequest(params("name", "  ab-cd ef12!! "));
     assertEquals("abcdef12", Params.getAlphanumeric(request, "name"));
   }
 
+  @Test
   public void testAlphanumericMaxLength() {
     StubRequest request = new StubRequest(params("name", "abcdefghij"));
     assertEquals("abcde", Params.getAlphanumeric(request, "name", 5));
   }
 
+  @Test
   public void testAlphaNumericNullParameter() {
     StubRequest request = new StubRequest(new HashMap<String, String[]>());
     assertNull(Params.getAlphanumeric(request, "missing", ".-"));
@@ -71,6 +75,7 @@ public class ParamsTest extends TestCase {
     assertTrue(Params.isNull(request, "missing"));
   }
 
+  @Test
   public void testGetIntIsLenient() {
     assertEquals(12, Params.getInt(StubRequest.of("id", "12ab"), "id", 7));
     assertEquals(7, Params.getInt(StubRequest.of("id", "abc"), "id", 7));
@@ -79,12 +84,14 @@ public class ParamsTest extends TestCase {
     assertEquals(12, Params.getInt(StubRequest.of("id", "12"), "id"));
   }
 
+  @Test
   public void testGetLongIsStrict() {
     assertEquals(42L, Params.getLong(StubRequest.of("id", "42"), "id", 1L));
     assertEquals(1L, Params.getLong(StubRequest.of("id", "4x2"), "id", 1L));
     assertEquals(1L, Params.getLong(StubRequest.of("id", ""), "id", 1L));
   }
 
+  @Test
   public void testGetBooleanAndCheckbox() {
     assertTrue(Params.getBoolean(StubRequest.of("b", "true"), "b"));
     // upstream uses Boolean.parseBoolean, which is case-insensitive
@@ -95,6 +102,7 @@ public class ParamsTest extends TestCase {
     assertFalse(Params.getCheckbox(StubRequest.of("c", ""), "c"));
   }
 
+  @Test
   public void testGetAndGetEscaped() {
     StubRequest request = StubRequest.of("html", "<b>a & b</b>");
     assertEquals("<b>a & b</b>", Params.get(request, "html"));
@@ -102,6 +110,7 @@ public class ParamsTest extends TestCase {
     assertEquals("default", Params.get(new StubRequest(params("x", "   ")), "x", "default"));
   }
 
+  @Test
   public void testGetIntsAndGetLongs() {
     Map<String, String[]> multiple = new HashMap<String, String[]>();
     multiple.put("ids", new String[] { "3", "1", "2" });
@@ -110,11 +119,13 @@ public class ParamsTest extends TestCase {
     assertNull(Params.getInts(StubRequest.of("ids", "3x"), "ids"));
   }
 
+  @Test
   public void testGetEmailAndGetUrl() {
     assertEquals("a.b@epfl.ch", Params.getEmail(StubRequest.of("e", "a.b'@epfl.ch!"), "e"));
     assertEquals("https://epfl.ch/a?b=1&xy", Params.getUrl(StubRequest.of("u", "https://epfl.ch/a?b=1&x'y"), "u"));
   }
 
+  @Test
   public void testValidFormPasses() {
     WikiForm form = new WikiForm("test-wiki.public", 1);
     assertTrue(Params.isValid(form));
@@ -122,6 +133,7 @@ public class ParamsTest extends TestCase {
     assertNull(Params.firstMessage(form));
   }
 
+  @Test
   public void testInvalidFormIsRejected() {
     WikiForm form = new WikiForm("!bad", 9);
     assertFalse(Params.isValid(form));
