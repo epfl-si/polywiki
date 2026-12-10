@@ -68,6 +68,13 @@ dependencies {
         implementation 'org.apache.httpcomponents.core5:httpcore5:5.4.3'
         implementation 'org.apache.httpcomponents.core5:httpcore5-h2:5.4.3'
     }
+    // https://mvnrepository.com/artifact/org.flywaydb/flyway-core
+    // Schema migrations (src/main/resources/db/migration) are applied at
+    // boot by HibernateDatastoreService, before the SessionFactory is
+    // built. flyway-mysql carries both the MySQL and MariaDB database
+    // support; our JDBC URLs are jdbc:mysql://.
+    implementation 'org.flywaydb:flyway-core:13.13.0'
+    runtimeOnly 'org.flywaydb:flyway-mysql:13.13.0'
     // http://mvnrepository.com/artifact/commons-beanutils/commons-beanutils
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
     // http://mvnrepository.com/artifact/commons-io/commons-io

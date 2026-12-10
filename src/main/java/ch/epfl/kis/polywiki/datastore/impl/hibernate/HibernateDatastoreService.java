@@ -13,6 +13,7 @@ import org.hibernate.boot.MetadataSources;
 import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
+import org.flywaydb.core.Flyway;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
 import org.slf4j.Logger;
@@ -22,6 +23,7 @@ import ch.epfl.kis.polywiki.datastore.IDatastoreService;
 
 import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.datastore.impl.BaseDatastoreService;
+import ch.epfl.kis.polywiki.system.Config;
 
 /**
  * The Hibernate datastore. Configured in polywiki.application.properties
@@ -556,10 +558,32 @@ the format itself lives in {@link Sort}.
     return sortSpec != null ? sortSpec.column() + " " + sortSpec.direction().name() : null;
   }
 
+  /**
+   * Apply classpath migrations (db/migration) with Flyway, conditional
+   * to a configuration property.
+   */
+  private static void migrateSchema(Configuration configuration) {
+    if ("false".equalsIgnoreCase(Config.get("db.migrations.enabled"))) {
+      _log.info("Database migrations are disabled by configuration; the schema is managed externally");
+      return;
+    }
+    String url = configuration.getProperties().getProperty("hibernate.connection.url");
+    String user = configuration.getProperties().getProperty("hibernate.connection.username");
+    String password = configuration.getProperties().getProperty("hibernate.connection.password");
+    Flyway.configure()
+      .dataSource(url, user, password)
+      .locations("classpath:db/migration")
+      .baselineOnMigrate(true)
+      .baselineVersion("20261210.01")
+      .load()
+      .migrate();
+  }
+
   static {
     try {
       Configuration configuration = new Configuration();
       configuration.configure();
+      migrateSchema(configuration);
       StandardServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder().applySettings((Map) configuration.getProperties()).build();
       MetadataSources sources = new MetadataSources(serviceRegistry);
       sources.addResource("hibernate/comment.hbm.xml");
