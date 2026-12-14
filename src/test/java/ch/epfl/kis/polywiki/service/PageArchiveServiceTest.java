@@ -9,7 +9,8 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
-import org.junit.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
@@ -22,7 +23,7 @@ public class PageArchiveServiceTest extends BaseWikiTest
   private PageService _pageService;
   private WikiService _wikiService;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

@@ -10,11 +10,13 @@ import ch.epfl.kis.polywiki.role.*;
 import ch.epfl.kis.polywiki.role.impl.datastore.*;
 import ch.epfl.kis.polywiki.security.*;
 import ch.epfl.kis.polywiki.system.*;
-import org.junit.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests unitaires pour IdentityReconciliationService.
@@ -25,7 +27,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
   private IObjectRoleService _objectRoleService;
   private WikiService _wikiService;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();
@@ -34,7 +36,7 @@ public class IdentityReconciliationServiceTest extends BaseWikiTest
     _wikiService = Factory.get(WikiService.class);
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception
   {
     SecurityContextService.removeSecurityContext();

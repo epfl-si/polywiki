@@ -7,7 +7,7 @@ package ch.epfl.kis.polywiki.model;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.test.*;
 import ch.epfl.kis.polywiki.util.*;
-import org.junit.*;
+import org.junit.jupiter.api.Test;
 
 /**
  * PageTest

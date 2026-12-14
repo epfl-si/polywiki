@@ -8,7 +8,8 @@ import ch.epfl.kis.polywiki.datastore.Sort;
 import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.*;
-import org.junit.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
@@ -22,7 +23,7 @@ public class DeletedPageServiceTest extends BaseWikiTest
   PageArchiveService _pageArchiveService;
   DeletedPageService _deletedPageService;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

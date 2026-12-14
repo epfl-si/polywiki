@@ -5,8 +5,8 @@
 package ch.epfl.kis.polywiki.system.oidc;
 
 import ch.epfl.kis.polywiki.util.*;
-import org.junit.*;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests unitaires pour OidcProviderType.

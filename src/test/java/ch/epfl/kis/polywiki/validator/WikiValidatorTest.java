@@ -10,7 +10,8 @@ import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.validator.*;
-import org.junit.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
@@ -19,7 +20,7 @@ import java.util.*;
  */
 public class WikiValidatorTest extends ValidatorTest
 {
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

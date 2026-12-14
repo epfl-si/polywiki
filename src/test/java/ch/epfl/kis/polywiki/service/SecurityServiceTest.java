@@ -12,7 +12,9 @@ import ch.epfl.kis.polywiki.role.*;
 import ch.epfl.kis.polywiki.role.impl.datastore.*;
 import ch.epfl.kis.polywiki.security.*;
 import ch.epfl.kis.polywiki.system.*;
-import org.junit.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * SecurityServiceTestCase
@@ -28,7 +30,7 @@ public class SecurityServiceTest extends BaseWikiTest
   private IRoleService _roleService;
   private PageArchiveService _pageArchiveService;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();
@@ -39,7 +41,7 @@ public class SecurityServiceTest extends BaseWikiTest
     _pageArchiveService = Factory.get(PageArchiveService.class);
   }
 
-  @After
+  @AfterEach
   public void after()
   {
     SecurityContextService.removeSecurityContext();

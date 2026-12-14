@@ -9,7 +9,8 @@ import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.*;
 import ch.epfl.kis.polywiki.test.*;
-import org.junit.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
@@ -22,7 +23,7 @@ public class EmailServiceTest extends BaseWikiTest
   private WikiService _wikiService;
   private SubscriptionService _subscriptionService;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

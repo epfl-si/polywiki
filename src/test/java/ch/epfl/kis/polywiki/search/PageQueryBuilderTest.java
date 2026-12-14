@@ -8,7 +8,8 @@ import ch.epfl.kis.polywiki.model.*;
 import ch.epfl.kis.polywiki.service.*;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.*;
-import org.junit.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
@@ -19,7 +20,7 @@ public class PageQueryBuilderTest extends BaseWikiTest
 {
   private WikiService _wikiService;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

@@ -5,8 +5,9 @@
 package ch.epfl.kis.polywiki.model;
 
 import ch.epfl.kis.polywiki.util.*;
-import org.junit.*;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.security.Principal;
 import java.util.List;
@@ -17,7 +18,7 @@ import java.util.List;
  */
 public class EduIdGroupTest extends BaseWikiTest
 {
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();
@@ -91,48 +92,48 @@ public class EduIdGroupTest extends BaseWikiTest
   /**
    * Test que addMember() lève une UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testAddMemberThrowsException()
   {
     EduIdGroup group = new EduIdGroup("guest-group-123");
     EduIdUser user = new EduIdUser("guest-user-123");
 
-    group.addMember(user);
+    assertThrows(UnsupportedOperationException.class, () -> group.addMember(user));
   }
 
   /**
    * Test que removeMember() lève une UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testRemoveMemberThrowsException()
   {
     EduIdGroup group = new EduIdGroup("guest-group-123");
     EduIdUser user = new EduIdUser("guest-user-123");
 
-    group.removeMember(user);
+    assertThrows(UnsupportedOperationException.class, () -> group.removeMember(user));
   }
 
   /**
    * Test que isMember() lève une UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testIsMemberThrowsException()
   {
     EduIdGroup group = new EduIdGroup("guest-group-123");
     EduIdUser user = new EduIdUser("guest-user-123");
 
-    group.isMember(user);
+    assertThrows(UnsupportedOperationException.class, () -> group.isMember(user));
   }
 
   /**
    * Test que members() lève une UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testMembersThrowsException()
   {
     EduIdGroup group = new EduIdGroup("guest-group-123");
 
-    group.members();
+    assertThrows(UnsupportedOperationException.class, () -> group.members());
   }
 
   /**

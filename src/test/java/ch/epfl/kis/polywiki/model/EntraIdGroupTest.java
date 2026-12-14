@@ -5,8 +5,9 @@
 package ch.epfl.kis.polywiki.model;
 
 import ch.epfl.kis.polywiki.util.*;
-import org.junit.*;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.security.Principal;
 import java.util.List;
@@ -17,7 +18,7 @@ import java.util.List;
  */
 public class EntraIdGroupTest extends BaseWikiTest
 {
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();
@@ -91,48 +92,48 @@ public class EntraIdGroupTest extends BaseWikiTest
   /**
    * Test that addMember() throws an UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testAddMemberThrowsException()
   {
     EntraIdGroup group = new EntraIdGroup("group-uuid-123");
     EntraIdUser user = new EntraIdUser("user-123");
 
-    group.addMember(user);
+    assertThrows(UnsupportedOperationException.class, () -> group.addMember(user));
   }
 
   /**
    * Test that removeMember() throws an UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testRemoveMemberThrowsException()
   {
     EntraIdGroup group = new EntraIdGroup("group-uuid-123");
     EntraIdUser user = new EntraIdUser("user-123");
 
-    group.removeMember(user);
+    assertThrows(UnsupportedOperationException.class, () -> group.removeMember(user));
   }
 
   /**
    * Test that isMember() throws an UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testIsMemberThrowsException()
   {
     EntraIdGroup group = new EntraIdGroup("group-uuid-123");
     EntraIdUser user = new EntraIdUser("user-123");
 
-    group.isMember(user);
+    assertThrows(UnsupportedOperationException.class, () -> group.isMember(user));
   }
 
   /**
    * Test that members() throws an UnsupportedOperationException.
    */
-  @Test(expected = UnsupportedOperationException.class)
+  @Test
   public void testMembersThrowsException()
   {
     EntraIdGroup group = new EntraIdGroup("group-uuid-123");
 
-    group.members();
+    assertThrows(UnsupportedOperationException.class, () -> group.members());
   }
 
   /**

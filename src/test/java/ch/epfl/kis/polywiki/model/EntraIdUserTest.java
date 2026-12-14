@@ -5,8 +5,9 @@
 package ch.epfl.kis.polywiki.model;
 
 import ch.epfl.kis.polywiki.util.*;
-import org.junit.*;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.*;
 
@@ -16,7 +17,7 @@ import java.util.*;
  */
 public class EntraIdUserTest extends BaseWikiTest
 {
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

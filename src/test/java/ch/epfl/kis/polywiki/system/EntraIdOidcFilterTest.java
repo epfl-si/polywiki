@@ -9,8 +9,9 @@ import ch.epfl.kis.polywiki.system.oidc.OidcProviderConfig;
 import ch.epfl.kis.polywiki.system.oidc.OidcProviderType;
 import ch.epfl.kis.polywiki.util.*;
 import ch.epfl.kis.polywiki.system.Config;
-import org.junit.*;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import jakarta.servlet.FilterConfig;
 import jakarta.servlet.ServletContext;
@@ -62,7 +63,7 @@ public class EntraIdOidcFilterTest extends BaseWikiTest
     }
   }
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception
   {
     super.setUp();

@@ -35,12 +35,6 @@ dependencies {
     // libs required only for test cases
     /////////////////////////////////////
 
-    // http://mvnrepository.com/artifact/junit/junit
-    // 4.13.2 is the final 4.x release and the line is EOL; it remains only
-    // for the dormant part of the test tree, which compiles against it but
-    // is never run. The green checkpoint runs on the Jupiter line below.
-    testImplementation 'junit:junit:4.13.2'
-
     // https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter
     // JUnit 6 (unified platform + Jupiter versioning, Java 17+ baseline).
     testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
