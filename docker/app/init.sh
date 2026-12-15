@@ -23,7 +23,7 @@ v_redact () {
 f=${RES_DIR}/hibernate.cfg.xml
 [ -f $f ] || (echo "$f does not exist. Exiting..."; exit 1)
 echo "Injecting secrets into $f"
-for k in DB_SERVER DB_NAME DB_USERNAME DB_PASSWORD DB_SSL ; do
+for k in DB_SERVER DB_NAME DB_USERNAME DB_PASSWORD ; do
   v="${!k}"
   echo "  $k -> $(v_redact "$k" "$v")"
   sed -i "s#@$k@#$v#g" $f

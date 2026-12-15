@@ -9,10 +9,12 @@
 
     <!-- database connection settings -->
     <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-    <property name="hibernate.connection.url">jdbc:mysql://@DB_SERVER@/@DB_NAME@?autoReconnect=true&amp;useSSL=false&amp;serverTimezone=UTC</property>
+    <!-- useSSL=true maps to sslMode=REQUIRED in Connector/J: the MariaDB
+         containers present an auto-generated self-signed certificate, which
+         REQUIRED does not verify — TLS on, no CA setup needed. -->
+    <property name="hibernate.connection.url">jdbc:mysql://@DB_SERVER@/@DB_NAME@?autoReconnect=true&amp;useSSL=true&amp;serverTimezone=UTC</property>
     <property name="hibernate.connection.username">@DB_USERNAME@</property>
     <property name="hibernate.connection.password">@DB_PASSWORD@</property>
-    <property name="hibernate.connection.useSSL">@DB_SSL@</property>
 
     <!-- connection pool via c3p0 -->
     <property name="hibernate.c3p0.min_size">2</property>

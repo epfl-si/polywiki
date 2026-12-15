@@ -22,7 +22,6 @@ services:
       DB_NAME: polywiki
       DB_USERNAME: polywiki
       DB_PASSWORD: polywiki
-      DB_SSL: false
       # OpenTelemetry: traces (HTTP requests + JDBC with the full SQL text)
       # shipped to the local jaeger service; UI at http://localhost:16686.
       # Remove (or leave unset) to run without the tracing agent.
@@ -44,7 +43,6 @@ services:
       DB_NAME:     ${RORDB_NAME:-polywiki}
       DB_USERNAME: ${RORDB_USERNAME:-polywiki}
       DB_PASSWORD: ${RORDB_PASSWORD:-polywiki}
-      DB_SSL: false
     networks:
       - default
 

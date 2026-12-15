@@ -163,7 +163,6 @@ def dbTokens = [
     DB_NAME    : System.getenv('DB_NAME')     ?: 'polywiki',
     DB_USERNAME: System.getenv('DB_USERNAME') ?: 'polywiki',
     DB_PASSWORD: System.getenv('DB_PASSWORD') ?: 'polywiki',
-    DB_SSL     : System.getenv('DB_SSL')      ?: 'false',
 ]
 
 processTestResources {
