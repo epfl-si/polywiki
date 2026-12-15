@@ -1,5 +1,6 @@
 apply plugin: 'java'
 apply plugin: 'war'
+apply plugin: 'jacoco'  // Coverage measurement
 
 
 java {
@@ -136,6 +137,13 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+    }
 }
 
 // The test hibernate.cfg.xml carries @FOO@ deploy-time tokens, resolved at
