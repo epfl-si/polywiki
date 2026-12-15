@@ -9,26 +9,16 @@ More and possibly more updated infos in the doc directory.
 
 ## Development
 
-### IDE
-
-Intellij IDEA is the used IDE, you can launch it with:
-
-~~~
-/opt/apps/idea/current/bin/idea.sh &
-~~~
-
 ### Building the app
 
 ~~~
-cd /opt/projects/polywiki
 gradle war
 ~~~
 
 ### Launching the tests
 
 ~~~
-cd /opt/projects/polywiki
-gradle test
+gradle test --rerun
 ~~~
 
 ### Stopping and starting Tomcat
