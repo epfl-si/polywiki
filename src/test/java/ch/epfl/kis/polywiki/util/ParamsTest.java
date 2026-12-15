@@ -25,7 +25,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class ParamsTest {
 
-  /** Form bean as used by the phase 1 controller rebase. */
   public static class WikiForm {
     @NotBlank
     @Pattern(regexp = "[a-zA-Z0-9][a-zA-Z0-9.-]*")

@@ -45,15 +45,20 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.jsp.PageContext;
 
 /**
- * The webapp's controller base: parameter extraction, view-type machinery, CSRF tokens, flash
-messages, locale/client-type resolution and the static controller-metadata registry (service,
-validator, object class,...). Parameter extraction now goes through the polywiki {@link
-ch.epfl.kis.polywiki.util.Params} back-ends (NumberUtil/StringUtil). Still riding on the jar until
-later phases: Factory/datastore and the service/role layer (phase 2-3),
-Config/Message/ApplicationResources (phase 4). The controller metadata is as code: {@link #meta()}
-reads the {@link MetaValues} values registered at boot by PolywikiRoutes from the Spring {@code
-@Controller} annotations and the getDefault*() hooks.</p>
+ * The webapp's controller base: parameter extraction, view-type
+ * machinery, CSRF tokens, flash messages, locale/client-type
+ * resolution and the static controller-metadata registry (service,
+ * validator, object class,...).
+ *
+ * The controller metadata is as code: {@link #meta()} reads the
+ * {@link MetaValues} values registered at boot by PolywikiRoutes from
+ * the Spring {@code @Controller} annotations and the getDefault*() hooks.
+ *
+ * Parameter extraction is done by {@link
+ * ch.epfl.kis.polywiki.util.Params} back-ends
+ * (NumberUtil/StringUtil).
  */
+
 public abstract class Controller {
 
   private static final Logger _log = LoggerFactory.getLogger(Controller.class);
@@ -232,7 +237,7 @@ public abstract class Controller {
   }
 
   // -------------------------------------------------------------------------
-  // Quota and perm checks (service layer stays on the jar until phases 2-3)
+  // Quota and perm checks
   // -------------------------------------------------------------------------
 
   protected boolean hasEnoughQuota() {

@@ -51,7 +51,7 @@ public class ClasspathAuditTest {
   void junit4StaysAbsent() {
     List<String> names = jarNames();
     assertFalse(names.stream().anyMatch(name -> name.startsWith("junit-4")),
-        "JUnit 4 was dropped in phase 1; it must not return. Classpath: " + names);
+        "JUnit 4 should not be used (maintenance mode since 2025). Classpath: " + names);
   }
 
   /** Asserts the newest jar with the given prefix resolves to at least the pinned version. */

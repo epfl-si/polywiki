@@ -9,8 +9,7 @@ import ch.epfl.kis.polywiki.system.Message;
 import java.io.IOException;
 
 /**
- * A single checkbox. Phase 8 of the Appilis ejection: faithful port of
- * com.appilis.core.form.field.CheckboxField.
+ * A single checkbox
  */
 public class CheckboxField
   extends Field {

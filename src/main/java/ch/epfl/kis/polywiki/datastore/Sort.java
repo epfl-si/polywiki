@@ -7,13 +7,16 @@ package ch.epfl.kis.polywiki.datastore;
 import ch.epfl.kis.polywiki.util.Check;
 
 /**
- * An immutable sort specification: a column name and a direction. <p>Sorts travel through the layers
-as this typed value — from the route metadata ({@code MetaValues.sort()}) through the list
-controllers down to the services — and are only rendered into the wire format at the boundaries: the
-{@code ?sort=} request parameter (parsed back by {@code ListController}) and the {@code
-IDatastoreService} members, whose sort parameters are Strings until phase 7. The wire format is
-{@code column} for ascending and {@code -column} for descending, which is also what the lister tags
-emit in their sort links.</p>
+ * An immutable sort specification: a column name and a direction.
+ *
+ * Sorts travel through the layers as this typed value — from the
+ * route metadata ({@code MetaValues.sort()}) through the list
+ * controllers down to the services — and are only rendered into the
+ * wire format at the boundaries: the {@code ?sort=} request parameter
+ * (parsed back by {@code ListController}) and the
+ * {@code IDatastoreService} members. The wire format (shared with the
+ * links in JSP tags) is {@code column} for ascending and
+ * {@code -column} for descending.
  */
 public final class Sort {
 
@@ -59,9 +62,9 @@ by the {@code ?sort=} parameter, the {@code a6Sort} attribute and the IDatastore
   }
 
   /**
- * The wire format of the given sort, or null if the sort is null. Every call into the
-IDatastoreService renders through this method, as its sort parameters tolerate null.
- */
+   * The wire format of the given sort, or null if the sort is null. Every call into the
+   * IDatastoreService renders through this method, as its sort parameters tolerate null.
+   */
   public static String toWire(Sort sort) {
     return sort != null ? sort.toWire() : null;
   }
