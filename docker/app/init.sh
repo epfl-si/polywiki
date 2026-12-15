@@ -10,12 +10,22 @@ if [ ! -f ${WADIR}/${NAME}/META-INF/context.xml ] ; then
 fi
 
 # inject secrets into config files
+
+v_redact () {
+    case "$1" in
+        *PASS*) : ;;    # Bleaching happens after `esac`
+        *SECRET*) : ;;  # Ditto
+        *) echo "$2" ; return ;;
+    esac
+    echo "${2:0:4}..."
+}
+
 f=${RES_DIR}/hibernate.cfg.xml
 [ -f $f ] || (echo "$f does not exist. Exiting..."; exit 1)
 echo "Injecting secrets into $f"
 for k in DB_SERVER DB_NAME DB_USERNAME DB_PASSWORD DB_SSL ; do
   v="${!k}"
-  echo "  $k -> $v"
+  echo "  $k -> $(v_redact "$k" "$v")"
   sed -i "s#@$k@#$v#g" $f
 done
 
@@ -25,7 +35,7 @@ echo "Injecting secrets into $f"
 for k in APP_HOSTNAME DOCS_PATH TEST_EMAIL ENTRAID_TENANT_ID ENTRAID_CLIENT_ID ENTRAID_CLIENT_SECRET ENTRAID_REDIRECT_URI ENTRAID_BASE_URL EDUID_CLIENT_ID EDUID_CLIENT_SECRET EDUID_REDIRECT_URI EDUID_ISSUER EDUID_AUTHORIZATION_ENDPOINT EDUID_TOKEN_ENDPOINT EDUID_JWKS_URI ; do
   v="${!k}"
   if [ -n "$v" ]; then
-    echo "  $k -> ${v:0:4}..."
+  echo "  $k -> $(v_redact "$k" "$v")"
     sed -i "s#@$k@#$v#g" $f
   fi
 done
