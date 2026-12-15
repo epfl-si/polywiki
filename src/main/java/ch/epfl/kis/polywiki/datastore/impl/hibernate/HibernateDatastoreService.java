@@ -579,10 +579,28 @@ the format itself lives in {@link Sort}.
       .migrate();
   }
 
+  /**
+   * Let a polywiki.db.* system property override one templated connection
+   * setting. Called in a static block multiple times. The password is masked in the log.
+   */
+  private static void overrideFromSystemProperty(Configuration configuration, String systemProperty, String setting) {
+    String value = System.getProperty(systemProperty);
+    if (value == null || value.isEmpty()) {
+      return;
+    }
+    boolean secret = setting.endsWith("password");
+    _log.info("connection setting {} overridden by system property {} -> {}", setting, systemProperty,
+        secret ? "****" : value);
+    configuration.setProperty(setting, value);
+  }
+
   static {
     try {
       Configuration configuration = new Configuration();
       configuration.configure();
+      overrideFromSystemProperty(configuration, "polywiki.db.url", "hibernate.connection.url");
+      overrideFromSystemProperty(configuration, "polywiki.db.username", "hibernate.connection.username");
+      overrideFromSystemProperty(configuration, "polywiki.db.password", "hibernate.connection.password");
       migrateSchema(configuration);
       StandardServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder().applySettings((Map) configuration.getProperties()).build();
       MetadataSources sources = new MetadataSources(serviceRegistry);

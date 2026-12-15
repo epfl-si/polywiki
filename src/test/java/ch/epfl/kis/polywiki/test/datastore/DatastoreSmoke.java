@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import ch.epfl.kis.polywiki.datastore.impl.hibernate.HibernateDatastoreService;
 import ch.epfl.kis.polywiki.model.Wiki;
 import ch.epfl.kis.polywiki.system.ApplicationResources;
+import ch.epfl.kis.polywiki.test.PolywikiTestDb;
 
 /**
  * Write-path smoke test for the datastore. Not a JUnit test: it runs as a
@@ -37,6 +38,9 @@ public class DatastoreSmoke {
   private static final Logger _log = LoggerFactory.getLogger(DatastoreSmoke.class);
 
   public static void main(String[] args) throws Exception {
+    // Same hermetic database as the JUnit suite (see BaseTest).
+    PolywikiTestDb.ensure();
+
     // Bootstrap the application properties the way ApplicationInitializer
     // does before any service can exist: BaseDatastoreService's static field
     // Factory.cache() reads Config on first use.

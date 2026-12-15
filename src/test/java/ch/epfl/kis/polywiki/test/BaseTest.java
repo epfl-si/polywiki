@@ -43,6 +43,13 @@ getId/getName).</li> </ul>
  */
 public abstract class BaseTest {
 
+  static {
+    // Hermetic database: always spin the suite's own throwaway MariaDB on
+    // an ephemeral port (a non-localhost target, e.g. the census, is used
+    // as-is). Before anything can boot the datastore.
+    PolywikiTestDb.ensure();
+  }
+
   protected Random _random;
   protected IDatastoreService _datastore;
   private boolean _cleanupAfterTest = true;
