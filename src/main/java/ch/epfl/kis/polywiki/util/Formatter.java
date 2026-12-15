@@ -156,7 +156,14 @@ public class Formatter
 
     double result = size / (Math.pow(1024, scale));
 
-    DecimalFormat format = new DecimalFormat(Message.get("file.size.format", locale));
+    // The bundle pattern spells the separators literally (file.size.format =
+    // "#.#" → dot decimal in pattern syntax), so the DecimalFormat symbols
+    // must not re-localize them to the JVM default locale: a fr_CH server
+    // would otherwise render "1,4 Ko" where every bundle and the test suite
+    // say "1.4 Ko". Locale-stable decimals; only the scale word (Ko/Mo/…)
+    // and the pattern come from the message lookup.
+    DecimalFormat format = new DecimalFormat(Message.get("file.size.format", locale),
+        DecimalFormatSymbols.getInstance(Locale.ROOT));
 
     return format.format(result) + " " + Message.get("file.size.scale." + scale, locale);
   }
