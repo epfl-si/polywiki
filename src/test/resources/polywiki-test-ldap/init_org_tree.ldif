@@ -1,0 +1,36 @@
+# The EPFL-shaped directory tree of the suite's OpenLDAP container.
+#
+# o=epfl,c=ch is the app's hardcoded base (Constants/LdapGroupService: not the
+# dc= style of most LDAP images), mirroring scoldap.epfl.ch: users, guests,
+# services and groups branches. Mounted over the image's init_org_tree.ldif,
+# which would otherwise create ou=Users/ou=Groups in a foreign shape.
+
+dn: o=epfl,c=ch
+o: EPFL
+description: Ecole Polytechnique Federale de Lausanne
+objectClass: top
+objectClass: organization
+
+dn: ou=users,o=epfl,c=ch
+ou: users
+description: User accounts
+objectClass: top
+objectClass: organizationalUnit
+
+dn: ou=guests,o=epfl,c=ch
+ou: guests
+description: Guest accounts
+objectClass: top
+objectClass: organizationalUnit
+
+dn: ou=services,o=epfl,c=ch
+ou: services
+description: Service accounts
+objectClass: top
+objectClass: organizationalUnit
+
+dn: ou=groups,o=epfl,c=ch
+ou: groups
+description: Groups
+objectClass: top
+objectClass: organizationalUnit

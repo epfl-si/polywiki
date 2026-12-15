@@ -1,0 +1,80 @@
+# The seed entries of the suite's OpenLDAP container.
+#
+# uniqueIdentifier is EPFL's principal-name attribute (ldap.principalNameAttribute)
+# and exists in no standard schema, hence extensibleObject everywhere.
+#
+# Groups are groupOfUniqueNames + uniqueMember so the image's memberof overlay
+# publishes memberOf on the member entries. Each group carries its numeric id
+# AND its own DN as uniqueIdentifier values: LdapGroupService.byUniqueIdentifier()
+# resolves the numeric id, while LdapUser.getGroups() resolves the DN-valued
+# memberOf attribute through the same attribute.
+
+# ═══════════════════════════════════════════════════════════════════ users
+
+dn: uid=ldap-test-user1,ou=users,o=epfl,c=ch
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: extensibleObject
+uid: ldap-test-user1
+cn: Test User One
+sn: One
+givenName: Test
+mail: ldap-test-user1@epfl.ch
+uniqueIdentifier: 111111
+
+dn: uid=ldap-test-user2,ou=users,o=epfl,c=ch
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: extensibleObject
+uid: ldap-test-user2
+cn: Test User Two
+sn: Two
+givenName: Test
+mail: ldap-test-user2@epfl.ch
+uniqueIdentifier: 222222
+
+# a guest and a service account, to exercise the multi-organization search
+dn: uid=ldap-test-guest1,ou=guests,o=epfl,c=ch
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: extensibleObject
+uid: ldap-test-guest1
+cn: Test Guest One
+sn: Guest
+givenName: Test
+mail: ldap-test-guest1@epfl.ch
+uniqueIdentifier: 333333
+
+dn: uid=ldap-test-service1,ou=services,o=epfl,c=ch
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: extensibleObject
+uid: ldap-test-service1
+cn: Test Service One
+sn: Service
+givenName: Test
+mail: ldap-test-service1@epfl.ch
+uniqueIdentifier: 444444
+
+# ═══════════════════════════════════════════════════════════════════ groups
+
+dn: cn=ldap-test-group1,ou=groups,o=epfl,c=ch
+objectClass: top
+objectClass: groupOfUniqueNames
+objectClass: extensibleObject
+cn: ldap-test-group1
+description: Test group one (polywiki test suite)
+uniqueIdentifier: 555555
+uniqueIdentifier: cn=ldap-test-group1,ou=groups,o=epfl,c=ch
+uniqueMember: uid=ldap-test-user1,ou=users,o=epfl,c=ch
+uniqueMember: uid=ldap-test-guest1,ou=guests,o=epfl,c=ch
+
+dn: cn=ldap-test-group2,ou=groups,o=epfl,c=ch
+objectClass: top
+objectClass: groupOfUniqueNames
+objectClass: extensibleObject
+cn: ldap-test-group2
+description: Test group two (polywiki test suite)
+uniqueIdentifier: 666666
+uniqueIdentifier: cn=ldap-test-group2,ou=groups,o=epfl,c=ch
+uniqueMember: uid=ldap-test-user1,ou=users,o=epfl,c=ch
