@@ -16,7 +16,7 @@ echo "Injecting secrets into $f"
 for k in DB_SERVER DB_NAME DB_USERNAME DB_PASSWORD DB_SSL ; do
   v="${!k}"
   echo "  $k -> $v"
-  sed -i "s#{{ $k }}#$v#g" $f
+  sed -i "s#@$k@#$v#g" $f
 done
 
 f=${RES_DIR}/polywiki.application.properties
@@ -25,12 +25,8 @@ echo "Injecting secrets into $f"
 for k in APP_HOSTNAME DOCS_PATH TEST_EMAIL ENTRAID_TENANT_ID ENTRAID_CLIENT_ID ENTRAID_CLIENT_SECRET ENTRAID_REDIRECT_URI ENTRAID_BASE_URL EDUID_CLIENT_ID EDUID_CLIENT_SECRET EDUID_REDIRECT_URI EDUID_ISSUER EDUID_AUTHORIZATION_ENDPOINT EDUID_TOKEN_ENDPOINT EDUID_JWKS_URI ; do
   v="${!k}"
   if [ -n "$v" ]; then
-    # Utiliser perl pour remplacer en échappant correctement le pattern mais pas la valeur
-    # Passer la valeur via l'environnement perl pour éviter les problèmes d'échappement shell
     echo "  $k -> ${v:0:4}..."
-    export PERL_VAL="$v"
-    perl -i -pe "\$pattern = quotemeta('{{ $k }}'); s/\$pattern/\$ENV{'PERL_VAL'}/g" $f
-    unset PERL_VAL
+    sed -i "s#@$k@#$v#g" $f
   fi
 done
 

@@ -138,32 +138,29 @@ test {
     useJUnitPlatform()
 }
 
-// The test hibernate.cfg.xml carries the deploy-time {{ DB_* }} placeholders.
-// Resolve them at resource-processing time: from the environment when it
-// provides them (e2e containers), from the local compose defaults otherwise
-// (bare `gradle test` reaches the e2e MariaDB published on 127.0.0.1:3306).
-def dbServer = System.getenv('DB_SERVER') ?: '127.0.0.1'
-def dbName = System.getenv('DB_NAME') ?: 'polywiki'
-def dbUsername = System.getenv('DB_USERNAME') ?: 'polywiki'
-def dbPassword = System.getenv('DB_PASSWORD') ?: 'polywiki'
-def dbSsl = System.getenv('DB_SSL') ?: 'false'
+// The test hibernate.cfg.xml carries @FOO@ deploy-time tokens, resolved at
+// resource-processing time by the standard ReplaceTokens filter: from the
+// environment when it provides them (e2e containers), from the local compose
+// defaults otherwise (bare `gradle test` reaches the e2e MariaDB published
+// on 127.0.0.1:3306). The main resources ship their tokens unresolved — the
+// container's init.sh injects the real values at startup.
+import org.apache.tools.ant.filters.ReplaceTokens
+
+def dbTokens = [
+    DB_SERVER  : System.getenv('DB_SERVER')   ?: '127.0.0.1',
+    DB_NAME    : System.getenv('DB_NAME')     ?: 'polywiki',
+    DB_USERNAME: System.getenv('DB_USERNAME') ?: 'polywiki',
+    DB_PASSWORD: System.getenv('DB_PASSWORD') ?: 'polywiki',
+    DB_SSL     : System.getenv('DB_SSL')      ?: 'false',
+]
 
 processTestResources {
     // The resolved values are task inputs: a changed environment (or the
     // first run after this block exists) re-processes the resource. Without
-    // this, an up-to-date stale copy with unresolved {{ DB_* }} would survive.
-    inputs.property('dbServer', dbServer)
-    inputs.property('dbName', dbName)
-    inputs.property('dbUsername', dbUsername)
-    inputs.property('dbPassword', dbPassword)
-    inputs.property('dbSsl', dbSsl)
+    // this, an up-to-date stale copy with unresolved @FOO@ tokens would
+    // survive.
+    inputs.properties(dbTokens)
     filesMatching('**/hibernate.cfg.xml') {
-        filter { line ->
-            line.replace('{{ DB_SERVER }}', dbServer)
-                .replace('{{ DB_NAME }}', dbName)
-                .replace('{{ DB_USERNAME }}', dbUsername)
-                .replace('{{ DB_PASSWORD }}', dbPassword)
-                .replace('{{ DB_SSL }}', dbSsl)
-        }
+        filter ReplaceTokens, tokens: dbTokens
     }
 }

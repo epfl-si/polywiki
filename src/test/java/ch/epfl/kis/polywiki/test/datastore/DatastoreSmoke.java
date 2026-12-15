@@ -23,7 +23,7 @@ import ch.epfl.kis.polywiki.system.ApplicationResources;
  *
  * <p>Boots the real SessionFactory (the static block in
  * {@link HibernateDatastoreService}) from the hibernate.cfg.xml found on the
- * classpath — the classpath must carry a copy whose {{ DB_* }} placeholders
+ * classpath — the classpath must carry a copy whose @DB_*@ tokens
  * were resolved first (mimicking docker/app/init.sh). It then round-trips a
  * scratch Wiki through insert/get/update/count/query/delete and deletes it in
  * a finally block. Exits non-zero if any check fails.</p>
