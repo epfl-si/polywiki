@@ -67,14 +67,6 @@ services:
     networks:
       - traefik
 
-  # Neutralise le service ror en local (pas d'env_file Keybase requis)
-  ror:
-    profiles: ["off"]
-    env_file: []
-networks:
-  traefik:
-    name: polywiki_traefik
-
 volumes:
   traefik-letsencrypt:
 

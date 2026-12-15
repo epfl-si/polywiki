@@ -30,22 +30,6 @@ services:
       - default
       - traefik
 
-  ror:
-    build:
-      context: ./
-      dockerfile: ./ror/Dockerfile
-    volumes:
-      - ./ror:/app
-    env_file: ${KEYBASE:-/keybase}/team/epfl_blogwiki/wiki_dev.env
-    environment:
-      DB_SERVER:   ${RORDB_SERVER:-db}
-      DB_PORT:     ${RORDB_PORT:-3306}
-      DB_NAME:     ${RORDB_NAME:-polywiki}
-      DB_USERNAME: ${RORDB_USERNAME:-polywiki}
-      DB_PASSWORD: ${RORDB_PASSWORD:-polywiki}
-    networks:
-      - default
-
   db:
     image: mariadb:11.4.3
     ports:
