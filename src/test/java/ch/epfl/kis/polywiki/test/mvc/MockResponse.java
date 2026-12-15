@@ -16,9 +16,15 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * The jar original predates the servlet 3.1 - 6.0 APIs; the no-op methods they added to the interface
 (status / header getters, setContentLengthLong) are implemented here so the mock compiles against
-servlet-api 6.0.
+servlet-api 6.0. What the response records: status (setStatus / sendError / sendRedirect), the
+redirect target and the error message — readable through getStatus, getRedirectedLocation and
+getErrorMessage; everything else stays inert.
  */
 public class MockResponse implements HttpServletResponse {
+
+  private int _status = 200;
+  private String _redirectLocation = null;
+  private String _errorMessage = null;
 
   @Override
   public void addCookie(Cookie cookie) {
@@ -41,18 +47,25 @@ public class MockResponse implements HttpServletResponse {
 
   @Override
   public void sendError(int status, String message) throws IOException {
+    _status = status;
+    _errorMessage = message;
   }
 
   @Override
   public void sendError(int status) throws IOException {
+    _status = status;
   }
 
   @Override
   public void sendRedirect(String location) throws IOException {
+    _redirectLocation = location;
+    _status = HttpServletResponse.SC_MOVED_TEMPORARILY;
   }
 
   @Override
   public void sendRedirect(String location, int status, boolean clearBuffer) throws IOException {
+    _redirectLocation = location;
+    _status = status;
   }
 
   @Override
@@ -81,6 +94,7 @@ public class MockResponse implements HttpServletResponse {
 
   @Override
   public void setStatus(int status) {
+    _status = status;
   }
 
   @Override
@@ -152,7 +166,17 @@ public class MockResponse implements HttpServletResponse {
 
   @Override
   public int getStatus() {
-    return 0;
+    return _status;
+  }
+
+  /** The URL passed to sendRedirect, null if the response never redirected. */
+  public String getRedirectedLocation() {
+    return _redirectLocation;
+  }
+
+  /** The message passed to sendError, null if the response never errored. */
+  public String getErrorMessage() {
+    return _errorMessage;
   }
 
   @Override

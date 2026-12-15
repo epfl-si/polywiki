@@ -41,6 +41,8 @@ public class MockRequest implements HttpServletRequest {
   private String _requestURI;
   private String _queryString = null;
   private String _method = "GET";
+  private String _contextPath = null;
+  private MockSession _session = null;
   Map<String, Object> _attributes = new HashMap<String, Object>();
   Map<String, String> _parameters = new HashMap<String, String>();
 
@@ -96,7 +98,11 @@ public class MockRequest implements HttpServletRequest {
 
   @Override
   public String getContextPath() {
-    return null;
+    return _contextPath;
+  }
+
+  public void setContextPath(String contextPath) {
+    _contextPath = contextPath;
   }
 
   public void setQueryString(String queryString) {
@@ -149,12 +155,19 @@ public class MockRequest implements HttpServletRequest {
 
   @Override
   public HttpSession getSession(boolean create) {
-    return null;
+    // Per spec: an invalidated session is as good as absent.
+    if (_session != null && _session.isInvalid()) {
+      _session = null;
+    }
+    if (_session == null && create) {
+      _session = new MockSession();
+    }
+    return _session;
   }
 
   @Override
   public HttpSession getSession() {
-    return null;
+    return getSession(true);
   }
 
   @Override

@@ -42,6 +42,9 @@ dependencies {
     // The console launcher runs the green checkpoint directly on the resolved
     // test runtime classpath, outside the gradle test task.
     testRuntimeOnly 'org.junit.platform:junit-platform-console:6.1.3'
+    // For EmbeddedTomcatTest:
+    testImplementation 'org.apache.tomcat.embed:tomcat-embed-core:11.0.29'
+    testImplementation 'org.apache.tomcat.embed:tomcat-embed-jasper:11.0.29'
 
     testImplementation 'jakarta.servlet.jsp:jakarta.servlet.jsp-api:4.0.0'
     testImplementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
@@ -136,6 +139,7 @@ dependencies {
 }
 
 test {
+    dependsOn war  // For EmbeddedTomcatTest
     useJUnitPlatform()
     finalizedBy jacocoTestReport
 }
