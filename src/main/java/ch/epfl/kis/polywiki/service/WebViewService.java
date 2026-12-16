@@ -446,6 +446,43 @@ public class WebViewService
   }
 
   /**
+   * Returns the banner to display at the top of the page, or the empty
+   * string: the banner matching the current time with the highest id
+   * ({@link BannerService#current()}), as a div whose class carries the
+   * banner's style. The message is rendered as escaped plain text and the
+   * style is reduced to class-name characters — banners are inserted
+   * through SQL, not through a form, so nothing validates them upstream.
+   *
+   * @return the banner HTML, or the empty string.
+   */
+  public static String getBanner()
+  {
+    Banner banner = Factory.get(BannerService.class).current();
+
+    if (banner == null || Check.isEmpty(banner.getMessage()))
+    {
+      return "";
+    }
+
+    String style = Check.isEmpty(banner.getStyle()) ? "" : banner.getStyle().replaceAll("[^a-zA-Z0-9_-]", "");
+
+    StringBuilder result = new StringBuilder();
+
+    result.append("<div class=\"banner");
+
+    if (!Check.isEmpty(style))
+    {
+      result.append(" ").append(style);
+    }
+
+    result.append("\">");
+    result.append(StringUtil.newLineToBr(StringEscapeUtils.escapeHtml4(banner.getMessage())));
+    result.append("</div>");
+
+    return result.toString();
+  }
+
+  /**
    * Returns the footer for the given request.
    *
    * @param request the request.

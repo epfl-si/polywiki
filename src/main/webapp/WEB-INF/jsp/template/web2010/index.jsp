@@ -28,13 +28,15 @@
   </head>
   <body>
     <jsp:include page="include/header.${a6Locale}.jsp"/>
-    <div id="main-content">
 
+    <div id="main-content">
       <%=WebViewService.getNavbar(pageContext)%>
 
       <%=WebViewService.getLanguagesSelectionWithUl(pageContext)%>
 
       <div class="clear"></div>
+
+      <%=WebViewService.getBanner()%>
 
       <h1><%=WebViewService.getPageTitle(pageContext)%></h1>
 

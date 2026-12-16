@@ -604,6 +604,7 @@ the format itself lives in {@link Sort}.
       migrateSchema(configuration);
       StandardServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder().applySettings((Map) configuration.getProperties()).build();
       MetadataSources sources = new MetadataSources(serviceRegistry);
+      sources.addResource("hibernate/banner.hbm.xml");
       sources.addResource("hibernate/comment.hbm.xml");
       sources.addResource("hibernate/deletedPage.hbm.xml");
       sources.addResource("hibernate/maskedWiki.hbm.xml");

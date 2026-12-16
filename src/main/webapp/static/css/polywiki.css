@@ -359,3 +359,30 @@ td.formSubmit input
 {
   font-weight: bold;
 }
+
+/* Banners (BannerService.current(), rendered by WebViewService.getBanner
+   at the top of the front-office pages). */
+
+div.banner
+{
+  border: 1px solid #DAE6E6;
+  background-color: #dce6d9;
+  color: #333333;
+  padding: 8px 50px;
+  margin: 20px 0 10px 0;
+  font-weight: bold;
+}
+
+div.banner.alert
+{
+  border-color: #b00000;
+  background-color: #fdecec;
+  color: #b00000;
+}
+
+div.banner.notice
+{
+  border-color: #4a6c86;
+  background-color: #e8f0f6;
+  color: #234a63;
+}
