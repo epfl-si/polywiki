@@ -18,7 +18,7 @@ RUN gradle war
 
 # Docker-only build unit as a JAR, to fail fast in a Kubernetes-friendly
 # way; see the comment below immediately above `COPY --from=tomcat-lib`.
-FROM tomcat:11.0.29-jdk17-temurin AS tomcat-lib
+FROM tomcat:11.0.30-jdk17-temurin AS tomcat-lib
 COPY ./docker/app/FailFastOnContextFailure.java /tmp/
 RUN javac -cp "$CATALINA_HOME/lib/*:$CATALINA_HOME/bin/tomcat-juli.jar" -d /tmp/classes /tmp/FailFastOnContextFailure.java \
   && jar --create --file /tmp/polywiki-tomcat-failfast.jar -C /tmp/classes .
@@ -28,7 +28,7 @@ RUN javac -cp "$CATALINA_HOME/lib/*:$CATALINA_HOME/bin/tomcat-juli.jar" -d /tmp/
 # so upgrades are deliberate (the floating tomcat:10 tag had us riding whatever
 # 10.1.x Docker Hub served at build time). The JRE line rides the current LTS:
 # the webapp is compiled with target 17 and runs on the 25 runtime.
-FROM tomcat:11.0.29-jre25-temurin
+FROM tomcat:11.0.30-jre25-temurin
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 ARG TCDIR=/usr/local/tomcat
