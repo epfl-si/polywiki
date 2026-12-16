@@ -16,6 +16,14 @@ WORKDIR ${PROJ}
 RUN gradle war
 
 
+# Docker-only build unit as a JAR, to fail fast in a Kubernetes-friendly
+# way; see the comment below immediately above `COPY --from=tomcat-lib`.
+FROM tomcat:11.0.29-jdk17-temurin AS tomcat-lib
+COPY ./docker/app/FailFastOnContextFailure.java /tmp/
+RUN javac -cp "$CATALINA_HOME/lib/*:$CATALINA_HOME/bin/tomcat-juli.jar" -d /tmp/classes /tmp/FailFastOnContextFailure.java \
+  && jar --create --file /tmp/polywiki-tomcat-failfast.jar -C /tmp/classes .
+
+
 # Serve the exploded WAR with Tomcat 11 (jakarta.* namespace), pinned exactly
 # so upgrades are deliberate (the floating tomcat:10 tag had us riding whatever
 # 10.1.x Docker Hub served at build time). The JRE line rides the current LTS:
@@ -52,4 +60,21 @@ RUN chmod 755 /*.sh
 RUN mkdir -p ${TCDIR}/conf/Catalina/localhost \
   && chmod -R g+rwX ${TCDIR}/webapps ${TCDIR}/conf/Catalina ${TCDIR}/logs \
        ${TCDIR}/temp ${TCDIR}/work
+
+# Fail fast if the servlet fails to initialize. The
+# `c.e.k.p.tomcat.FailFastOnContextFailure` Java listener complements
+# the documented and supported `failCtxIfServletStartFails="true"`
+# setting in server.xml (activated a few lines below), which alone
+# would leave Tomcat running as as a server of 503s. That's arguably
+# better than a server of 404s, which is the default behavior; but not
+# good enough for Kubernetes, since we have a deliberately long
+# `startupProbe` to handle DB migrations. The Java listener turns the
+# `init()`-time failure into a process exit, which Kubernetes will act
+# upon immediately.
+COPY --from=tomcat-lib /tmp/polywiki-tomcat-failfast.jar ${TCDIR}/lib/
+RUN sed -i \
+    -e 's#</Host>#  <Listener className="ch.epfl.kis.polywiki.tomcat.FailFastOnContextFailure"/>\n    </Host>#' \
+    -e 's#unpackWARs="true" autoDeploy="true">#unpackWARs="true" autoDeploy="true" failCtxIfServletStartFails="true">#' \
+    ${TCDIR}/conf/server.xml
+
 CMD ["/init.sh"]
