@@ -19,7 +19,7 @@ RUN gradle war
 # Docker-only build unit as a JAR, to fail fast in a Kubernetes-friendly
 # way; see the comment below immediately above `COPY --from=tomcat-lib`.
 FROM tomcat:11.0.30-jdk17-temurin AS tomcat-lib
-COPY ./docker/app/FailFastOnContextFailure.java /tmp/
+COPY ./docker/FailFastOnContextFailure.java /tmp/
 RUN javac -cp "$CATALINA_HOME/lib/*:$CATALINA_HOME/bin/tomcat-juli.jar" -d /tmp/classes /tmp/FailFastOnContextFailure.java \
   && jar --create --file /tmp/polywiki-tomcat-failfast.jar -C /tmp/classes .
 
@@ -38,7 +38,7 @@ ARG PROJ=/home/gradle/project
 ARG TCDIR=/usr/local/tomcat
 
 # OpenTelemetry javaagent: zero-code traces for HTTP requests and JDBC
-# (including the full text of every SQL query — see docker/app/init.sh and
+# (including the full text of every SQL query — see docker/init.sh and
 # docs/opentelemetry.md). Fetched from Maven Central like every other
 # dependency of this project, with the SHA-256 pinned so the image stays
 # reproducible. When upgrading, bump the version and recompute the hash
@@ -51,7 +51,7 @@ RUN echo "${OTEL_JAVAAGENT_SHA256}  /opt/otel-javaagent.jar" | sha256sum -c - \
 
 RUN rm -rf ${TCDIR}/webapps/ROOT
 COPY --from=0 ${PROJ}/build/classes/artifacts/${NAME}/exploded/${NAME}.war ${TCDIR}/webapps/ROOT
-COPY ./docker/app/init.sh /init.sh
+COPY ./docker/init.sh /init.sh
 RUN chmod 755 /*.sh
 # OpenShift's default `restricted-v2` SCC runs this image under an
 # arbitrary, non-root UID, but always with the root *group* (gid 0).
