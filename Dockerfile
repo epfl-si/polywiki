@@ -29,6 +29,10 @@ RUN javac -cp "$CATALINA_HOME/lib/*:$CATALINA_HOME/bin/tomcat-juli.jar" -d /tmp/
 # 10.1.x Docker Hub served at build time). The JRE line rides the current LTS:
 # the webapp is compiled with target 17 and runs on the 25 runtime.
 FROM tomcat:11.0.30-jre25-temurin
+
+# Trim down CVE-prone stuff
+RUN apt -qy remove --purge passwd login login.defs mount
+
 ARG NAME=polywiki
 ARG PROJ=/home/gradle/project
 ARG TCDIR=/usr/local/tomcat
