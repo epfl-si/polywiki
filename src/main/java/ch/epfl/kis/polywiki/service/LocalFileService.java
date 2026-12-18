@@ -13,13 +13,46 @@ import ch.epfl.kis.polywiki.util.*;
 import java.nio.file.*;
 import java.io.*;
 import java.util.*;
+import java.util.regex.Pattern;
 
 /**
  * LocalFileService
  */
 public class LocalFileService extends BaseFileService
 {
-  protected static final String FILES_ROOT_PATH = Config.get("fileService.rootPath");
+  /**
+   * The deploy-time placeholders, in the `@TOKEN@` style of the
+   * container's init.sh and of build.gradle's ReplaceTokens filter.
+   */
+  private static final Pattern UNRESOLVED_DEPLOY_TOKEN = Pattern.compile(
+      "@([A-Z][A-Z0-9_]*)@");
+
+  protected static final String FILES_ROOT_PATH = filesRootPath();
+
+  /**
+   * The root must have been resolved by the time the file service is
+   * used: by the container's init.sh, or — outside a container, e.g.
+   * in the test JVM — from the environment (see
+   * ApplicationInitializer's deploy-token resolution). Failing fast
+   * here beats quietly creating directories named after the
+   * placeholder: that is how the repository once grew a literal
+   * `@DOCS_PATH@` directory at its root, refilled on every test run.
+   */
+  private static String filesRootPath()
+  {
+    String path = Config.get("fileService.rootPath");
+
+    if (path == null || path.isEmpty() || UNRESOLVED_DEPLOY_TOKEN.matcher(path).find())
+    {
+      throw new RuntimeException(
+          "The property 'fileService.rootPath' is missing, empty, or an unresolved deploy-time"
+          + " placeholder ('" + path + "'): set DOCS_PATH in the environment"
+          + " (the container's init.sh normally injects it; the Gradle test task provides"
+          + " a disposable default under build/).");
+    }
+
+    return path;
+  }
 
   private Path getFile(Wiki wiki, String path)
   {

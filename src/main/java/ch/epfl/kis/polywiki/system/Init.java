@@ -7,7 +7,6 @@ package ch.epfl.kis.polywiki.system;
 import java.io.File;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Properties;
 
 import ch.epfl.kis.polywiki.listener.*;
 import ch.epfl.kis.polywiki.mvc.*;
@@ -93,15 +92,6 @@ public class Init implements Initializer
       return;
     }
 
-    try
-    {
-      Properties properties = new Properties();
-      properties.load(Init.class.getResourceAsStream("/" + ApplicationInitializer.PROPERTIES_FILE_NAME));
-      ApplicationResources.setProperties(properties);
-    }
-    catch (Exception e)
-    {
-      throw new RuntimeException(e);
-    }
+    ApplicationResources.setProperties(ApplicationInitializer.loadProperties());
   }
 }
